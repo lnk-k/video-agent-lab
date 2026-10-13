@@ -1,0 +1,119 @@
+"""Evaluate production retrieval against a frozen development corpus and labels."""
+import argparse
+import json
+import platform
+import statistics
+import time
+from datetime import datetime, timezone
+from importlib.metadata import version
+from pathlib import Path
+
+from video_agent.config import Settings
+from video_agent.retrieval_eval import fingerprint, score_query, summarize, validate_dataset
+from video_agent.search import candidates, search
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run(dataset_path, output, methods):
+    if output.exists():
+        raise ValueError('Output already exists; use a new directory to retain history')
+    dataset = json.loads(dataset_path.read_text())
+    corpus = json.loads((dataset_path.parent / dataset['corpus_file']).read_text())
+    validate_dataset(dataset, corpus)
+    settings = Settings.from_env()
+    live = candidates(settings, dataset['project_id'], 'chunk')
+    if fingerprint(live) != fingerprint(corpus):
+        raise ValueError('Active transcripts/chunks differ from the frozen corpus')
+    results, warmups = {}, {}
+    for method in methods:
+        if method == 'semantic':
+            from video_agent.semantic import semantic_search
+        def retrieve(query):
+            if method == 'keyword':
+                return {'results': search(settings, dataset['project_id'], query, 3, 'chunk')}
+            return semantic_search(settings, dataset['project_id'], query, 3, 'chunk')
+        started = time.perf_counter()
+        retrieve(dataset['queries'][0]['query'])
+        warmups[method] = time.perf_counter() - started
+        rows = []
+        for q in dataset['queries']:
+            started = time.perf_counter()
+            response = retrieve(q['query'])
+            seconds = time.perf_counter() - started
+            ranked = [row['id'] for row in response['results']]
+            if not set(ranked) <= {row['id'] for row in corpus}:
+                raise ValueError('Retriever returned IDs outside frozen corpus')
+            rows.append({'query_id': q['id'], 'query': q['query'], 'group': q['group'],
+                         'seconds': seconds, 'scores': score_query(q, ranked),
+                         'response': response})
+        results[method] = {
+            'summary': summarize([row['scores'] for row in rows]),
+            'groups': {group: summarize([r['scores'] for r in rows if r['group'] == group])
+                       for group in sorted({r['group'] for r in rows})},
+            'median_warm_seconds': statistics.median(row['seconds'] for row in rows),
+            'queries': rows}
+    if fingerprint(candidates(settings, dataset['project_id'], 'chunk')) != fingerprint(corpus):
+        raise ValueError('Corpus changed during evaluation; result discarded')
+    sources = ['src/video_agent/search.py', 'src/video_agent/semantic.py',
+               'src/video_agent/segments.py', 'src/video_agent/retrieval_eval.py',
+               'scripts/evaluate_retrieval.py']
+    report = {'schema': 1, 'dataset': dataset, 'dataset_sha256': fingerprint(dataset),
+              'created_at': datetime.now(timezone.utc).isoformat(), 'k': 3,
+              'environment': {'python': platform.python_version(), 'platform': platform.platform(),
+                              'jieba': version('jieba'), 'opencc': version('opencc-python-reimplemented')},
+              'source_sha256': {p: __import__('hashlib').sha256((ROOT / p).read_bytes()).hexdigest()
+                                for p in sources},
+              'warmup_seconds': warmups, 'methods': results}
+    output.mkdir(parents=True)
+    (output / 'results.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    (output / 'report.md').write_text(markdown(report))
+    return report
+
+
+def markdown(report):
+    dataset = report['dataset']
+    lines = ['# 检索开发基线报告', '', f"数据集：{dataset['name']}；标签状态：{dataset['label_status']}。",
+             '', '仅评估冻结转录中的候选排序。标签由 AI 根据转录拟定，尚未人工听审；'
+             '同一视频上的相关查询不是独立样本，不能用作泛化或科研结论。', '',
+             '| 方法 | 有答案/无答案条数 | Hit@1 | Hit@3 | Recall@3 | MRR@3 | 无答案仍返回候选 | 热运行中位 ms |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|']
+    def fmt(x):
+        return 'N/A' if x is None else f'{x:.3f}'
+    for method, result in report['methods'].items():
+        s = result['summary']
+        metrics = [fmt(s[key]) for key in ('hit_at_1','hit_at_k','recall_at_k',
+                                          'reciprocal_rank_at_k','no_answer_candidate_rate')]
+        lines.append(f"| {method} | {s['answerable_count']}/{s['no_answer_count']} | "
+                     + ' | '.join(metrics) + f" | {result['median_warm_seconds']*1000:.2f} |")
+    lines += ['', 'Hit@k：至少一个标注相关段进入前 k；Recall@3：每条查询相关段召回比例的宏平均；'
+              'MRR@3：前三首个相关段倒数排名的平均。前三无命中记 0。无答案查询单独计分，不混入上述分母。',
+              '', '“无答案仍返回候选”是候选返回率，不是 Agent 错误回答率。语义检索目前没有拒答阈值；'
+              '关键词和语义分数不可横向解释为置信度。未在本数据上调阈值或融合排序。',
+              '', '计时在同一脚本进程内，每种方法先预热一次，查询按数据集顺序串行运行。'
+              '不包含 HTTP、模型 API 或人工审看时间，也不是冷启动或压力测试。', '', '## 逐条结果', '',
+              '| ID | 查询 | 方法 | Hit@1 | Hit@3 | 前三候选（源秒数） |', '|---|---|---|---:|---:|---|']
+    for q in dataset['queries']:
+        for method, result in report['methods'].items():
+            row = next(r for r in result['queries'] if r['query_id'] == q['id'])
+            times = '；'.join(f"{r['start_ms']/1000:.2f}–{r['end_ms']/1000:.2f}"
+                              for r in row['response']['results']) or '无候选'
+            lines.append(f"| {q['id']} | {q['query']} | {method} | {fmt(row['scores']['hit_at_1'])} | "
+                         f"{fmt(row['scores']['hit_at_k'])} | {times} |")
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dataset', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--methods', nargs='+', choices=['keyword', 'semantic'],
+                        default=['keyword', 'semantic'])
+    args = parser.parse_args()
+    report = run(args.dataset, args.output, list(dict.fromkeys(args.methods)))
+    print(json.dumps({name: result['summary'] for name, result in report['methods'].items()},
+                     ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    main()

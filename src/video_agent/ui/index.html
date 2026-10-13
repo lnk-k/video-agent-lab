@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>叙片 · 视频粗剪工作台</title><link rel="stylesheet" href="/ui/style.css"><script src="/ui/app.js" defer></script></head>
+<body>
+<header><a class="brand" href="/">叙<span>片</span><small>STORYCUT / LOCAL</small></a><div class="project-switch"><label for="project">当前项目</label><select id="project" aria-label="当前项目"></select><button id="new-project" class="quiet">＋ 新建</button></div><span class="connection" id="connection">连接中</span></header>
+<main>
+<section class="intro"><div><div class="eyebrow">FROM FOOTAGE TO A STORY</div><h1>让素材，讲清楚一件事。</h1><p>找到原片中的表达，组织成一份可以审看的剪辑方案。</p></div><div class="summary"><strong id="count">0</strong><span>段素材</span><i></i><strong id="minutes">0</strong><span>分钟原片</span></div></section>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div class="workspace">
+<aside class="library panel"><div class="panel-title"><h2>01 <span>素材库</span></h2><button id="refresh" class="quiet" aria-label="刷新项目">刷新</button></div>
+<label class="upload" for="upload"><span class="upload-icon">＋</span><strong>导入视频</strong><small>课程、访谈或讲解 · 单文件 ≤ 512 MB</small></label><input id="upload" type="file" accept="video/*" hidden multiple>
+<div id="videos" class="video-list"></div>
+<div class="library-note"><span class="dot"></span>原始视频保留在本机<br><small>模型仅接收需求、文本和必要元数据。</small></div>
+</aside>
+<section class="viewer panel"><div class="panel-title"><h2>02 <span>预览与检索</span></h2><span class="tag" id="player-type">源素材</span></div>
+<div class="player-wrap"><video id="player" controls preload="metadata" playsinline></video><div id="player-empty"><span>▷</span><p>从素材或方案中选择一个片段</p></div></div>
+<div class="player-caption"><strong id="player-label">等待选择素材</strong><span id="range-label">原声 · 来源可追溯</span></div>
+<form id="search-form" class="search-bar"><input id="query" aria-label="搜索素材" placeholder="找一句话，或描述你想找的内容…" required maxlength="500"><select id="search-method" aria-label="检索方式"><option value="keyword">关键词</option><option value="semantic">语义</option></select><button type="submit">检索</button></form>
+<div class="section-label"><span>检索片段 / 原始转录</span><span id="search-info">选择素材查看转录</span></div><div id="segments" class="segments"><div class="empty">所有选段都会保留原始出处和时间。</div></div>
+</section>
+<section class="editor panel"><div class="panel-title"><h2>03 <span>剪辑方案</span></h2><span class="tag accent">AGENT</span></div>
+<form id="agent-form"><label for="instruction" class="field-label">这次想讲什么？</label><textarea id="instruction" rows="3" maxlength="2000" required placeholder="例如：介绍空间站的长期驻留目标与技术优势。"></textarea><div class="duration-fields"><label>目标时长 / 秒<input id="target" type="number" min="0.001" max="3600" step="0.001" value="40" required></label><label>硬上限 / 秒<input id="maximum" type="number" min="0.001" max="3600" step="0.001" value="45" required></label></div><div class="agent-actions"><select id="agent-mode" aria-label="生成或修改"><option value="new">生成新方案</option><option value="edit">修改当前版本</option></select><button id="generate" class="primary" type="submit">交给 Agent ↗</button></div><p class="hint">此操作调用已配置的模型 API，可能产生费用。</p></form>
+<div class="plan-select"><select id="plan" aria-label="选择剪辑方案"></select><select id="version" aria-label="选择方案版本"></select></div>
+<div id="plan-meta" class="plan-meta"><span class="empty">生成方案，或选择已有版本。</span></div><div id="clips" class="clips"></div>
+<div class="plan-actions"><button id="diff" class="quiet" disabled>查看版本差异</button><button id="restore" class="quiet" disabled>以此版恢复</button><button id="review" class="primary" disabled>审看并导出 →</button></div>
+<details id="diff-box" hidden><summary>与上一版本的差异</summary><div id="diff-content"></div></details>
+</section>
+</div>
+<section class="activity panel"><div class="panel-title"><h2>04 <span>任务与产出</span></h2><span class="hint" id="activity-state">自动更新进行中的任务</span></div><div id="activity"></div><details id="run-details" hidden><summary>Agent 运行详情</summary><div id="run-content"></div></details></section>
+<footer><span>叙片 / 从原始表达开始</span><span>自动转录可能有错字，发布前请复核。 <a href="/docs" target="_blank" rel="noreferrer">开发接口 ↗</a></span></footer>
+</main>
+<dialog id="project-dialog"><form id="project-form"><h2>新建项目</h2><label>项目名称<input id="project-name" maxlength="100" required></label><div class="dialog-actions"><button type="button" data-close="project-dialog">取消</button><button class="primary">创建</button></div></form></dialog>
+<dialog id="review-dialog"><h2>确认这个版本，再导出</h2><p id="review-summary"></p><div id="review-warnings"></div><p class="hint">输出原声 MP4 和独立 SRT。请核对原意、剪辑衔接及字幕错字。</p><label class="check"><input id="review-check" type="checkbox">我已审看以上具体版本，确认导出。</label><div class="dialog-actions"><button data-close="review-dialog">返回审看</button><button id="confirm-export" class="primary" disabled>确认并导出</button></div></dialog>
+</body></html>

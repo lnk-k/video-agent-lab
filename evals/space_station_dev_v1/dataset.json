@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "name": "space_station_dev_v1",
+  "split": "development",
+  "label_status": "AI_DRAFT_NOT_HUMAN_REVIEWED",
+  "label_scope": "仅针对冻结ASR文本可检索内容，不声称原视频没有相关内容",
+  "project_id": "be027431a3ed4a239c8a91f5265de6d8",
+  "unit": "chunk",
+  "corpus_file": "corpus.json",
+  "corpus_sha256": "e394e2faf4a49eedde2f754b29a927ac8ea393db475a52876b1bcb1e093bdfd3",
+  "source": {
+    "creator": "中国新闻网",
+    "title": "“年轻”的中国空间站有何看点和后发优势？",
+    "url": "https://commons.wikimedia.org/wiki/File:What_are_the_highlights_and_late-comer_advantages_of_the_new_Chinese_space_station.webm",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "modifications": "自动语音转录、合并检索段、AI拟定查询与相关性标签；文字可能识别错误。"
+  },
+  "known_previous_queries": [
+    "q01",
+    "q14",
+    "q17",
+    "q20",
+    "q21"
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "query": "软件",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_53da779ddce4e6c15ae61d2e",
+        "chunk_a97ebdd53208220b990da383"
+      ],
+      "rationale": "两段分别讨论软件规模和通过软件实现功能。"
+    },
+    {
+      "id": "q02",
+      "query": "自动化",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_a97ebdd53208220b990da383"
+      ],
+      "rationale": "该段明确提及通过自动化手段开展。"
+    },
+    {
+      "id": "q03",
+      "query": "连续长期驻留",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_7bc2773e4dd548e52b54118d"
+      ],
+      "rationale": "该段给出建设目标；ASR 将“驻留”写作“住流”。"
+    },
+    {
+      "id": "q04",
+      "query": "后续扩展建设",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_63b9bebc59af9209f2d6e433"
+      ],
+      "rationale": "该段提到在现有基础上持续扩展。"
+    },
+    {
+      "id": "q05",
+      "query": "美国和俄罗斯",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_354a87af02b493371f1f3fa0"
+      ],
+      "rationale": "该段明确列出两个国家。"
+    },
+    {
+      "id": "q06",
+      "query": "运营时的问题",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_7204662cd0c45ebc3003bb53"
+      ],
+      "rationale": "该段明确提及运营问题。"
+    },
+    {
+      "id": "q07",
+      "query": "电子信息技术更新换代",
+      "group": "literal",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_53da779ddce4e6c15ae61d2e"
+      ],
+      "rationale": "该段明确描述技术更新换代。"
+    },
+    {
+      "id": "q08",
+      "query": "这次空间站发射是在哪一天进行的",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_610dc13123529651c770e234"
+      ],
+      "rationale": "开头转录明确给出4月29日，不推断年份。"
+    },
+    {
+      "id": "q09",
+      "query": "建造自己的空间站最主要想实现什么",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_7bc2773e4dd548e52b54118d"
+      ],
+      "rationale": "建设目标是中国人在太空连续长期驻留。"
+    },
+    {
+      "id": "q10",
+      "query": "受访者说中国空间站一共有几个看点",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_7bc2773e4dd548e52b54118d"
+      ],
+      "rationale": "该段只说明三个看点；不要求列出三个具体内容。"
+    },
+    {
+      "id": "q11",
+      "query": "空间站现在规模不大，以后还能继续扩建吗",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_63b9bebc59af9209f2d6e433"
+      ],
+      "rationale": "规模适度、构型简洁且可继续扩展。"
+    },
+    {
+      "id": "q12",
+      "query": "中国的建造时间比国际空间站晚了多久",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_63b9bebc59af9209f2d6e433"
+      ],
+      "rationale": "该段给出晚20多年。"
+    },
+    {
+      "id": "q13",
+      "query": "国际空间站第一块模块是哪一年发射的",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_63b9bebc59af9209f2d6e433"
+      ],
+      "rationale": "转录给出1998年，发射被写作发售。"
+    },
+    {
+      "id": "q14",
+      "query": "国际空间站由哪些国家共同维护",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_354a87af02b493371f1f3fa0"
+      ],
+      "rationale": "该段提及十几个国家及主要的美国、俄罗斯，不要求完整名单。"
+    },
+    {
+      "id": "q15",
+      "query": "现有规模和构型借鉴了先前空间站的哪些经验",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_354a87af02b493371f1f3fa0",
+        "chunk_7204662cd0c45ebc3003bb53"
+      ],
+      "rationale": "两段均说明参考前代空间站的发展与运营经验。"
+    },
+    {
+      "id": "q16",
+      "query": "做得太复杂会带来什么运行上的麻烦",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_354a87af02b493371f1f3fa0",
+        "chunk_7204662cd0c45ebc3003bb53"
+      ],
+      "rationale": "相邻两段分别引出复杂性和运营问题，任一可作为上下文入口。"
+    },
+    {
+      "id": "q17",
+      "query": "比早期建成的空间站晚起步有什么好处",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_53da779ddce4e6c15ae61d2e"
+      ],
+      "rationale": "该段说明后发技术优势，开头的问题本身不算答案。"
+    },
+    {
+      "id": "q18",
+      "query": "和前面两个空间站比，软件体量有什么变化",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_53da779ddce4e6c15ae61d2e"
+      ],
+      "rationale": "该段明确软件规模可能更大。"
+    },
+    {
+      "id": "q19",
+      "query": "有些功能不靠硬件，还能靠什么来完成",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_a97ebdd53208220b990da383"
+      ],
+      "rationale": "该段对比硬件、软件与自动化。"
+    },
+    {
+      "id": "q20",
+      "query": "通过编程让空间站自动完成任务",
+      "group": "paraphrase",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_a97ebdd53208220b990da383"
+      ],
+      "rationale": "软件和自动化表达是对应证据；这是已知开发失败查询。"
+    },
+    {
+      "id": "q21",
+      "query": "如何制作巧克力蛋糕",
+      "group": "no_answer_unrelated",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录没有食品制作信息。"
+    },
+    {
+      "id": "q22",
+      "query": "怎么给自行车更换轮胎",
+      "group": "no_answer_unrelated",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录没有自行车维修信息。"
+    },
+    {
+      "id": "q23",
+      "query": "这篇视频讲了哪种股票投资策略",
+      "group": "no_answer_unrelated",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录没有证券投资信息。"
+    },
+    {
+      "id": "q24",
+      "query": "种植番茄需要多久浇一次水",
+      "group": "no_answer_unrelated",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录没有农业浇水信息。"
+    },
+    {
+      "id": "q25",
+      "query": "怎样设置相机的夜景曝光参数",
+      "group": "no_answer_unrelated",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录没有摄影曝光设置。"
+    },
+    {
+      "id": "q26",
+      "query": "中国空间站总共花了多少钱",
+      "group": "no_answer_related",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "涉及空间站但冻结转录没有建设费用。"
+    },
+    {
+      "id": "q27",
+      "query": "中国空间站的总质量是多少吨",
+      "group": "no_answer_related",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "讨论规模不等于给出具体质量数字。"
+    },
+    {
+      "id": "q28",
+      "query": "航天员一次任务准确驻留多少天",
+      "group": "no_answer_related",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "长期驻留目标不等于具体任务天数。"
+    },
+    {
+      "id": "q29",
+      "query": "空间站太阳能电池板发电功率是多少千瓦",
+      "group": "no_answer_related",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录没有太阳能板功率。"
+    },
+    {
+      "id": "q30",
+      "query": "空间站使用哪一种编程语言编写软件",
+      "group": "no_answer_related",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "提及软件规模但未说明编程语言。"
+    }
+  ]
+}
