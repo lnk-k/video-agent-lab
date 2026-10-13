@@ -35,10 +35,14 @@ def candidates(settings, project_id, unit="segment"):
 
 
 def search(settings, project_id, query, limit, unit="segment"):
+    return search_rows(candidates(settings, project_id, unit), query, limit)
+
+
+def search_rows(rows, query, limit):
+    """Shared ranker for live candidates and explicit frozen evaluation snapshots."""
     tokens = terms(query)
     if not tokens:
         return []
-    rows = candidates(settings, project_id, unit)
     matches = []
     for row in rows:
         matched = tokens & terms(row["text"])

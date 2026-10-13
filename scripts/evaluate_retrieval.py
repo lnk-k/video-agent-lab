@@ -1,5 +1,6 @@
 """Evaluate production retrieval against a frozen development corpus and labels."""
 import argparse
+import hashlib
 import json
 import platform
 import statistics
@@ -10,26 +11,32 @@ from pathlib import Path
 
 from video_agent.config import Settings
 from video_agent.retrieval_eval import fingerprint, score_query, summarize, validate_dataset
-from video_agent.search import candidates, search
+from video_agent.search import candidates, search, search_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(dataset_path, output, methods):
+def run(dataset_path, output, methods, corpus_mode='live'):
+    if corpus_mode not in ('live', 'frozen') or not methods or not set(methods) <= {'keyword', 'semantic'}:
+        raise ValueError('Invalid corpus mode or methods')
     if output.exists():
         raise ValueError('Output already exists; use a new directory to retain history')
     dataset = json.loads(dataset_path.read_text())
     corpus = json.loads((dataset_path.parent / dataset['corpus_file']).read_text())
     validate_dataset(dataset, corpus)
     settings = Settings.from_env()
-    live = candidates(settings, dataset['project_id'], 'chunk')
+    live = candidates(settings, dataset['project_id'], 'chunk') if corpus_mode == 'live' else corpus
     if fingerprint(live) != fingerprint(corpus):
         raise ValueError('Active transcripts/chunks differ from the frozen corpus')
     results, warmups = {}, {}
     for method in methods:
         if method == 'semantic':
-            from video_agent.semantic import semantic_search
+            from video_agent.semantic import semantic_search, semantic_search_rows
         def retrieve(query):
+            if corpus_mode == 'frozen':
+                if method == 'keyword':
+                    return {'results': search_rows(corpus, query, 3)}
+                return semantic_search_rows(settings, 'frozen:'+fingerprint(corpus), corpus, query, 3, 'chunk')
             if method == 'keyword':
                 return {'results': search(settings, dataset['project_id'], query, 3, 'chunk')}
             return semantic_search(settings, dataset['project_id'], query, 3, 'chunk')
@@ -53,16 +60,18 @@ def run(dataset_path, output, methods):
                        for group in sorted({r['group'] for r in rows})},
             'median_warm_seconds': statistics.median(row['seconds'] for row in rows),
             'queries': rows}
-    if fingerprint(candidates(settings, dataset['project_id'], 'chunk')) != fingerprint(corpus):
+    if corpus_mode == 'live' and fingerprint(candidates(settings, dataset['project_id'], 'chunk')) != fingerprint(corpus):
         raise ValueError('Corpus changed during evaluation; result discarded')
     sources = ['src/video_agent/search.py', 'src/video_agent/semantic.py',
                'src/video_agent/segments.py', 'src/video_agent/retrieval_eval.py',
                'scripts/evaluate_retrieval.py']
     report = {'schema': 1, 'dataset': dataset, 'dataset_sha256': fingerprint(dataset),
               'created_at': datetime.now(timezone.utc).isoformat(), 'k': 3,
+              'corpus_mode': corpus_mode, 'corpus_sha256': fingerprint(corpus),
+              'candidate_count': len(corpus), 'reads_active_database': corpus_mode == 'live',
               'environment': {'python': platform.python_version(), 'platform': platform.platform(),
                               'jieba': version('jieba'), 'opencc': version('opencc-python-reimplemented')},
-              'source_sha256': {p: __import__('hashlib').sha256((ROOT / p).read_bytes()).hexdigest()
+              'source_sha256': {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
                                 for p in sources},
               'warmup_seconds': warmups, 'methods': results}
     output.mkdir(parents=True)
@@ -74,6 +83,7 @@ def run(dataset_path, output, methods):
 def markdown(report):
     dataset = report['dataset']
     lines = ['# 检索开发基线报告', '', f"数据集：{dataset['name']}；标签状态：{dataset['label_status']}。",
+             '', f"语料模式：{report.get('corpus_mode', 'live')}；候选数：{report.get('candidate_count', '未记录')}。冻结模式只评估快照文本排序，不验证当前素材库、原视频或 ASR。",
              '', '仅评估冻结转录中的候选排序。标签由 AI 根据转录拟定，尚未人工听审；'
              '同一视频上的相关查询不是独立样本，不能用作泛化或科研结论。', '',
              '| 方法 | 有答案/无答案条数 | Hit@1 | Hit@3 | Recall@3 | MRR@3 | 无答案仍返回候选 | 热运行中位 ms |',
@@ -107,10 +117,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dataset', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--corpus-mode', choices=['live', 'frozen'], default='live',
+                        help='live checks active database; frozen ranks corpus.json without a database')
     parser.add_argument('--methods', nargs='+', choices=['keyword', 'semantic'],
                         default=['keyword', 'semantic'])
     args = parser.parse_args()
-    report = run(args.dataset, args.output, list(dict.fromkeys(args.methods)))
+    report = run(args.dataset, args.output, list(dict.fromkeys(args.methods)), args.corpus_mode)
     print(json.dumps({name: result['summary'] for name, result in report['methods'].items()},
                      ensure_ascii=False, indent=2))
 

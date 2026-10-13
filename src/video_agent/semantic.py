@@ -60,6 +60,11 @@ def cache_key(project_id, unit, rows, config):
 
 def semantic_search(settings, project_id, query, limit, unit="segment"):
     rows = candidates(settings, project_id, unit)
+    return semantic_search_rows(settings, project_id, rows, query, limit, unit)
+
+
+def semantic_search_rows(settings, project_id, rows, query, limit, unit="segment"):
+    """Same model, preprocessing, cache and ranking for an explicit candidate set."""
     if not rows or not re.search(r"\w", query):
         return {"results": [], "cache_hit": False, "model": MODEL, "revision": REVISION}
     # Serialize local inference and cache writes within the API process.

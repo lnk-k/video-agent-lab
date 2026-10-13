@@ -1,0 +1,20 @@
+{
+  "comparison": {
+    "keyword": {
+      "identical_rankings": 30,
+      "total_queries": 30,
+      "metrics_identical": true,
+      "max_score_delta": 0.0
+    },
+    "semantic": {
+      "identical_rankings": 30,
+      "total_queries": 30,
+      "metrics_identical": true,
+      "max_score_delta": 0.0
+    }
+  },
+  "old_result_sha256": "602c199b377b54959b8b0b64d3f4254f374254ebf6f72d7ae1de8f1e6758466d",
+  "new_result_sha256": "f44fffce0d7f402019dfc7a7e3baf4988c49d94c4b8439f40276f8226497a1cb",
+  "live_drift_rejected": true,
+  "dataset_hash_identical": true
+}
