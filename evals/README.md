@@ -38,3 +38,18 @@
 本次实测报告：`results/space_station_dev_v1_20261013/report.md`。失败分析见 `../docs/检索评测第一轮.md`。
 
 冻结复跑：`results/space_station_dev_v1_frozen_20261013/report.md`；逐条一致性证据：同目录 `reproduction_check.json`。两种方法各 30 条排名与分数和原报告一致；耗时随运行环境波动，不要求相等。验收说明见 `../docs/冻结评测复现验收.md`。
+
+## 多素材数据集（multisource_v1）
+
+2026-10-13 新增：3 段素材、41 个检索段、34 条 AI 草稿查询（28 有答案 / 6 无答案），含 3 条跨素材同主题查询。划分方式为**按源视频隔离**：development 只用空间站素材（沿用旧基线的素材与转录版本），test 用周建平访谈与陈佩斯访谈（均为纠错后的转录 v2）。
+
+```bash
+.venv/bin/python scripts/evaluate_retrieval.py \
+  --dataset evals/multisource_v1/dataset.json \
+  --corpus-mode frozen \
+  --output evals/results/multisource_v1_frozen_20261013
+```
+
+报告会额外给出按 `split` 的细分指标。划分说明见 `dataset.json` 的 `split_method`/`split_caveat`：test 素材的转录在标注前已读过，因此它是“按源视频隔离的记录”，**不是**未见过的独立测试集，也不能对外宣称泛化能力。旧数据集 `space_station_dev_v1` 与旧结果目录均未改动，仍可用 `--corpus-mode frozen` 复跑。
+
+实测报告：`results/multisource_v1_frozen_20261013/report.md`；失败分析见 `../docs/多素材检索评测第一轮.md`。

@@ -52,12 +52,15 @@ def run(dataset_path, output, methods, corpus_mode='live'):
             if not set(ranked) <= {row['id'] for row in corpus}:
                 raise ValueError('Retriever returned IDs outside frozen corpus')
             rows.append({'query_id': q['id'], 'query': q['query'], 'group': q['group'],
+                         'split': q.get('split', dataset.get('split', 'unspecified')),
                          'seconds': seconds, 'scores': score_query(q, ranked),
                          'response': response})
         results[method] = {
             'summary': summarize([row['scores'] for row in rows]),
             'groups': {group: summarize([r['scores'] for r in rows if r['group'] == group])
                        for group in sorted({r['group'] for r in rows})},
+            'splits': {split: summarize([r['scores'] for r in rows if r['split'] == split])
+                       for split in sorted({r['split'] for r in rows})},
             'median_warm_seconds': statistics.median(row['seconds'] for row in rows),
             'queries': rows}
     if corpus_mode == 'live' and fingerprint(candidates(settings, dataset['project_id'], 'chunk')) != fingerprint(corpus):
@@ -96,6 +99,22 @@ def markdown(report):
                                           'reciprocal_rank_at_k','no_answer_candidate_rate')]
         lines.append(f"| {method} | {s['answerable_count']}/{s['no_answer_count']} | "
                      + ' | '.join(metrics) + f" | {result['median_warm_seconds']*1000:.2f} |")
+    splits = sorted({split for result in report['methods'].values() for split in result.get('splits', {})})
+    if len(splits) > 1 or (splits and splits != ['unspecified']):
+        lines += ['', '### 按数据划分', '',
+                  '| 划分 | 方法 | 有答案/无答案条数 | Hit@1 | Hit@3 | Recall@3 | MRR@3 | 无答案仍返回候选 |',
+                  '|---|---|---:|---:|---:|---:|---:|---:|']
+        for split in splits:
+            for method, result in report['methods'].items():
+                s = result.get('splits', {}).get(split)
+                if not s:
+                    continue
+                metrics = [fmt(s[key]) for key in ('hit_at_1','hit_at_k','recall_at_k',
+                                                  'reciprocal_rank_at_k','no_answer_candidate_rate')]
+                lines.append(f"| {split} | {method} | {s['answerable_count']}/{s['no_answer_count']} | "
+                             + ' | '.join(metrics) + ' |')
+        lines += ['', f"划分方式：{dataset.get('split_method', '未记录')}",
+                  f"划分说明：{dataset.get('split_caveat', '未记录')}"]
     lines += ['', 'Hit@k：至少一个标注相关段进入前 k；Recall@3：每条查询相关段召回比例的宏平均；'
               'MRR@3：前三首个相关段倒数排名的平均。前三无命中记 0。无答案查询单独计分，不混入上述分母。',
               '', '“无答案仍返回候选”是候选返回率，不是 Agent 错误回答率。语义检索目前没有拒答阈值；'

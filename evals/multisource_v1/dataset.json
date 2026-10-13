@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "name": "multisource_v1",
+  "split": "development+test",
+  "split_method": "按源视频隔离：development 仅来自 space-station.webm（沿用旧单素材基线的素材与转录版本）；test 来自周建平访谈与陈佩斯访谈两个源视频，含跨素材同主题查询。",
+  "split_caveat": "两个划分均未人工复核标签；test 素材的转录文本在标注前已读过，因此只能算‘按源视频隔离的记录’，不能对外宣称是未见过的独立测试集。",
+  "label_status": "AI_DRAFT_NOT_HUMAN_REVIEWED",
+  "label_scope": "仅针对冻结ASR文本可检索内容，不声称原视频没有相关内容",
+  "project_id": "be027431a3ed4a239c8a91f5265de6d8",
+  "unit": "chunk",
+  "corpus_file": "corpus.json",
+  "corpus_sha256": "8eb0e75c47d9a1c264d1d58d51c81254fe2318a23fc10508952de6b5de08f233",
+  "sources": [
+    {
+      "split": "development",
+      "video_id": "96befed35ad7486e81cb960770fa5763",
+      "transcript_version": 1,
+      "creator": "中国新闻网",
+      "title": "“年轻”的中国空间站有何看点和后发优势？",
+      "url": "https://commons.wikimedia.org/wiki/File:What_are_the_highlights_and_late-comer_advantages_of_the_new_Chinese_space_station.webm",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "modifications": "自动语音转录、合并检索段、AI拟定查询与相关性标签；文字可能识别错误。"
+    },
+    {
+      "split": "test",
+      "video_id": "6e8cde8ba48246d58788889bfae82b54",
+      "transcript_version": 2,
+      "creator": "中国新闻网",
+      "title": "专访周建平：如何把中国空间站建成为国家太空实验室",
+      "url": "https://commons.wikimedia.org/wiki/File:2021年3月10日_专访周建平：如何把中国空间站建成为国家太空实验室.webm",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "modifications": "自动语音转录后按本片画面字幕做简繁归一与专名/数字纠错（v2），合并检索段、AI拟定查询与相关性标签。"
+    },
+    {
+      "split": "test",
+      "video_id": "16dec54c2a4c4d358d6d1b97e5b10ad8",
+      "transcript_version": 2,
+      "creator": "中国新闻网",
+      "title": "【星访谈】专访陈佩斯：希望喜剧艺术回到本身",
+      "url": "https://commons.wikimedia.org/wiki/File:2020年11月7日【星访谈】专访陈佩斯：希望喜剧艺术回到本身.webm",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "modifications": "自动语音转录后按本片画面字幕修正人名（v2），合并检索段、AI拟定查询与相关性标签。"
+    }
+  ],
+  "known_previous_queries": [],
+  "queries": [
+    {
+      "id": "d01",
+      "query": "空间站规模",
+      "group": "paraphrase",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_354a87af02b493371f1f3fa0",
+        "chunk_7204662cd0c45ebc3003bb53"
+      ],
+      "rationale": "两段分别解释规模适度的选择与构型，说明规模是主动选择的结果。"
+    },
+    {
+      "id": "d02",
+      "query": "后发优势",
+      "group": "literal",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_53da779ddce4e6c15ae61d2e"
+      ],
+      "rationale": "明确指出建造时间晚带来的新技术与电子信息技术更新换代。"
+    },
+    {
+      "id": "d03",
+      "query": "软件规模",
+      "group": "literal",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_53da779ddce4e6c15ae61d2e",
+        "chunk_a97ebdd53208220b990da383"
+      ],
+      "rationale": "一段比较软件规模更大，另一段说明通过软件与自动化实现功能。"
+    },
+    {
+      "id": "d04",
+      "query": "自动化手段",
+      "group": "paraphrase",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_a97ebdd53208220b990da383"
+      ],
+      "rationale": "末段直接说明用软件与自动化手段开展功能。"
+    },
+    {
+      "id": "d05",
+      "query": "国际空间站建造时间",
+      "group": "literal",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_63b9bebc59af9209f2d6e433"
+      ],
+      "rationale": "给出国际空间站 1998 年发射首个模块、中国晚 20 多年的对比。"
+    },
+    {
+      "id": "d06",
+      "query": "连续长期驻留",
+      "group": "literal",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_7bc2773e4dd548e52b54118d"
+      ],
+      "rationale": "说明主要目标是实现中国人在太空连续长期驻留，并列出三个看点。"
+    },
+    {
+      "id": "d07",
+      "query": "在轨建造",
+      "group": "literal",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_610dc13123529651c770e234"
+      ],
+      "rationale": "片头介绍已全面转入空间站在轨建造阶段。"
+    },
+    {
+      "id": "d08",
+      "query": "空间站由哪些国家维护",
+      "group": "paraphrase",
+      "split": "development",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_354a87af02b493371f1f3fa0"
+      ],
+      "rationale": "提到国际空间站由十几个国家维护、主要由美俄开展。"
+    },
+    {
+      "id": "d09",
+      "query": "氧气循环系统故障",
+      "group": "no_answer",
+      "split": "development",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录中没有环控生保或氧气系统内容，属同题材但不在素材内的无答案查询。"
+    },
+    {
+      "id": "d10",
+      "query": "宇航员出舱作业流程",
+      "group": "no_answer",
+      "split": "development",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "素材只做总体介绍，没有出舱作业步骤。"
+    },
+    {
+      "id": "t01",
+      "query": "国家太空实验室",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_dd29ff16be7cad2e0934583d",
+        "chunk_8718e624d304b7f7b454dc67",
+        "chunk_6f14bb7e139aeb2840c7cd7e"
+      ],
+      "rationale": "三段分别讲建设目标、建成在轨稳定运行的国家太空实验室、以及太空实验室目标下的设施选型。"
+    },
+    {
+      "id": "t02",
+      "query": "在轨建造任务阶段",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_d46e44481dbd5d88d2180c48"
+      ],
+      "rationale": "直接说明已全面转入空间站在轨建造任务阶段。"
+    },
+    {
+      "id": "t03",
+      "query": "11次发射",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_efbc5f72e2fb65c955bb9439"
+      ],
+      "rationale": "明确今明两年通过 11 次发射完成中国空间站建设。"
+    },
+    {
+      "id": "t04",
+      "query": "天和核心舱",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_bf163315a625e8cba4dbce5b"
+      ],
+      "rationale": "末段提到空间站天和核心舱已运抵文昌航天发射场。"
+    },
+    {
+      "id": "t05",
+      "query": "长征五号B遥二",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_bf163315a625e8cba4dbce5b"
+      ],
+      "rationale": "同一段提到承担发射任务的长征五号 B 遥二运载火箭。"
+    },
+    {
+      "id": "t06",
+      "query": "航天员乘组选拔",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_d46e44481dbd5d88d2180c48",
+        "chunk_91e35dc006837a54f227211a"
+      ],
+      "rationale": "一段说明 4 次载人飞行乘组已选定并开展训练，另一段说明从第一批、第二批中选拔。"
+    },
+    {
+      "id": "t07",
+      "query": "长期驻留六个月",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_91e35dc006837a54f227211a"
+      ],
+      "rationale": "该段提到乘组长期驻留将达到六个月。"
+    },
+    {
+      "id": "t08",
+      "query": "国际合作实验项目",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_f73ad60649bf00f43d5532c8",
+        "chunk_840e76bc522666551cd720f7"
+      ],
+      "rationale": "一段讲与联合国推进首批实验项目，另一段讲与多国研究机构签署合作协议。"
+    },
+    {
+      "id": "t09",
+      "query": "欢迎国外科学家",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_d3d5c1d100c8b4ed262f2b3b"
+      ],
+      "rationale": "明确欢迎全球所有国别科学家参与中国空间站科学实验。"
+    },
+    {
+      "id": "t10",
+      "query": "周建平是谁",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_68cc02465e68796e9239e8c0"
+      ],
+      "rationale": "该段给出身份：全国政协委员、中国载人航天工程总设计师。"
+    },
+    {
+      "id": "t11",
+      "query": "登月方案论证",
+      "group": "no_answer",
+      "split": "test",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "冻结转录中没有载人登月内容（该内容在未采用的备选素材中）。"
+    },
+    {
+      "id": "t12",
+      "query": "空间站轨道高度是多少",
+      "group": "no_answer",
+      "split": "test",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "素材未给出轨道高度数值。"
+    },
+    {
+      "id": "t13",
+      "query": "金牌喜剧班导师",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_95ecb71c5d73c69d0f1939ad"
+      ],
+      "rationale": "片头介绍金牌喜剧班的三位金牌导师。"
+    },
+    {
+      "id": "t14",
+      "query": "为什么同意参加节目",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_ead8ea69afb0f8558d70ef97"
+      ],
+      "rationale": "说明与导演组交流后达成一致方向因而同意参加。"
+    },
+    {
+      "id": "t15",
+      "query": "喜剧有没有规律",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_4458a920d6ac860bdff1a837",
+        "chunk_008f7f14ef1ee6424ffb9610"
+      ],
+      "rationale": "两段用算式与公式类比，说明喜剧有规律可依、有技术技巧。"
+    },
+    {
+      "id": "t16",
+      "query": "段子手",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_ff13dfb9a537d61c96a5a400",
+        "chunk_2f5c6af3340580f4953b1594"
+      ],
+      "rationale": "两段讨论靠偶然走红与主动创作规律的差别。"
+    },
+    {
+      "id": "t17",
+      "query": "直播和短视频",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_1c88c82d4292bb125244eb26",
+        "chunk_d1f19a0ef890dc4be5a0bd44"
+      ],
+      "rationale": "讨论技术手段发展、艺术需要适应，以及刷视频带来的即时快乐。"
+    },
+    {
+      "id": "t18",
+      "query": "艺术回到本身",
+      "group": "literal",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_05190bffafa35fab1cab6788"
+      ],
+      "rationale": "明确提出希望艺术回到本身、回到艺术的本体。"
+    },
+    {
+      "id": "t19",
+      "query": "我吃这碗饭几十年",
+      "group": "paraphrase",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_2f5c6af3340580f4953b1594"
+      ],
+      "rationale": "该段提到自己这碗饭吃了几十年、四十多年。"
+    },
+    {
+      "id": "t20",
+      "query": "京剧唱腔教学",
+      "group": "no_answer",
+      "split": "test",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "素材只谈喜剧创作与传承，没有京剧唱腔教学内容。"
+    },
+    {
+      "id": "t21",
+      "query": "春晚小品排练细节",
+      "group": "no_answer",
+      "split": "test",
+      "answerable": false,
+      "relevant_ids": [],
+      "rationale": "素材没有春晚节目排练的具体内容。"
+    },
+    {
+      "id": "t22",
+      "query": "空间站",
+      "group": "cross_source",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_610dc13123529651c770e234",
+        "chunk_354a87af02b493371f1f3fa0",
+        "chunk_dd29ff16be7cad2e0934583d",
+        "chunk_d46e44481dbd5d88d2180c48",
+        "chunk_6d841e78ea2b039fc4fb97af",
+        "chunk_840e76bc522666551cd720f7"
+      ],
+      "rationale": "同主题跨两段素材：空间站建造、规模、太空实验室、在轨建造、设施升级与国际合作。"
+    },
+    {
+      "id": "t23",
+      "query": "载人航天",
+      "group": "cross_source",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_dd29ff16be7cad2e0934583d",
+        "chunk_d46e44481dbd5d88d2180c48",
+        "chunk_d3d5c1d100c8b4ed262f2b3b"
+      ],
+      "rationale": "跨素材涉及载人航天的目标、阶段任务与事业宗旨。"
+    },
+    {
+      "id": "t24",
+      "query": "建造时间晚",
+      "group": "cross_source",
+      "split": "test",
+      "answerable": true,
+      "relevant_ids": [
+        "chunk_63b9bebc59af9209f2d6e433",
+        "chunk_efbc5f72e2fb65c955bb9439"
+      ],
+      "rationale": "两段素材以不同表述说明建造时间晚带来的差异。"
+    }
+  ]
+}
