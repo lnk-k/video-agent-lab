@@ -1,0 +1,81 @@
+{
+  "task_id": "T04",
+  "title": "锁定第一段后的定点修改",
+  "expectation": "生成新版本；第一段引用与锁定保持不变，只有第二段变化",
+  "request": {
+    "instruction": "保留第一段不变，把第二段换成更侧重技术创新与后发优势的内容，总时长控制在 25 秒以内。",
+    "target_duration_ms": 22000,
+    "max_duration_ms": 25000,
+    "base_plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+    "base_version": 3
+  },
+  "submit_status": 202,
+  "outcome": "succeeded",
+  "error": null,
+  "run_id": "d5e6d70996244428a5162ef4dae1370f",
+  "model": "deepseek-v4-pro",
+  "seconds": 18.08,
+  "rounds": 3,
+  "tool_calls": 4,
+  "tool_names": [
+    "search_segments",
+    "search_segments",
+    "get_segment_context",
+    "propose_plan"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"后发优势 新技术 电子信息技术 更新换代\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"空间站 技术创新 电子技术\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"4805b51f149f44eea3d679a5871b444f\"}"
+    },
+    {
+      "round": 3,
+      "tool": "propose_plan",
+      "arguments": "{\"title\": \"中国空间站的长期驻留目标与后发技术优势\", \"target_duration_ms\": 22000, \"max_duration_ms\": 25000, \"clips\": [{\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"39594378f66f4c24b60f0f3d7cf5f175\"], \"start_ms\": 22440, \"end_ms\": 29400}, {\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"e9e5ea3911ca4951a4f662413dedda5f\", \"4805b51f149f44eea3d679a5871b444f\"], \"start_ms\": 112720, \"end_ms\": 128880}]}"
+    }
+  ],
+  "prompt_tokens": 13820,
+  "completion_tokens": 1216,
+  "total_tokens": 15036,
+  "plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+  "plan_version": 4,
+  "validation_valid": true,
+  "total_duration_ms": 23120,
+  "warnings": [
+    "target_duration_difference"
+  ],
+  "errors": [],
+  "timeline": [
+    {
+      "clip_index": 0,
+      "video_id": "96befed35ad7486e81cb960770fa5763",
+      "source_start_ms": 22440,
+      "source_end_ms": 29400,
+      "timeline_start_ms": 0,
+      "timeline_end_ms": 6960,
+      "transcript_version": 1,
+      "text": "王维指出 建设中国自己的空间站 主要目标是实现中国人在太空连续长期的住流"
+    },
+    {
+      "clip_index": 1,
+      "video_id": "96befed35ad7486e81cb960770fa5763",
+      "source_start_ms": 112720,
+      "source_end_ms": 128880,
+      "timeline_start_ms": 6960,
+      "timeline_end_ms": 23120,
+      "transcript_version": 1,
+      "text": "王维说 因为建造时间晚 一些新技术 特别是电子信息技术 相对前面两个空间站以实现更新换代 像空间站应该说我们现在这种软件的规模 可能比前面两个空间站会要更大一点 更多的功能的话"
+    }
+  ]
+}

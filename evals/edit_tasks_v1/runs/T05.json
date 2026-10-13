@@ -1,0 +1,71 @@
+{
+  "task_id": "T05",
+  "title": "修改时超硬上限（应被拒绝）",
+  "expectation": "模型应反馈硬上限不可放宽；要么生成不超过 10000 毫秒的方案，要么明确失败，不得产出超限方案",
+  "request": {
+    "instruction": "把方案压到 10 秒以内，删除大部分内容。",
+    "target_duration_ms": 9000,
+    "max_duration_ms": 10000,
+    "base_plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+    "base_version": 4
+  },
+  "submit_status": 202,
+  "outcome": "succeeded",
+  "error": null,
+  "run_id": "53f2a801e479495c9f798397a47fc15a",
+  "model": "deepseek-v4-pro",
+  "seconds": 18.07,
+  "rounds": 3,
+  "tool_calls": 4,
+  "tool_names": [
+    "get_segment_context",
+    "get_segment_context",
+    "propose_plan",
+    "propose_plan"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"e9e5ea3911ca4951a4f662413dedda5f\"}"
+    },
+    {
+      "round": 1,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"4805b51f149f44eea3d679a5871b444f\"}"
+    },
+    {
+      "round": 2,
+      "tool": "propose_plan",
+      "arguments": "{\"title\": \"中国空间站的长期驻留目标与后发技术优势\", \"target_duration_ms\": 9000, \"max_duration_ms\": 10000, \"clips\": [{\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"39594378f66f4c24b60f0f3d7cf5f175\"], \"start_ms\": 22440, \"end_ms\": 29400}, {\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"e9e5ea3911ca4951a4f662413dedda5f\"], \"start_ms\": 112720, \"end_ms\": 114720}]}"
+    },
+    {
+      "round": 3,
+      "tool": "propose_plan",
+      "arguments": "{\"clips\": [{\"end_ms\": 29400, \"segment_ids\": [\"39594378f66f4c24b60f0f3d7cf5f175\"], \"start_ms\": 22440, \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"video_id\": \"96befed35ad7486e81cb960770fa5763\"}], \"max_duration_ms\": 10000, \"target_duration_ms\": 9000, \"title\": \"中国空间站的长期驻留目标与后发技术优势\"}"
+    }
+  ],
+  "prompt_tokens": 9402,
+  "completion_tokens": 1272,
+  "total_tokens": 10674,
+  "plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+  "plan_version": 5,
+  "validation_valid": true,
+  "total_duration_ms": 6960,
+  "warnings": [
+    "target_duration_difference"
+  ],
+  "errors": [],
+  "timeline": [
+    {
+      "clip_index": 0,
+      "video_id": "96befed35ad7486e81cb960770fa5763",
+      "source_start_ms": 22440,
+      "source_end_ms": 29400,
+      "timeline_start_ms": 0,
+      "timeline_end_ms": 6960,
+      "transcript_version": 1,
+      "text": "王维指出 建设中国自己的空间站 主要目标是实现中国人在太空连续长期的住流"
+    }
+  ]
+}

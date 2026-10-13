@@ -1,0 +1,147 @@
+{
+  "task_id": "T01",
+  "title": "同主题跨素材组织一分钟介绍",
+  "expectation": "生成未确认方案；引用必须来自已检索片段，且来自两段空间站素材",
+  "request": {
+    "instruction": "使用已入库的中国空间站素材（空间站访谈与周建平访谈）组织一段约 40 秒的介绍，按“为什么要建、如何建造、有什么优势”顺序，全部使用原声，不要使用喜剧访谈内容。",
+    "target_duration_ms": 40000,
+    "max_duration_ms": 45000
+  },
+  "submit_status": 202,
+  "outcome": "succeeded",
+  "error": null,
+  "run_id": "4b860aca405b4707af7b0edbccb05e47",
+  "model": "deepseek-v4-pro",
+  "seconds": 30.13,
+  "rounds": 5,
+  "tool_calls": 12,
+  "tool_names": [
+    "search_segments",
+    "search_segments",
+    "search_segments",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "propose_plan",
+    "propose_plan"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"为什么要建中国空间站\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"如何建造空间站\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"空间站有什么优势\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"14d51a8e4c204b1ead7bf01716f44608\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"da22d4140dd44062a479d2d310451e79\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"fda20f5405c74260b0c269cb81115e15\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"0a11bf1f4ad148e1a3fee4afd2ac55ee\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"c8568fe3035a4d53bb53eae1a7f4e20d\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"5bbb87b1bf564b4daa8945b9a98cd685\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"4805b51f149f44eea3d679a5871b444f\"}"
+    },
+    {
+      "round": 4,
+      "tool": "propose_plan",
+      "arguments": "{\"title\": \"中国空间站：为什么要建、如何建造、有什么优势\", \"target_duration_ms\": 40000, \"max_duration_ms\": 45000, \"clips\": [{\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"14d51a8e4c204b1ead7bf01716f44608\", \"047529d55d0e43a2af526859049790d1\"], \"start_ms\": 0, \"end_ms\": 14000}, {\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"39594378f66f4c24b60f0f3d7cf5f175\"], \"start_ms\": 22440, \"end_ms\": 29400}, {\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"0a11bf1f4ad148e1a3fee4afd2ac55ee\", \"8912b11a865a422eb8aa2e70359fdc8d\"], \"start_ms\": 138180, \"end_ms\": 143900}, {\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"310ce388bb3a479b9a2da9ff33b7d74c\", \"5a340b1ecf9d4bee943053114a6c5162\", \"05a93822dc4847c3b25965c8fbe40b77\"], \"start_ms\": 143900, \"end_ms\": 154900}, {\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"c8568fe3035a4d53bb53eae1a7f4e20d\", \"e9e5ea3911ca4951a4f662413dedda5f\"], \"start_ms\": 109520, \"end_ms\": 120240}]}"
+    },
+    {
+      "round": 5,
+      "tool": "propose_plan",
+      "arguments": "{\"clips\": [{\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"14d51a8e4c204b1ead7bf01716f44608\", \"047529d55d0e43a2af526859049790d1\"], \"start_ms\": 0, \"end_ms\": 14000}, {\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"39594378f66f4c24b60f0f3d7cf5f175\"], \"start_ms\": 22440, \"end_ms\": 29400}, {\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"0a11bf1f4ad148e1a3fee4afd2ac55ee\", \"8912b11a865a422eb8aa2e70359fdc8d\"], \"start_ms\": 138180, \"end_ms\": 143900}, {\"video_id\": \"96befed35ad7486e81cb960770fa5763\", \"transcript_id\": \"1644730861ef4e54a49af5a5c4899c9f\", \"segment_ids\": [\"c8568fe3035a4d53bb53eae1a7f4e20d\", \"e9e5ea3911ca4951a4f662413dedda5f\"], \"start_ms\": 109520, \"end_ms\": 120240}], \"max_duration_ms\": 45000, \"target_duration_ms\": 40000, \"title\": \"中国空间站：为什么要建、如何建造、有什么优势\"}"
+    }
+  ],
+  "prompt_tokens": 37954,
+  "completion_tokens": 2222,
+  "total_tokens": 40176,
+  "plan_id": "64931878b0c44791beca591e9299ba19",
+  "plan_version": 1,
+  "validation_valid": true,
+  "total_duration_ms": 37400,
+  "warnings": [
+    "target_duration_difference"
+  ],
+  "errors": [],
+  "timeline": [
+    {
+      "clip_index": 0,
+      "video_id": "6e8cde8ba48246d58788889bfae82b54",
+      "source_start_ms": 0,
+      "source_end_ms": 14000,
+      "timeline_start_ms": 0,
+      "timeline_end_ms": 14000,
+      "transcript_version": 2,
+      "text": "要把中国空间站建设成国家级的太空实验室 所以我们空间站今后将是从事空间科学研究"
+    },
+    {
+      "clip_index": 1,
+      "video_id": "96befed35ad7486e81cb960770fa5763",
+      "source_start_ms": 22440,
+      "source_end_ms": 29400,
+      "timeline_start_ms": 14000,
+      "timeline_end_ms": 20960,
+      "transcript_version": 1,
+      "text": "王维指出 建设中国自己的空间站 主要目标是实现中国人在太空连续长期的住流"
+    },
+    {
+      "clip_index": 2,
+      "video_id": "6e8cde8ba48246d58788889bfae82b54",
+      "source_start_ms": 138180,
+      "source_end_ms": 143900,
+      "timeline_start_ms": 20960,
+      "timeline_end_ms": 26680,
+      "transcript_version": 2,
+      "text": "据悉 今明两年 中国将通过11次发射完成中国空间站建设"
+    },
+    {
+      "clip_index": 3,
+      "video_id": "96befed35ad7486e81cb960770fa5763",
+      "source_start_ms": 109520,
+      "source_end_ms": 120240,
+      "timeline_start_ms": 26680,
+      "timeline_end_ms": 37400,
+      "transcript_version": 1,
+      "text": "对于中国空间站相比国际空间站的后发优势 王维说 因为建造时间晚 一些新技术 特别是电子信息技术 相对前面两个空间站以实现更新换代"
+    }
+  ]
+}

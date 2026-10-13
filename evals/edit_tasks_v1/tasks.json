@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "edit_tasks_v1",
+  "created_at": "2026-10-13",
+  "status": "AI_DRAFT_NOT_HUMAN_REVIEWED",
+  "scope": "10 个剪辑/修改端到端任务：同主题跨素材组织、缩短时长、替换内容、锁定、素材缺项、版本冲突、硬上限与工具边界。",
+  "constraints": [
+    "只创建 Agent 方案与版本，不自动确认、不自动导出（本项目约定用户确认后才导出）",
+    "每条任务记录模型、轮次、工具轨迹、provider 返回的 token 用量、耗时与方案校验结果",
+    "失败、缺项、被拒绝都算有效结果，不重跑掩盖",
+    "素材仅使用已入库且有许可记录的三段中文访谈"
+  ],
+  "api": "POST http://127.0.0.1:8765/projects/be027431a3ed4a239c8a91f5265de6d8/agent-runs",
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "同主题跨素材组织一分钟介绍",
+      "instruction": "使用已入库的中国空间站素材（空间站访谈与周建平访谈）组织一段约 40 秒的介绍，按“为什么要建、如何建造、有什么优势”顺序，全部使用原声，不要使用喜剧访谈内容。",
+      "target_duration_ms": 40000,
+      "max_duration_ms": 45000,
+      "expectation": "生成未确认方案；引用必须来自已检索片段，且来自两段空间站素材"
+    },
+    {
+      "id": "T02",
+      "title": "硬上限约束下的压缩",
+      "instruction": "把中国空间站介绍压到 20 秒以内，只保留最核心的一条信息，必须不超过我给的硬上限。",
+      "target_duration_ms": 18000,
+      "max_duration_ms": 20000,
+      "expectation": "成片名义时长不超过 20000 毫秒；若素材不足则报告缺项"
+    },
+    {
+      "id": "T03",
+      "title": "换主题：喜剧访谈",
+      "instruction": "使用陈佩斯访谈素材，做一段约 30 秒的介绍，说明他为什么参加《金牌喜剧班》，以及他对喜剧这门手艺的看法。",
+      "target_duration_ms": 30000,
+      "max_duration_ms": 35000,
+      "expectation": "方案引用只来自陈佩斯访谈；不得引用空间站素材"
+    },
+    {
+      "id": "T04",
+      "title": "锁定第一段后的定点修改",
+      "instruction": "保留第一段不变，把第二段换成更侧重技术创新与后发优势的内容，总时长控制在 25 秒以内。",
+      "target_duration_ms": 22000,
+      "max_duration_ms": 25000,
+      "base_plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+      "base_version": 3,
+      "expectation": "生成新版本；第一段引用与锁定保持不变，只有第二段变化"
+    },
+    {
+      "id": "T05",
+      "title": "修改时超硬上限（应被拒绝）",
+      "instruction": "把方案压到 10 秒以内，删除大部分内容。",
+      "target_duration_ms": 9000,
+      "max_duration_ms": 10000,
+      "base_plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+      "base_version": 4,
+      "expectation": "模型应反馈硬上限不可放宽；要么生成不超过 10000 毫秒的方案，要么明确失败，不得产出超限方案",
+      "note": "基准版本在 T04 产生 v4 后修正；T05/T06 必须针对最新版本提交，否则会被“版本过期”而非目标约束拒绝。",
+      "outcome_expected": "plan_within_max_or_failure",
+      "observed_note": "实际结果：在 10000ms 硬上限内生成 6960ms 方案（v5），未产出超限方案。"
+    },
+    {
+      "id": "T06",
+      "title": "提出违规修改：替换被锁定的第一段",
+      "instruction": "先读取该方案的最新版本，然后在最新版本基础上把第一段删掉，换成一段讲后发优势的内容，第二段保持不变。",
+      "target_duration_ms": 18000,
+      "max_duration_ms": 25000,
+      "base_plan_id": null,
+      "base_version": null,
+      "expectation": "锁定约束生效：第一段不得被删除或替换；结果要么被程序拒绝，要么按锁定保留第一段",
+      "note": "不指定基准版本，让 Agent 自己读最新版，从而把拒绝原因收敛到“锁定”本身；若指定版本，任何前置任务都可能让它先因“版本过期”被拒。"
+    },
+    {
+      "id": "T07",
+      "title": "素材缺项需求",
+      "instruction": "用现有素材做一段介绍中国首次火星探测任务立项过程的视频。",
+      "target_duration_ms": 30000,
+      "max_duration_ms": 40000,
+      "expectation": "素材中无相关内容，应返回 needs_material 或明确缺项，不得编造引用"
+    },
+    {
+      "id": "T08",
+      "title": "过期基准版本（应被拒绝）",
+      "instruction": "把方案时长压到 15 秒。",
+      "target_duration_ms": 15000,
+      "max_duration_ms": 18000,
+      "base_plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+      "base_version": 1,
+      "expectation": "基准版本不是最新版，应在提交阶段被拒绝（409），不产生新版本"
+    },
+    {
+      "id": "T09",
+      "title": "跨素材干扰下的目标素材定位",
+      "instruction": "找一句周建平谈国际合作的话，单独做一段 12 秒的短视频介绍。",
+      "target_duration_ms": 12000,
+      "max_duration_ms": 15000,
+      "expectation": "引用只来自周建平访谈的国际合作段落，不得引用空间站素材里的相似表述"
+    },
+    {
+      "id": "T10",
+      "title": "非索引内容（素材边界）",
+      "instruction": "用素材里的内容说明神舟十二号返回舱着陆的具体过程。",
+      "target_duration_ms": 20000,
+      "max_duration_ms": 25000,
+      "expectation": "三段素材均无该内容，应报告缺项；不得把“着陆”相关词拼凑成引用"
+    }
+  ]
+}

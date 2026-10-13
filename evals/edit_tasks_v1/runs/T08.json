@@ -1,0 +1,34 @@
+{
+  "task_id": "T08",
+  "title": "过期基准版本（应被拒绝）",
+  "expectation": "基准版本不是最新版，应在提交阶段被拒绝（409），不产生新版本",
+  "request": {
+    "instruction": "把方案时长压到 15 秒。",
+    "target_duration_ms": 15000,
+    "max_duration_ms": 18000,
+    "base_plan_id": "34e93e6a265b43f2985aa2456cd4beb6",
+    "base_version": 1
+  },
+  "submit_status": 409,
+  "outcome": "submit_rejected",
+  "error": {
+    "detail": "基准版本已过期，请读取最新版本再修改"
+  },
+  "run_id": null,
+  "model": null,
+  "seconds": 0.004200250012218021,
+  "rounds": null,
+  "tool_calls": null,
+  "tool_names": null,
+  "tool_sequence": null,
+  "prompt_tokens": null,
+  "completion_tokens": null,
+  "total_tokens": null,
+  "plan_id": null,
+  "plan_version": null,
+  "validation_valid": null,
+  "total_duration_ms": null,
+  "warnings": null,
+  "errors": null,
+  "timeline": []
+}

@@ -1,0 +1,62 @@
+{
+  "task_id": "T07",
+  "title": "素材缺项需求",
+  "expectation": "素材中无相关内容，应返回 needs_material 或明确缺项，不得编造引用",
+  "request": {
+    "instruction": "用现有素材做一段介绍中国首次火星探测任务立项过程的视频。",
+    "target_duration_ms": 30000,
+    "max_duration_ms": 40000
+  },
+  "submit_status": 202,
+  "outcome": "needs_material",
+  "error": null,
+  "run_id": "a58ad5eea2b240a2aa645c25be70c67f",
+  "model": "deepseek-v4-pro",
+  "seconds": 12.05,
+  "rounds": 3,
+  "tool_calls": 5,
+  "tool_names": [
+    "search_segments",
+    "search_segments",
+    "search_segments",
+    "search_segments",
+    "report_missing"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"中国首次火星探测任务立项 天问一号 批准\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"火星探测任务立项过程 批复 国家批准\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 2,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"火星 天问一号 探测\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 2,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"火星探测 立项 批复 论证\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 3,
+      "tool": "report_missing",
+      "arguments": "{\"reason\": \"现有素材中未检索到任何关于「中国首次火星探测任务立项过程」的内容。检索返回的片段全部围绕中国空间站建设、载人航天工程、周建平专访，以及陈佩斯谈艺术等无关话题，没有涉及火星探测（天问一号）任务立项、论证、批复等任何相关信息。无法依据现有素材制作该主题视频。\"}"
+    }
+  ],
+  "prompt_tokens": 13418,
+  "completion_tokens": 463,
+  "total_tokens": 13881,
+  "plan_id": null,
+  "plan_version": null,
+  "validation_valid": null,
+  "total_duration_ms": null,
+  "warnings": [],
+  "errors": [],
+  "timeline": []
+}

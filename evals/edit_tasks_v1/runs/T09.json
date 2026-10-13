@@ -1,0 +1,111 @@
+{
+  "task_id": "T09",
+  "title": "跨素材干扰下的目标素材定位",
+  "expectation": "引用只来自周建平访谈的国际合作段落，不得引用空间站素材里的相似表述",
+  "request": {
+    "instruction": "找一句周建平谈国际合作的话，单独做一段 12 秒的短视频介绍。",
+    "target_duration_ms": 12000,
+    "max_duration_ms": 15000
+  },
+  "submit_status": 202,
+  "outcome": "succeeded",
+  "error": null,
+  "run_id": "3d7be4efa8754ab8ad5e1dbdf470a0ec",
+  "model": "deepseek-v4-pro",
+  "seconds": 21.09,
+  "rounds": 4,
+  "tool_calls": 11,
+  "tool_names": [
+    "search_segments",
+    "search_segments",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "get_segment_context",
+    "propose_plan"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"周建平 国际合作\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"周建平 国际合作\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"ea229ce7f7e048338aeb1cc4659309af\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"abce148d38bb409a84ec009914c550ee\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"e808c545b7c84702bf8ec9ad4023383f\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"037d99d45bde43b78ccb28ac32a244d9\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"924cd34ed4334200ab1e54332620b84c\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"f401cc198e66479d92f512eb7f1f6f17\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"332e67cdec9045e0b923460407d455be\"}"
+    },
+    {
+      "round": 3,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"50b74e3f503144b890d24e7eb7c3bb54\"}"
+    },
+    {
+      "round": 4,
+      "tool": "propose_plan",
+      "arguments": "{\"title\": \"周建平谈国际合作\", \"target_duration_ms\": 12000, \"max_duration_ms\": 15000, \"clips\": [{\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"924cd34ed4334200ab1e54332620b84c\", \"f401cc198e66479d92f512eb7f1f6f17\", \"332e67cdec9045e0b923460407d455be\", \"50b74e3f503144b890d24e7eb7c3bb54\", \"abce148d38bb409a84ec009914c550ee\"], \"start_ms\": 196220, \"end_ms\": 207140}]}"
+    }
+  ],
+  "prompt_tokens": 21419,
+  "completion_tokens": 1180,
+  "total_tokens": 22599,
+  "plan_id": "0b7351fb295d468ea22de50243a28592",
+  "plan_version": 1,
+  "validation_valid": true,
+  "total_duration_ms": 10920,
+  "warnings": [
+    "target_duration_difference"
+  ],
+  "errors": [],
+  "timeline": [
+    {
+      "clip_index": 0,
+      "video_id": "6e8cde8ba48246d58788889bfae82b54",
+      "source_start_ms": 196220,
+      "source_end_ms": 207140,
+      "timeline_start_ms": 0,
+      "timeline_end_ms": 10920,
+      "transcript_version": 2,
+      "text": "欢迎全球所有国别的科学家 参与到中国空间站的 科学实验项目中来 欢迎国外的科学家 参与我们的空间科学"
+    }
+  ]
+}

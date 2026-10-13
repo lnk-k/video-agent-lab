@@ -1,0 +1,68 @@
+{
+  "task_id": "T10",
+  "title": "非索引内容（素材边界）",
+  "expectation": "三段素材均无该内容，应报告缺项；不得把“着陆”相关词拼凑成引用",
+  "request": {
+    "instruction": "用素材里的内容说明神舟十二号返回舱着陆的具体过程。",
+    "target_duration_ms": 20000,
+    "max_duration_ms": 25000
+  },
+  "submit_status": 202,
+  "outcome": "needs_material",
+  "error": null,
+  "run_id": "cb7abec8aff94698ac1826b0018e53a9",
+  "model": "deepseek-v4-pro",
+  "seconds": 12.05,
+  "rounds": 3,
+  "tool_calls": 6,
+  "tool_names": [
+    "search_segments",
+    "search_segments",
+    "search_segments",
+    "search_segments",
+    "search_segments",
+    "report_missing"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"神舟十二号返回舱着陆过程\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"神舟十二号返回舱 主伞 反推发动机 着陆\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 2,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"神舟十二号返回舱着陆\", \"method\": \"semantic\"}"
+    },
+    {
+      "round": 2,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"神舟十二号 航天员 着陆 东风着陆场\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 2,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"返回舱 主伞 减速 反推 着陆\", \"method\": \"keyword\"}"
+    },
+    {
+      "round": 3,
+      "tool": "report_missing",
+      "arguments": "{\"reason\": \"素材库中未检索到任何关于神舟十二号返回舱着陆具体过程的内容。多轮关键词与语义检索返回的素材均与主题无关（如空间站建设、长征五号发射、陈佩斯谈艺术等），缺少返回舱进入大气层、主伞开伞减速、反推发动机点火、着陆场降落等关键过程信息，无法生成有依据的方案。\"}"
+    }
+  ],
+  "prompt_tokens": 12940,
+  "completion_tokens": 584,
+  "total_tokens": 13524,
+  "plan_id": null,
+  "plan_version": null,
+  "validation_valid": null,
+  "total_duration_ms": null,
+  "warnings": [],
+  "errors": [],
+  "timeline": []
+}

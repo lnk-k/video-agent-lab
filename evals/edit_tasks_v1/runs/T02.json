@@ -1,0 +1,69 @@
+{
+  "task_id": "T02",
+  "title": "硬上限约束下的压缩",
+  "expectation": "成片名义时长不超过 20000 毫秒；若素材不足则报告缺项",
+  "request": {
+    "instruction": "把中国空间站介绍压到 20 秒以内，只保留最核心的一条信息，必须不超过我给的硬上限。",
+    "target_duration_ms": 18000,
+    "max_duration_ms": 20000
+  },
+  "submit_status": 202,
+  "outcome": "succeeded",
+  "error": null,
+  "run_id": "2d6621dea1d64dfc8862a39861832daf",
+  "model": "deepseek-v4-pro",
+  "seconds": 12.05,
+  "rounds": 4,
+  "tool_calls": 4,
+  "tool_names": [
+    "search_segments",
+    "get_segment_context",
+    "propose_plan",
+    "propose_plan"
+  ],
+  "tool_sequence": [
+    {
+      "round": 1,
+      "tool": "search_segments",
+      "arguments": "{\"query\": \"中国空间站 介绍 核心\"}"
+    },
+    {
+      "round": 2,
+      "tool": "get_segment_context",
+      "arguments": "{\"segment_id\": \"14d51a8e4c204b1ead7bf01716f44608\"}"
+    },
+    {
+      "round": 3,
+      "tool": "propose_plan",
+      "arguments": "{\"title\": \"中国空间站核心定位\", \"target_duration_ms\": 6000, \"max_duration_ms\": 20000, \"clips\": [{\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"14d51a8e4c204b1ead7bf01716f44608\"], \"start_ms\": 0, \"end_ms\": 6000}]}"
+    },
+    {
+      "round": 4,
+      "tool": "propose_plan",
+      "arguments": "{\"clips\": [{\"end_ms\": 6000, \"segment_ids\": [\"14d51a8e4c204b1ead7bf01716f44608\"], \"start_ms\": 0, \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"video_id\": \"6e8cde8ba48246d58788889bfae82b54\"}], \"max_duration_ms\": 20000, \"target_duration_ms\": 18000, \"title\": \"中国空间站核心定位\"}"
+    }
+  ],
+  "prompt_tokens": 12178,
+  "completion_tokens": 596,
+  "total_tokens": 12774,
+  "plan_id": "88bcf0f6111e487a8f220d5f9ecc0ca7",
+  "plan_version": 1,
+  "validation_valid": true,
+  "total_duration_ms": 6000,
+  "warnings": [
+    "target_duration_difference"
+  ],
+  "errors": [],
+  "timeline": [
+    {
+      "clip_index": 0,
+      "video_id": "6e8cde8ba48246d58788889bfae82b54",
+      "source_start_ms": 0,
+      "source_end_ms": 6000,
+      "timeline_start_ms": 0,
+      "timeline_end_ms": 6000,
+      "transcript_version": 2,
+      "text": "要把中国空间站建设成国家级的太空实验室"
+    }
+  ]
+}
