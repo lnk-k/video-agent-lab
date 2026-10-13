@@ -20,6 +20,7 @@ from .semantic import semantic_search, SemanticUnavailable
 from .plans import plan_router
 from .exports import export_router
 from .agent import agent_router
+from .transcript_edits import transcript_edit_router
 
 
 class ProjectInput(BaseModel):
@@ -49,6 +50,7 @@ def create_app(settings=None):
     app.include_router(plan_router(settings))
     app.include_router(export_router(settings))
     app.include_router(agent_router(settings))
+    app.include_router(transcript_edit_router(settings))
     ui_dir = Path(__file__).parent / 'ui'
     app.mount('/ui',StaticFiles(directory=ui_dir),name='ui')
 

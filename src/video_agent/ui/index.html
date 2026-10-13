@@ -17,7 +17,9 @@
 <div class="player-wrap"><video id="player" controls preload="metadata" playsinline></video><div id="player-empty"><span>▷</span><p>从素材或方案中选择一个片段</p></div></div>
 <div class="player-caption"><strong id="player-label">等待选择素材</strong><span id="range-label">原声 · 来源可追溯</span></div>
 <form id="search-form" class="search-bar"><input id="query" aria-label="搜索素材" placeholder="找一句话，或描述你想找的内容…" required maxlength="500"><select id="search-method" aria-label="检索方式"><option value="keyword">关键词</option><option value="semantic">语义</option></select><button type="submit">检索</button></form>
-<div class="section-label"><span>检索片段 / 原始转录</span><span id="search-info">选择素材查看转录</span></div><div id="segments" class="segments"><div class="empty">所有选段都会保留原始出处和时间。</div></div>
+<div class="section-label"><span>检索片段 / 转录</span><span id="search-info">选择素材查看转录</span></div>
+<div id="transcript-history" hidden><label>转录版本 <select id="transcript-version" aria-label="转录版本"></select></label><p class="hint" id="transcript-note">纠错会保存新版本，旧方案与字幕保持原引用。</p></div>
+<div id="segments" class="segments"><div class="empty">所有选段都会保留原始出处和时间。</div></div>
 </section>
 <section class="editor panel"><div class="panel-title"><h2>03 <span>剪辑方案</span></h2><span class="tag accent">AGENT</span></div>
 <form id="agent-form"><label for="instruction" class="field-label">这次想讲什么？</label><textarea id="instruction" rows="3" maxlength="2000" required placeholder="例如：介绍空间站的长期驻留目标与技术优势。"></textarea><div class="duration-fields"><label>目标时长 / 秒<input id="target" type="number" min="0.001" max="3600" step="0.001" value="40" required></label><label>硬上限 / 秒<input id="maximum" type="number" min="0.001" max="3600" step="0.001" value="45" required></label></div><div class="agent-actions"><select id="agent-mode" aria-label="生成或修改"><option value="new">生成新方案</option><option value="edit">修改当前版本</option></select><button id="generate" class="primary" type="submit">交给 Agent ↗</button></div><p class="hint">此操作调用已配置的模型 API，可能产生费用。</p></form>
@@ -32,4 +34,5 @@
 </main>
 <dialog id="project-dialog"><form id="project-form"><h2>新建项目</h2><label>项目名称<input id="project-name" maxlength="100" required></label><div class="dialog-actions"><button type="button" data-close="project-dialog">取消</button><button class="primary">创建</button></div></form></dialog>
 <dialog id="review-dialog"><h2>确认这个版本，再导出</h2><p id="review-summary"></p><div id="review-warnings"></div><p class="hint">输出原声 MP4 和独立 SRT。请核对原意、剪辑衔接及字幕错字。</p><label class="check"><input id="review-check" type="checkbox">我已审看以上具体版本，确认导出。</label><div class="dialog-actions"><button data-close="review-dialog">返回审看</button><button id="confirm-export" class="primary" disabled>确认并导出</button></div></dialog>
+<dialog id="correction-dialog"><form id="correction-form"><h2>修正转录文字</h2><p id="correction-range" class="hint"></p><label for="correction-text">核对原片后的文字</label><textarea id="correction-text" rows="5" maxlength="10000" required></textarea><label for="correction-reason">修改依据</label><input id="correction-reason" maxlength="500" required placeholder="例如：核对原片字幕，修正人名"><p class="hint">仅修改文字，时间不变。保存为新转录版本，不会改写旧方案或已导出字幕。</p><p id="correction-error" class="warning" role="status"></p><div class="dialog-actions"><button type="button" data-close="correction-dialog">取消</button><button id="save-correction" class="primary">保存新版本</button></div></form></dialog>
 </body></html>

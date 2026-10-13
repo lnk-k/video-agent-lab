@@ -83,6 +83,10 @@ python3 -m venv .venv
 
 ## 本地转录与搜索
 
+工作台现在支持逐段文字纠错：点击素材，点击转录段的“纠错”，填写文字及修改依据后保存新版本。转录版本下拉框可查看历史；历史版本只读，编辑必须基于当前版。仅改变文字，不修改时间区间。旧剪辑方案与已导出的字幕仍绑定旧引用，如需使用新文字，应以新转录重新选段并保存新的剪辑方案。
+
+对应接口：`GET /videos/{id}/transcripts` 列出版本，`GET /videos/{id}/transcripts/{version}` 读取历史，`POST /videos/{id}/transcript/revisions` 提交 `{base_transcript_id, changes:[{segment_id,text}], reason}`。过期基准或转录处理中返回 409；空文字、无变化、重复/错误片段及额外时间字段返回 422。普通转录请求复用纠错结果，显式 `force:true` 才重新识别。详见 `docs/转录纠错验收.md`。
+
 1. 音频提取完成后调用 `POST /videos/{video_id}/transcriptions`，请求体 `{}`。
 2. 查询返回任务：首次运行会下载 faster-whisper small 模型（约 460 MB），CPU 本地转录可能需要数分钟；无音频上传和付费 API 调用。
 3. 成功后读取 `GET /videos/{video_id}/transcript`，获得转录版本、模型配置、片段编号、起止毫秒和原文。
