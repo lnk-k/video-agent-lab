@@ -578,3 +578,12 @@
 
 - 已完成：把 `.tmp_check/commit_history.html` 重新生成为 9 个提交的当前状态，页面 http://127.0.0.1:8790/commit_history.html 已实测可访问。
 - 说明：该页面与 8790 端口服务均为本机临时只读产物，未入库；停止服务或清理 `.tmp_check/` 后即失效。
+
+## 2026-10-13 15:14（Asia/Shanghai）— 准备创建远程仓库并首次推送
+
+- 用户要求：创建 GitHub 仓库并把项目放进去。
+- 用户确认的选择：仓库名 `video-agent-lab`，可见性 Private（私有）。
+- 环境检查（只读）：`gh` 2.73.0 已安装且已登录账号 `lnk-k`（凭据存于系统 keyring）；git 未配置 credential.helper；本机无 SSH 公钥，`git@github.com` 免密连接不可用，因此推送走 HTTPS。
+- 待执行：使用 `gh repo create` 创建空私有仓库，添加 remote，先把本日志提交入库，再推送 main 分支的完整历史。
+- 推送前安全核对：`.env`、`data/`（含数据库与 54MB 素材）、`.tmp_check/` 均在 `.gitignore` 内且未被跟踪；本次不推送密钥、数据库或原始素材。
+- 待确认（如后续需要）：是否需要为仓库补充 README 描述/话题、是否公开、是否配置 CI。
