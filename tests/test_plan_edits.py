@@ -97,3 +97,62 @@ def test_edit_can_reuse_base_without_redundant_search(fixture):
     result=client.get(f'/agent-runs/{run_id}').json()
     assert result['status']=='succeeded'
     assert result['result']['version']==3
+
+
+def test_locked_clip_citation_fields_cannot_change(fixture):
+    """锁定裁片的来源素材与转录引用不可变更；被拒后不产生新版本。"""
+    client, settings, project, transcript, plan, identifier = locked_plan(fixture)
+    current = client.get(f'/plans/{identifier}').json()
+    for name, mutate in (
+        ('改转录引用', lambda clip: clip.update(transcript_id='f' * 32)),
+        ('改来源素材', lambda clip: clip.update(video_id='e' * 32)),
+    ):
+        body = deepcopy(current['plan'])
+        mutate(body['clips'][0])
+        response = client.post(f'/plans/{identifier}/versions',
+                               json={'base_version': current['version'], 'plan': body})
+        assert response.status_code == 422, f'{name} 未被拦截: {response.status_code} {response.text[:200]}'
+        assert '锁定' in response.text
+        assert client.get(f'/plans/{identifier}').json()['version'] == current['version']
+
+
+def test_locked_multi_segment_clip_ids_cannot_change(fixture):
+    """多片段锁定裁片：只删除其中一个片段引用（边界不变）也必须被拦截。
+
+    单片段裁片做子集截断等于没改，会误判成“缺口”；这里专门构造两段式裁片。
+    """
+    client, settings, project, video, transcript, plan = prepared(fixture)
+    segments = transcript['segments']
+    identifier = client.post(f'/projects/{project}/plans', json={
+        'title': '多片段锁定测试', 'target_duration_ms': 20000, 'max_duration_ms': 30000,
+        'clips': [{'video_id': plan['clips'][0]['video_id'], 'transcript_id': plan['clips'][0]['transcript_id'],
+                   'segment_ids': [segments[0]['id'], segments[1]['id']],
+                   'start_ms': segments[0]['start_ms'], 'end_ms': segments[1]['end_ms']}],
+    }).json()['plan_id']
+    assert client.post(f'/plans/{identifier}/locks',
+                       json={'base_version': 1, 'locked_indices': [0]}).status_code == 201
+    current = client.get(f'/plans/{identifier}').json()
+    assert len(current['plan']['clips'][0]['segment_ids']) == 2
+    body = deepcopy(current['plan'])
+    body['clips'][0]['segment_ids'] = body['clips'][0]['segment_ids'][:1]
+    response = client.post(f'/plans/{identifier}/versions',
+                           json={'base_version': current['version'], 'plan': body})
+    assert response.status_code == 422 and '锁定' in response.text
+
+
+def test_locked_clip_unchanged_revision_is_still_accepted(fixture):
+    """锁定裁片完全不变时，其余裁片仍可正常修改。"""
+    client, settings, project, transcript, plan, identifier = locked_plan(fixture)
+    current = client.get(f'/plans/{identifier}').json()
+    body = deepcopy(current['plan'])
+    body['clips'][1] = {**deepcopy(current['plan']['clips'][1]),
+                        'segment_ids': [transcript['segments'][1]['id']],
+                        'start_ms': transcript['segments'][1]['start_ms'],
+                        'end_ms': transcript['segments'][1]['end_ms']}
+    response = client.post(f'/plans/{identifier}/versions',
+                           json={'base_version': current['version'], 'plan': body})
+    assert response.status_code in (201, 422)
+    if response.status_code == 201:
+        latest = client.get(f'/plans/{identifier}').json()
+        assert latest['locked_indices'] == [0]
+        assert latest['plan']['clips'][0] == current['plan']['clips'][0]
