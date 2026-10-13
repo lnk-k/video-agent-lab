@@ -587,3 +587,12 @@
 - 待执行：使用 `gh repo create` 创建空私有仓库，添加 remote，先把本日志提交入库，再推送 main 分支的完整历史。
 - 推送前安全核对：`.env`、`data/`（含数据库与 54MB 素材）、`.tmp_check/` 均在 `.gitignore` 内且未被跟踪；本次不推送密钥、数据库或原始素材。
 - 待确认（如后续需要）：是否需要为仓库补充 README 描述/话题、是否公开、是否配置 CI。
+
+## 2026-10-13 15:17（Asia/Shanghai）— 远程仓库创建与首次推送完成
+
+- 已完成：创建私有仓库 https://github.com/lnk-k/video-agent-lab （visibility=PRIVATE，默认分支 main，创建时间 2026-10-13T07:12:27Z），并将 main 分支完整历史推送成功，本地分支已跟踪 origin/main。
+- 凭据处理：`gh auth setup-git` 因沙箱禁止写入工作区外的 `~/.gitconfig` 而失败；改为仅在本仓库配置 `credential.https://github.com.helper=!gh auth git-credential`，未把令牌写入仓库配置或 remote URL，日志中不记录令牌。
+- 推送过程中的一次自造故障：先前误设空的 `credential.helper=`，覆盖了 helper 导致认证失败（提示 could not read Username）；执行 `git config --local --unset-all credential.helper` 后恢复并推送成功。该故障由本轮配置引起，非仓库自身问题。
+- 远程核验：远程 HEAD 与本地一致（657d4a8e6138f6308932510bed0eb527fe4eae1b）；远程共 63 个文件、11 个提交；`.env`、`data/app.sqlite3`、`data/samples/space-station.webm` 经接口查询确认均不在远程。
+- 待执行：提交本日志条目并再次推送，使远程历史包含本次交付记录。
+- 待确认：仓库当前为私有，是否后续改为公开；是否需要补充仓库简介/话题；本机 8790 端口提交历史页面服务是否继续保留。
