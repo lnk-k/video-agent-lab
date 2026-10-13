@@ -54,10 +54,10 @@
       "split": "development",
       "answerable": true,
       "relevant_ids": [
-        "chunk_354a87af02b493371f1f3fa0",
+        "chunk_63b9bebc59af9209f2d6e433",
         "chunk_7204662cd0c45ebc3003bb53"
       ],
-      "rationale": "两段分别解释规模适度的选择与构型，说明规模是主动选择的结果。"
+      "rationale": "两段分别说明选择规模适度、构型简洁，以及这一选择建立在前两个空间站经验之上。"
     },
     {
       "id": "d02",
@@ -66,9 +66,9 @@
       "split": "development",
       "answerable": true,
       "relevant_ids": [
-        "chunk_53da779ddce4e6c15ae61d2e"
+        "chunk_610dc13123529651c770e234"
       ],
-      "rationale": "明确指出建造时间晚带来的新技术与电子信息技术更新换代。"
+      "rationale": "明确指出建造时间晚带来的新技术、特别是电子信息技术更新换代。"
     },
     {
       "id": "d03",
@@ -91,7 +91,7 @@
       "relevant_ids": [
         "chunk_a97ebdd53208220b990da383"
       ],
-      "rationale": "末段直接说明用软件与自动化手段开展功能。"
+      "rationale": "直接说明通过软件与自动化手段开展功能。"
     },
     {
       "id": "d05",
@@ -113,7 +113,7 @@
       "relevant_ids": [
         "chunk_7bc2773e4dd548e52b54118d"
       ],
-      "rationale": "说明主要目标是实现中国人在太空连续长期驻留，并列出三个看点。"
+      "rationale": "说明主要目标是实现中国人在太空连续长期驻留，并提到三个看点。"
     },
     {
       "id": "d07",
@@ -124,7 +124,7 @@
       "relevant_ids": [
         "chunk_610dc13123529651c770e234"
       ],
-      "rationale": "片头介绍已全面转入空间站在轨建造阶段。"
+      "rationale": "片头介绍中国已全面转入空间站在轨建造（ASR 写作“载轨”）。"
     },
     {
       "id": "d08",
@@ -163,8 +163,8 @@
       "answerable": true,
       "relevant_ids": [
         "chunk_dd29ff16be7cad2e0934583d",
-        "chunk_8718e624d304b7f7b454dc67",
-        "chunk_6f14bb7e139aeb2840c7cd7e"
+        "chunk_f19f81a02d085b2c804b3b96",
+        "chunk_6d841e78ea2b039fc4fb97af"
       ],
       "rationale": "三段分别讲建设目标、建成在轨稳定运行的国家太空实验室、以及太空实验室目标下的设施选型。"
     },
@@ -186,7 +186,7 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_efbc5f72e2fb65c955bb9439"
+        "chunk_6f14bb7e139aeb2840c7cd7e"
       ],
       "rationale": "明确今明两年通过 11 次发射完成中国空间站建设。"
     },
@@ -199,7 +199,7 @@
       "relevant_ids": [
         "chunk_bf163315a625e8cba4dbce5b"
       ],
-      "rationale": "末段提到空间站天和核心舱已运抵文昌航天发射场。"
+      "rationale": "提到空间站天和核心舱已运抵文昌航天发射场。"
     },
     {
       "id": "t05",
@@ -220,7 +220,7 @@
       "answerable": true,
       "relevant_ids": [
         "chunk_d46e44481dbd5d88d2180c48",
-        "chunk_91e35dc006837a54f227211a"
+        "chunk_8718e624d304b7f7b454dc67"
       ],
       "rationale": "一段说明 4 次载人飞行乘组已选定并开展训练，另一段说明从第一批、第二批中选拔。"
     },
@@ -231,9 +231,9 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_91e35dc006837a54f227211a"
+        "chunk_8718e624d304b7f7b454dc67"
       ],
-      "rationale": "该段提到乘组长期驻留将达到六个月。"
+      "rationale": "该段提到长期驻留将达到六个月。"
     },
     {
       "id": "t08",
@@ -242,10 +242,10 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_f73ad60649bf00f43d5532c8",
-        "chunk_840e76bc522666551cd720f7"
+        "chunk_840e76bc522666551cd720f7",
+        "chunk_bf163315a625e8cba4dbce5b"
       ],
-      "rationale": "一段讲与联合国推进首批实验项目，另一段讲与多国研究机构签署合作协议。"
+      "rationale": "一段讲与联合国推进落实首批实验项目，另一段讲与多国空间科学或航天技术机构签署合作协议。"
     },
     {
       "id": "t09",
@@ -254,7 +254,7 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_d3d5c1d100c8b4ed262f2b3b"
+        "chunk_f73ad60649bf00f43d5532c8"
       ],
       "rationale": "明确欢迎全球所有国别科学家参与中国空间站科学实验。"
     },
@@ -316,10 +316,10 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_4458a920d6ac860bdff1a837",
-        "chunk_008f7f14ef1ee6424ffb9610"
+        "chunk_008f7f14ef1ee6424ffb9610",
+        "chunk_4458a920d6ac860bdff1a837"
       ],
-      "rationale": "两段用算式与公式类比，说明喜剧有规律可依、有技术技巧。"
+      "rationale": "两段用算式、公式与数学类比，说明喜剧有规律可依、有技术技巧。"
     },
     {
       "id": "t16",
@@ -328,10 +328,10 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_ff13dfb9a537d61c96a5a400",
-        "chunk_2f5c6af3340580f4953b1594"
+        "chunk_4f62847252394d3661fd914f",
+        "chunk_3985fa9837c1b9325d9eeae6"
       ],
-      "rationale": "两段讨论靠偶然走红与主动创作规律的差别。"
+      "rationale": "两段讨论短视频能刷多少点击、靠偶然走红与主动用规律创作的差别。"
     },
     {
       "id": "t17",
@@ -340,21 +340,21 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_1c88c82d4292bb125244eb26",
-        "chunk_d1f19a0ef890dc4be5a0bd44"
+        "chunk_ff13dfb9a537d61c96a5a400",
+        "chunk_d733d84700aaddf0683d1d16"
       ],
-      "rationale": "讨论技术手段发展、艺术需要适应，以及刷视频带来的即时快乐。"
+      "rationale": "两段讨论技术手段发展、艺术要跟着变化适应，以及不要被市场与技术条件征服。"
     },
     {
       "id": "t18",
       "query": "艺术回到本身",
-      "group": "literal",
+      "group": "paraphrase",
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_05190bffafa35fab1cab6788"
+        "chunk_ff13dfb9a537d61c96a5a400"
       ],
-      "rationale": "明确提出希望艺术回到本身、回到艺术的本体。"
+      "rationale": "明确提出希望艺术回到本身、回到艺术的本体（片中台词“本底”为 ASR 误听）。"
     },
     {
       "id": "t19",
@@ -363,9 +363,9 @@
       "split": "test",
       "answerable": true,
       "relevant_ids": [
-        "chunk_2f5c6af3340580f4953b1594"
+        "chunk_3985fa9837c1b9325d9eeae6"
       ],
-      "rationale": "该段提到自己这碗饭吃了几十年、四十多年。"
+      "rationale": "提到自己这一碗饭吃了几十年、四十多年。"
     },
     {
       "id": "t20",
@@ -399,7 +399,7 @@
         "chunk_6d841e78ea2b039fc4fb97af",
         "chunk_840e76bc522666551cd720f7"
       ],
-      "rationale": "同主题跨两段素材：空间站建造、规模、太空实验室、在轨建造、设施升级与国际合作。"
+      "rationale": "同主题跨两段素材：空间站建造、规模选择、太空实验室、在轨建造阶段、设施选型与国际合作。"
     },
     {
       "id": "t23",
@@ -410,9 +410,9 @@
       "relevant_ids": [
         "chunk_dd29ff16be7cad2e0934583d",
         "chunk_d46e44481dbd5d88d2180c48",
-        "chunk_d3d5c1d100c8b4ed262f2b3b"
+        "chunk_f73ad60649bf00f43d5532c8"
       ],
-      "rationale": "跨素材涉及载人航天的目标、阶段任务与事业宗旨。"
+      "rationale": "跨素材涉及载人航天目标、工程阶段任务与事业宗旨。"
     },
     {
       "id": "t24",
@@ -422,9 +422,28 @@
       "answerable": true,
       "relevant_ids": [
         "chunk_63b9bebc59af9209f2d6e433",
-        "chunk_efbc5f72e2fb65c955bb9439"
+        "chunk_53da779ddce4e6c15ae61d2e"
       ],
       "rationale": "两段素材以不同表述说明建造时间晚带来的差异。"
     }
-  ]
+  ],
+  "label_revision": {
+    "revision": 2,
+    "date": "2026-10-13",
+    "reason": "第一版标签在手工挑选检索段时序号漂移，多条查询指向无关片段。第二版改为按文本证据锚点定位检索段，并逐条核对标注段落确实包含依据。",
+    "affected_first_version": [
+      "d01",
+      "d07",
+      "t01",
+      "t03",
+      "t06",
+      "t07",
+      "t09",
+      "t16",
+      "t17",
+      "t18",
+      "t19",
+      "t24"
+    ]
+  }
 }
