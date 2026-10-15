@@ -16,7 +16,7 @@ from video_agent.plans import EditPlan
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--comparison', choices=['boundary','payload','current'], default='boundary')
+    parser.add_argument('--comparison', choices=['boundary','payload','current','direct'], default='boundary')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--tasks', nargs='+', choices=['T01','T09'], default=['T01','T09'])
     parser.add_argument('--run', action='store_true', help='Make paid model calls; otherwise only prepare inputs')
@@ -32,11 +32,13 @@ def main():
     baseline_system = '\n'.join(line for line in full_system.splitlines()
         if not line.startswith(('提交前使用 inspect_plan_boundaries', '如果补长能使原意完整')))
     manifest = {'comparison': args.comparison, 'tasks': selected, 'model': agent.credentials()[2],
+                'direct_system': agent.DIRECT_SYSTEM if args.comparison == 'direct' else None,
                 'snapshot_sha256': hashlib.sha256(snapshot.read_bytes()).hexdigest(),
                 'systems': {'baseline': baseline_system, 'boundary': full_system},
                 'limits': {'rounds': agent.MAX_ROUNDS, 'tools': agent.MAX_TOOLS,
                            'proposals': agent.MAX_PROPOSALS, 'seconds': agent.RUN_TIMEOUT},
-                'scope': 'Current mode: one run per selected task; other modes: two variants. Exploratory, not independent evaluation'}
+                'scope': ('Exploratory paired comparison on already-seen tasks; not an independent test set. '
+                          'Direct arm has no tools and must emit one JSON plan from the injected catalog.')}
     (args.output/'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     archive = args.output/'code'
     archive.mkdir()
@@ -48,7 +50,14 @@ def main():
         return
     for i, task in enumerate(selected):
         # Reverse order for the second task; still not a randomized repeated trial.
-        variants = ('current',) if args.comparison == 'current' else (('full', 'compact') if args.comparison == 'payload' else ('baseline', 'boundary'))
+        if args.comparison == 'current':
+            variants = ('current',)
+        elif args.comparison == 'payload':
+            variants = ('full', 'compact')
+        elif args.comparison == 'direct':
+            variants = ('tools', 'direct')
+        else:
+            variants = ('baseline', 'boundary')
         for variant in (variants if i == 0 else variants[::-1]):
             directory = args.output/f"{task['id']}-{variant}"
             directory.mkdir()
@@ -56,7 +65,9 @@ def main():
             with sqlite3.connect(snapshot) as src, sqlite3.connect(directory/'app.sqlite3') as dst:
                 src.backup(dst)
             settings = Settings(directory.resolve())
-            agent.SYSTEM = full_system if args.comparison in ('payload','current') else manifest['systems'][variant]
+            agent.SYSTEM = (full_system if args.comparison in ('payload','current','direct')
+                            else manifest['systems'][variant])
+            use_direct = args.comparison == 'direct' and variant == 'direct'
             agent.serialize_tool_result = (lambda name, result: json.dumps(result, ensure_ascii=False)) if variant == 'full' else original_serializer
             agent.TOOL_MODELS = {k:v for k,v in full_models.items()
                 if args.comparison in ('payload','current') or variant == 'boundary' or k != 'inspect_plan_boundaries'}
@@ -70,7 +81,8 @@ def main():
                     (identifier,project,json.dumps(request,ensure_ascii=False),manifest['model']))
             started = time.monotonic()
             try:
-                agent.run_agent(settings,identifier)
+                agent.run_agent(settings,identifier,
+                                tools=() if use_direct else None, direct=use_direct)
             except Exception as exc:
                 # Completion sanitizes network errors; never dump arbitrary provider text.
                 error = str(exc) if isinstance(exc, RuntimeError) else type(exc).__name__

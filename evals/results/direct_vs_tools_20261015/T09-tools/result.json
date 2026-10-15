@@ -1,0 +1,601 @@
+{
+  "task": "T09",
+  "variant": "tools",
+  "model": "deepseek-v4-pro",
+  "status": "succeeded",
+  "error": null,
+  "seconds": 14.433,
+  "rounds": 4,
+  "tokens": 15196,
+  "tools": [
+    "search_segments",
+    "get_segments_context",
+    "get_segments_context",
+    "propose_plan"
+  ],
+  "plan": {
+    "title": "周建平谈空间站国际合作",
+    "target_duration_ms": 12000,
+    "max_duration_ms": 15000,
+    "clips": [
+      {
+        "video_id": "6e8cde8ba48246d58788889bfae82b54",
+        "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+        "segment_ids": [
+          "ea229ce7f7e048338aeb1cc4659309af",
+          "c4e6c5a256dd45d38b05733ca98ca6c0",
+          "e808c545b7c84702bf8ec9ad4023383f",
+          "037d99d45bde43b78ccb28ac32a244d9",
+          "924cd34ed4334200ab1e54332620b84c",
+          "f401cc198e66479d92f512eb7f1f6f17",
+          "332e67cdec9045e0b923460407d455be"
+        ],
+        "start_ms": 189780,
+        "end_ms": 202060
+      }
+    ]
+  },
+  "boundary_review": {
+    "validation": {
+      "valid": true,
+      "validator_version": "edit-plan-v1",
+      "errors": [],
+      "warnings": [
+        {
+          "code": "target_duration_difference",
+          "message": "方案时长与软目标不同",
+          "clip_index": null
+        }
+      ],
+      "total_duration_ms": 12280,
+      "target_delta_ms": 280,
+      "timeline": [
+        {
+          "clip_index": 0,
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "segment_ids": [
+            "ea229ce7f7e048338aeb1cc4659309af",
+            "c4e6c5a256dd45d38b05733ca98ca6c0",
+            "e808c545b7c84702bf8ec9ad4023383f",
+            "037d99d45bde43b78ccb28ac32a244d9",
+            "924cd34ed4334200ab1e54332620b84c",
+            "f401cc198e66479d92f512eb7f1f6f17",
+            "332e67cdec9045e0b923460407d455be"
+          ],
+          "source_start_ms": 189780,
+          "source_end_ms": 202060,
+          "timeline_start_ms": 0,
+          "timeline_end_ms": 12280,
+          "transcript_version": 2,
+          "source_sha256": "949cab74a9f6b51678fc8f5e1f7ac68771046809ed4deae9a0cbb2e1305f09ec",
+          "text": "周建平说 中国的载人航天事业 秉持著为人类服务 为发展科学服务的宗旨 欢迎全球所有国别的科学家 参与到中国空间站的 科学实验项目中来"
+        }
+      ],
+      "note": "仅校验方案与现有元数据；不证明句意完整、内容准确或成片帧级时长合格"
+    },
+    "boundaries": [
+      {
+        "clip_index": 0,
+        "video_id": "6e8cde8ba48246d58788889bfae82b54",
+        "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+        "before": {
+          "id": "b554fe3e818c4919bb7b791663745155",
+          "ordinal": 55,
+          "start_ms": 187780,
+          "end_ms": 189780,
+          "text": "场景和能力"
+        },
+        "first": {
+          "id": "ea229ce7f7e048338aeb1cc4659309af",
+          "ordinal": 56,
+          "start_ms": 189780,
+          "end_ms": 190820,
+          "text": "周建平说"
+        },
+        "last": {
+          "id": "332e67cdec9045e0b923460407d455be",
+          "ordinal": 62,
+          "start_ms": 200340,
+          "end_ms": 202060,
+          "text": "科学实验项目中来"
+        },
+        "after": {
+          "id": "50b74e3f503144b890d24e7eb7c3bb54",
+          "ordinal": 63,
+          "start_ms": 202060,
+          "end_ms": 204740,
+          "text": "欢迎国外的科学家"
+        },
+        "total_if_extend_to_next_end_ms": 14960,
+        "extension_within_max": true
+      }
+    ],
+    "duration_budget": {
+      "total_duration_ms": 12280,
+      "target_duration_ms": 12000,
+      "max_duration_ms": 15000,
+      "remaining_hard_budget_ms": 2720,
+      "target_is_soft": true,
+      "note": "软目标差值不是必须补足的缺口；仅在内容需要时补充，新增时长不得超过剩余硬预算。"
+    },
+    "note": "相邻原文仅供核对；ASR 边界不等于句子边界。补长须同时检查硬上限和锁定，不能自动认定语义完整。"
+  },
+  "events": [
+    {
+      "round": 1,
+      "model_output": {
+        "role": "assistant",
+        "content": "I'll search for content about 周建平 discussing international cooperation.",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_ePiLgkFS96hsblPIWF5L1506",
+            "type": "function",
+            "function": {
+              "name": "search_segments",
+              "arguments": "{\"query\": \"周建平 国际合作\"}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 1730,
+        "completion_tokens": 61,
+        "total_tokens": 1791,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 66
+      },
+      "elapsed_seconds": 1.416
+    },
+    {
+      "tool": "search_segments",
+      "arguments": {
+        "query": "周建平 国际合作",
+        "method": "keyword"
+      },
+      "result": [
+        {
+          "id": "chunk_6f14bb7e139aeb2840c7cd7e",
+          "segment_ids": [
+            "0a11bf1f4ad148e1a3fee4afd2ac55ee",
+            "8912b11a865a422eb8aa2e70359fdc8d",
+            "b377886b67c944038a2d367a95cf8ff4",
+            "310ce388bb3a479b9a2da9ff33b7d74c",
+            "5a340b1ecf9d4bee943053114a6c5162",
+            "05a93822dc4847c3b25965c8fbe40b77",
+            "f6eb49e9b2c64aed8d9c4584b9079f5c"
+          ],
+          "start_ms": 138180,
+          "end_ms": 154900,
+          "text": "据悉 今明两年 中国将通过11次发射完成中国空间站建设 周建平表示 区别于国际空间站 中国空间站的研制工作 包括空间站上搭载的科学设施 都充分利用了当代的先进技术",
+          "chunk_version": "asr-groups-v1",
+          "oversized": false,
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2,
+          "original_name": "zhou-jianping-lab.webm",
+          "score": 0.75,
+          "matched_terms": [
+            "周",
+            "国际",
+            "建平"
+          ],
+          "preview_url": "/videos/6e8cde8ba48246d58788889bfae82b54/source#t=138.18,154.9"
+        },
+        {
+          "id": "chunk_68cc02465e68796e9239e8c0",
+          "segment_ids": [
+            "dc637f13ec17416189f2b332f6448f62",
+            "1b55e3df34714dd48675445788e9de22",
+            "c14570c60529461298eb0b0d73335d2b",
+            "0fd724bbd07a4c319f5031047b2e45a0",
+            "0c148fe75a464a888ba127279d339ed3",
+            "45ad5086884347828b6a399b1d1f933d",
+            "a6618ae72fe947fea1a2d9e0eabea515"
+          ],
+          "start_ms": 17000,
+          "end_ms": 34000,
+          "text": "我认为将是我们中国最重要的设施 近日 全国政协委员 中国载人航天工程总设计师周建平 在接受中新社记者专访时 做出上述表示 而在此前 中国载人航天工程办公室发布消息",
+          "chunk_version": "asr-groups-v1",
+          "oversized": false,
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2,
+          "original_name": "zhou-jianping-lab.webm",
+          "score": 0.5,
+          "matched_terms": [
+            "周",
+            "建平"
+          ],
+          "preview_url": "/videos/6e8cde8ba48246d58788889bfae82b54/source#t=17.0,34.0"
+        },
+        {
+          "id": "chunk_8718e624d304b7f7b454dc67",
+          "segment_ids": [
+            "5bbb87b1bf564b4daa8945b9a98cd685",
+            "343b95162af94622bc9a2da994c0ace8",
+            "13b7bd5c8b8c4392b0e44d6b9fa88a88",
+            "26310880a5e445df906f8786419e52aa",
+            "94b4f8084bac4af0884cc3a568f213ce",
+            "372dbaee67c840289a4a2ef5d1a9efc7"
+          ],
+          "start_ms": 85880,
+          "end_ms": 102380,
+          "text": "这个长期将达到六个月 周建平介绍 中国空间站建造期的任务 将在第一批、第二批中选拔出的航天员执行 根据任务安排 2022年前后完成空间站在轨建造",
+          "chunk_version": "asr-groups-v1",
+          "oversized": false,
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2,
+          "original_name": "zhou-jianping-lab.webm",
+          "score": 0.5,
+          "matched_terms": [
+            "周",
+            "建平"
+          ],
+          "preview_url": "/videos/6e8cde8ba48246d58788889bfae82b54/source#t=85.88,102.38"
+        },
+        {
+          "id": "chunk_f73ad60649bf00f43d5532c8",
+          "segment_ids": [
+            "ea229ce7f7e048338aeb1cc4659309af",
+            "c4e6c5a256dd45d38b05733ca98ca6c0",
+            "e808c545b7c84702bf8ec9ad4023383f",
+            "037d99d45bde43b78ccb28ac32a244d9",
+            "924cd34ed4334200ab1e54332620b84c",
+            "f401cc198e66479d92f512eb7f1f6f17",
+            "332e67cdec9045e0b923460407d455be",
+            "50b74e3f503144b890d24e7eb7c3bb54",
+            "abce148d38bb409a84ec009914c550ee"
+          ],
+          "start_ms": 189780,
+          "end_ms": 207140,
+          "text": "周建平说 中国的载人航天事业 秉持著为人类服务 为发展科学服务的宗旨 欢迎全球所有国别的科学家 参与到中国空间站的 科学实验项目中来 欢迎国外的科学家 参与我们的空间科学",
+          "chunk_version": "asr-groups-v1",
+          "oversized": false,
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2,
+          "original_name": "zhou-jianping-lab.webm",
+          "score": 0.5,
+          "matched_terms": [
+            "周",
+            "建平"
+          ],
+          "preview_url": "/videos/6e8cde8ba48246d58788889bfae82b54/source#t=189.78,207.14"
+        },
+        {
+          "id": "chunk_bf163315a625e8cba4dbce5b",
+          "segment_ids": [
+            "92a0298a94634d019c061a71d8b491a3",
+            "1520ba2c8707475fbba5b8cf83e0a7c6",
+            "65b8cbddd54c48c18721e73b5fca8fc8",
+            "73f94b15fe3b49c4abb9f942bdcd3c29",
+            "485fd83cf7fa44cc8d2a8d52cd261ea1"
+          ],
+          "start_ms": 228700,
+          "end_ms": 245600,
+          "text": "或者航天技术方面的研究机构 有这方面的合作的协议 目前 空间站天和核心舱和承担发射任务的长征五号 B遥二运载火箭已经运抵文昌航天发射场 计划今年上半年发射",
+          "chunk_version": "asr-groups-v1",
+          "oversized": false,
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2,
+          "original_name": "zhou-jianping-lab.webm",
+          "score": 0.25,
+          "matched_terms": [
+            "合作"
+          ],
+          "preview_url": "/videos/6e8cde8ba48246d58788889bfae82b54/source#t=228.7,245.6"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "model_output": {
+        "role": "assistant",
+        "content": "The most relevant result is chunk `f73ad60649bf00f43d5532c8` which contains 周建平 speaking about international cooperation (\"欢迎全球所有国别的科学家...\"). Let me examine the segments to find a self-contained quote.",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_w5qO7vwTrMdfACYWtwZX1194",
+            "type": "function",
+            "function": {
+              "name": "get_segments_context",
+              "arguments": "{\"segment_ids\": [\"ea229ce7f7e048338aeb1cc4659309af\", \"c4e6c5a256dd45d38b05733ca98ca6c0\", \"e808c545b7c84702bf8ec9ad4023383f\", \"037d99d45bde43b78ccb28ac32a244d9\", \"924cd34ed4334200ab1e54332620b84c\"], \"radius\": 1}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 3388,
+        "completion_tokens": 214,
+        "total_tokens": 3602,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 1724
+      },
+      "elapsed_seconds": 5.694
+    },
+    {
+      "tool": "get_segments_context",
+      "arguments": {
+        "segment_ids": [
+          "ea229ce7f7e048338aeb1cc4659309af",
+          "c4e6c5a256dd45d38b05733ca98ca6c0",
+          "e808c545b7c84702bf8ec9ad4023383f",
+          "037d99d45bde43b78ccb28ac32a244d9",
+          "924cd34ed4334200ab1e54332620b84c"
+        ],
+        "radius": 1
+      },
+      "result": [
+        {
+          "id": "b554fe3e818c4919bb7b791663745155",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 55,
+          "start_ms": 187780,
+          "end_ms": 189780,
+          "text": "场景和能力",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "ea229ce7f7e048338aeb1cc4659309af",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 56,
+          "start_ms": 189780,
+          "end_ms": 190820,
+          "text": "周建平说",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "c4e6c5a256dd45d38b05733ca98ca6c0",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 57,
+          "start_ms": 190820,
+          "end_ms": 192500,
+          "text": "中国的载人航天事业",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "e808c545b7c84702bf8ec9ad4023383f",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 58,
+          "start_ms": 192500,
+          "end_ms": 194180,
+          "text": "秉持著为人类服务",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "037d99d45bde43b78ccb28ac32a244d9",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 59,
+          "start_ms": 194180,
+          "end_ms": 196220,
+          "text": "为发展科学服务的宗旨",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "924cd34ed4334200ab1e54332620b84c",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 60,
+          "start_ms": 196220,
+          "end_ms": 198700,
+          "text": "欢迎全球所有国别的科学家",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "f401cc198e66479d92f512eb7f1f6f17",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 61,
+          "start_ms": 198700,
+          "end_ms": 200340,
+          "text": "参与到中国空间站的",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "model_output": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_cLRZcDmkNKz9g043oBtq8124",
+            "type": "function",
+            "function": {
+              "name": "get_segments_context",
+              "arguments": "{\"segment_ids\": [\"f401cc198e66479d92f512eb7f1f6f17\", \"332e67cdec9045e0b923460407d455be\", \"50b74e3f503144b890d24e7eb7c3bb54\"], \"radius\": 1}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 4297,
+        "completion_tokens": 122,
+        "total_tokens": 4419,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 713
+      },
+      "elapsed_seconds": 7.811
+    },
+    {
+      "tool": "get_segments_context",
+      "arguments": {
+        "segment_ids": [
+          "f401cc198e66479d92f512eb7f1f6f17",
+          "332e67cdec9045e0b923460407d455be",
+          "50b74e3f503144b890d24e7eb7c3bb54"
+        ],
+        "radius": 1
+      },
+      "result": [
+        {
+          "id": "924cd34ed4334200ab1e54332620b84c",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 60,
+          "start_ms": 196220,
+          "end_ms": 198700,
+          "text": "欢迎全球所有国别的科学家",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "f401cc198e66479d92f512eb7f1f6f17",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 61,
+          "start_ms": 198700,
+          "end_ms": 200340,
+          "text": "参与到中国空间站的",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "332e67cdec9045e0b923460407d455be",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 62,
+          "start_ms": 200340,
+          "end_ms": 202060,
+          "text": "科学实验项目中来",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "50b74e3f503144b890d24e7eb7c3bb54",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 63,
+          "start_ms": 202060,
+          "end_ms": 204740,
+          "text": "欢迎国外的科学家",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        },
+        {
+          "id": "abce148d38bb409a84ec009914c550ee",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "ordinal": 64,
+          "start_ms": 204740,
+          "end_ms": 207140,
+          "text": "参与我们的空间科学",
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_version": 2
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "model_output": {
+        "role": "assistant",
+        "content": "I found a self-contained quote from 周建平 about international cooperation. The full quote is: \"欢迎全球所有国别的科学家参与到中国空间站的科学实验项目中来\" spanning segments 60–62 (from 196220ms to 202060ms), which is about 5.8 seconds. To reach the ~12 second target, I can include the full statement with the lead-in \"周建平说 中国的载人航天事业 秉持著为人类服务 为发展科学服务的宗旨\" and the complete quote.\n\nLet me select a complete, natural statement. Starting from \"中国的载人航天事业\" (ordinal 57) through \"科学实验项目中来\" (ordinal 62) gives a full coherent statement.",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_00_NKxGh4OhllTMxccltFJK7630",
+            "type": "function",
+            "function": {
+              "name": "propose_plan",
+              "arguments": "{\"title\": \"周建平谈空间站国际合作\", \"target_duration_ms\": 12000, \"max_duration_ms\": 15000, \"clips\": [{\"video_id\": \"6e8cde8ba48246d58788889bfae82b54\", \"transcript_id\": \"2a8010a0006343799f1b80c284b692b0\", \"segment_ids\": [\"ea229ce7f7e048338aeb1cc4659309af\", \"c4e6c5a256dd45d38b05733ca98ca6c0\", \"e808c545b7c84702bf8ec9ad4023383f\", \"037d99d45bde43b78ccb28ac32a244d9\", \"924cd34ed4334200ab1e54332620b84c\", \"f401cc198e66479d92f512eb7f1f6f17\", \"332e67cdec9045e0b923460407d455be\"], \"start_ms\": 189780, \"end_ms\": 202060}]}"
+            }
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 4914,
+        "completion_tokens": 470,
+        "total_tokens": 5384,
+        "prompt_tokens_details": {
+          "cached_tokens": 4352
+        },
+        "prompt_cache_hit_tokens": 4352,
+        "prompt_cache_miss_tokens": 562
+      },
+      "elapsed_seconds": 14.419
+    },
+    {
+      "tool": "propose_plan",
+      "arguments": {
+        "title": "周建平谈空间站国际合作",
+        "target_duration_ms": 12000,
+        "max_duration_ms": 15000,
+        "clips": [
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "ea229ce7f7e048338aeb1cc4659309af",
+              "c4e6c5a256dd45d38b05733ca98ca6c0",
+              "e808c545b7c84702bf8ec9ad4023383f",
+              "037d99d45bde43b78ccb28ac32a244d9",
+              "924cd34ed4334200ab1e54332620b84c",
+              "f401cc198e66479d92f512eb7f1f6f17",
+              "332e67cdec9045e0b923460407d455be"
+            ],
+            "start_ms": 189780,
+            "end_ms": 202060
+          }
+        ]
+      },
+      "result": {
+        "plan_id": "869df84b37d2479f86e032054cde4223",
+        "version": 1,
+        "validation": {
+          "valid": true,
+          "validator_version": "edit-plan-v1",
+          "errors": [],
+          "warnings": [
+            {
+              "code": "target_duration_difference",
+              "message": "方案时长与软目标不同",
+              "clip_index": null
+            }
+          ],
+          "total_duration_ms": 12280,
+          "target_delta_ms": 280,
+          "timeline": [
+            {
+              "clip_index": 0,
+              "video_id": "6e8cde8ba48246d58788889bfae82b54",
+              "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+              "segment_ids": [
+                "ea229ce7f7e048338aeb1cc4659309af",
+                "c4e6c5a256dd45d38b05733ca98ca6c0",
+                "e808c545b7c84702bf8ec9ad4023383f",
+                "037d99d45bde43b78ccb28ac32a244d9",
+                "924cd34ed4334200ab1e54332620b84c",
+                "f401cc198e66479d92f512eb7f1f6f17",
+                "332e67cdec9045e0b923460407d455be"
+              ],
+              "source_start_ms": 189780,
+              "source_end_ms": 202060,
+              "timeline_start_ms": 0,
+              "timeline_end_ms": 12280,
+              "transcript_version": 2,
+              "source_sha256": "949cab74a9f6b51678fc8f5e1f7ac68771046809ed4deae9a0cbb2e1305f09ec",
+              "text": "周建平说 中国的载人航天事业 秉持著为人类服务 为发展科学服务的宗旨 欢迎全球所有国别的科学家 参与到中国空间站的 科学实验项目中来"
+            }
+          ],
+          "note": "仅校验方案与现有元数据；不证明句意完整、内容准确或成片帧级时长合格"
+        },
+        "requires_confirmation": true
+      }
+    }
+  ]
+}

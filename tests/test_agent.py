@@ -190,3 +190,67 @@ def test_batch_context_can_supply_new_citation(fixture):
     assert len({r['id'] for r in context}) == len(context)
     assert transcript['segments'][2]['id'] in {r['id'] for r in context}
     assert result['result']['requires_confirmation'] is True
+
+
+def reply_json(payload):
+    return {'role':'assistant','content':json.dumps(payload,ensure_ascii=False),'tool_calls':None}
+
+
+def test_direct_mode_saves_plan_without_tools(fixture):
+    """无工具基线：模型单次返回 JSON 方案，走同一套校验与留痕，且不产生工具事件。"""
+    client,settings,project,video,transcript,plan = prepared(fixture)
+    identifier = start(client,project)
+    segments = transcript['segments'][:2]
+    payload = {'title':'空间站介绍','target_duration_ms':7000,'max_duration_ms':10000,
+               'clips':[{'video_id':video,'transcript_id':transcript['id'],
+                         'segment_ids':[s['id'] for s in segments],
+                         'start_ms':segments[0]['start_ms'],'end_ms':segments[1]['end_ms']}]}
+    calls = []
+    def fake(messages,model):
+        calls.append(messages)
+        return reply_json(payload), {'total_tokens':11}
+    run_agent(settings,identifier,fake,direct=True)
+    result = client.get(f'/agent-runs/{identifier}').json()
+    assert result['status'] == 'succeeded'
+    assert result['result']['requires_confirmation'] is True
+    assert result['result']['validation']['valid'] is True
+    assert not [e for e in result['events'] if 'tool' in e], '直接模式不应产生工具事件'
+    injected = [m['content'] for m in calls[0] if m['role'] == 'user']
+    assert any('素材（video_id' in c for c in injected), '应注入素材目录'
+    assert any(transcript['id'] in c for c in injected), '目录必须包含 transcript_id'
+
+
+def test_direct_mode_rejects_plan_beyond_hard_limit(fixture):
+    """直接模式也必须遵守硬上限：裁片跨到素材末尾导致总时长超限时必须报错，不保存方案。"""
+    client,settings,project,video,transcript,plan = prepared(fixture)
+    identifier = start(client,project)
+    segments = transcript['segments']
+    clip_a = {'video_id':video,'transcript_id':transcript['id'],'segment_ids':[s['id'] for s in segments[:2]],
+              'start_ms':segments[0]['start_ms'],'end_ms':segments[1]['end_ms']}
+    clip_b = {'video_id':video,'transcript_id':transcript['id'],'segment_ids':[segments[2]['id']],
+              'start_ms':segments[2]['start_ms'],'end_ms':segments[2]['end_ms']}
+    # 同一裁片重复一次，使名义总时长 14000 毫秒超过 10000 毫秒硬上限
+    payload = {'title':'超限','target_duration_ms':7000,'max_duration_ms':10000,
+               'clips':[clip_a, clip_b, deepcopy(clip_a)]}
+    def fake(messages,model):
+        return reply_json(payload), {'total_tokens':9}
+    with pytest.raises(RuntimeError):
+        run_agent(settings,identifier,fake,direct=True)
+    result = client.get(f'/agent-runs/{identifier}').json()
+    assert result['status'] != 'succeeded'
+    attempts = [e for e in result['events'] if 'direct_attempt' in e]
+    assert attempts and 'error' in attempts[-1]['result']
+    errors = json.dumps(attempts[-1]['result'], ensure_ascii=False)
+    assert 'duration' in errors or '超过' in errors
+
+
+def test_direct_mode_reports_missing(fixture):
+    """直接模式允许报告缺项，但记录为未经人工核验。"""
+    client,settings,project,video,transcript,plan = prepared(fixture)
+    identifier = start(client,project)
+    def fake(messages,model):
+        return reply_json({'missing':'素材中没有该内容'}), {'total_tokens':7}
+    run_agent(settings,identifier,fake,direct=True)
+    result = client.get(f'/agent-runs/{identifier}').json()
+    assert result['status'] == 'needs_material'
+    assert '尚未经人工核验' in result['result']['note']

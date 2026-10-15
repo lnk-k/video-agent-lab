@@ -1,0 +1,176 @@
+{
+  "task": "T09",
+  "variant": "direct",
+  "model": "deepseek-v4-pro",
+  "status": "succeeded",
+  "error": null,
+  "seconds": 3.782,
+  "rounds": 1,
+  "tokens": 12832,
+  "tools": [],
+  "plan": {
+    "title": "周建平谈国际合作：欢迎全球科学家参与中国空间站",
+    "target_duration_ms": 12000,
+    "max_duration_ms": 15000,
+    "clips": [
+      {
+        "video_id": "6e8cde8ba48246d58788889bfae82b54",
+        "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+        "segment_ids": [
+          "924cd34ed4334200ab1e54332620b84c",
+          "f401cc198e66479d92f512eb7f1f6f17",
+          "332e67cdec9045e0b923460407d455be",
+          "50b74e3f503144b890d24e7eb7c3bb54"
+        ],
+        "start_ms": 196220,
+        "end_ms": 204740
+      }
+    ]
+  },
+  "boundary_review": {
+    "validation": {
+      "valid": true,
+      "validator_version": "edit-plan-v1",
+      "errors": [],
+      "warnings": [
+        {
+          "code": "target_duration_difference",
+          "message": "方案时长与软目标不同",
+          "clip_index": null
+        }
+      ],
+      "total_duration_ms": 8520,
+      "target_delta_ms": -3480,
+      "timeline": [
+        {
+          "clip_index": 0,
+          "video_id": "6e8cde8ba48246d58788889bfae82b54",
+          "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+          "segment_ids": [
+            "924cd34ed4334200ab1e54332620b84c",
+            "f401cc198e66479d92f512eb7f1f6f17",
+            "332e67cdec9045e0b923460407d455be",
+            "50b74e3f503144b890d24e7eb7c3bb54"
+          ],
+          "source_start_ms": 196220,
+          "source_end_ms": 204740,
+          "timeline_start_ms": 0,
+          "timeline_end_ms": 8520,
+          "transcript_version": 2,
+          "source_sha256": "949cab74a9f6b51678fc8f5e1f7ac68771046809ed4deae9a0cbb2e1305f09ec",
+          "text": "欢迎全球所有国别的科学家 参与到中国空间站的 科学实验项目中来 欢迎国外的科学家"
+        }
+      ],
+      "note": "仅校验方案与现有元数据；不证明句意完整、内容准确或成片帧级时长合格"
+    },
+    "boundaries": [
+      {
+        "clip_index": 0,
+        "video_id": "6e8cde8ba48246d58788889bfae82b54",
+        "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+        "before": {
+          "id": "037d99d45bde43b78ccb28ac32a244d9",
+          "ordinal": 59,
+          "start_ms": 194180,
+          "end_ms": 196220,
+          "text": "为发展科学服务的宗旨"
+        },
+        "first": {
+          "id": "924cd34ed4334200ab1e54332620b84c",
+          "ordinal": 60,
+          "start_ms": 196220,
+          "end_ms": 198700,
+          "text": "欢迎全球所有国别的科学家"
+        },
+        "last": {
+          "id": "50b74e3f503144b890d24e7eb7c3bb54",
+          "ordinal": 63,
+          "start_ms": 202060,
+          "end_ms": 204740,
+          "text": "欢迎国外的科学家"
+        },
+        "after": {
+          "id": "abce148d38bb409a84ec009914c550ee",
+          "ordinal": 64,
+          "start_ms": 204740,
+          "end_ms": 207140,
+          "text": "参与我们的空间科学"
+        },
+        "total_if_extend_to_next_end_ms": 10920,
+        "extension_within_max": true
+      }
+    ],
+    "duration_budget": {
+      "total_duration_ms": 8520,
+      "target_duration_ms": 12000,
+      "max_duration_ms": 15000,
+      "remaining_hard_budget_ms": 6480,
+      "target_is_soft": true,
+      "note": "软目标差值不是必须补足的缺口；仅在内容需要时补充，新增时长不得超过剩余硬预算。"
+    },
+    "note": "相邻原文仅供核对；ASR 边界不等于句子边界。补长须同时检查硬上限和锁定，不能自动认定语义完整。"
+  },
+  "events": [
+    {
+      "round": 1,
+      "model_output": {
+        "role": "assistant",
+        "content": "{\"title\":\"周建平谈国际合作：欢迎全球科学家参与中国空间站\",\"target_duration_ms\":12000,\"max_duration_ms\":15000,\"clips\":[{\"video_id\":\"6e8cde8ba48246d58788889bfae82b54\",\"transcript_id\":\"2a8010a0006343799f1b80c284b692b0\",\"segment_ids\":[\"924cd34ed4334200ab1e54332620b84c\",\"f401cc198e66479d92f512eb7f1f6f17\",\"332e67cdec9045e0b923460407d455be\",\"50b74e3f503144b890d24e7eb7c3bb54\"],\"start_ms\":196220,\"end_ms\":204740}]}"
+      },
+      "usage": {
+        "prompt_tokens": 12656,
+        "completion_tokens": 176,
+        "total_tokens": 12832,
+        "prompt_tokens_details": {
+          "cached_tokens": 12544
+        },
+        "prompt_cache_hit_tokens": 12544,
+        "prompt_cache_miss_tokens": 112
+      },
+      "elapsed_seconds": 3.768
+    },
+    {
+      "direct_attempt": 1,
+      "result": {
+        "plan_id": "ba4888f3ad8f4c7aab7ddf3635bd0b7d",
+        "version": 1,
+        "validation": {
+          "valid": true,
+          "validator_version": "edit-plan-v1",
+          "errors": [],
+          "warnings": [
+            {
+              "code": "target_duration_difference",
+              "message": "方案时长与软目标不同",
+              "clip_index": null
+            }
+          ],
+          "total_duration_ms": 8520,
+          "target_delta_ms": -3480,
+          "timeline": [
+            {
+              "clip_index": 0,
+              "video_id": "6e8cde8ba48246d58788889bfae82b54",
+              "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+              "segment_ids": [
+                "924cd34ed4334200ab1e54332620b84c",
+                "f401cc198e66479d92f512eb7f1f6f17",
+                "332e67cdec9045e0b923460407d455be",
+                "50b74e3f503144b890d24e7eb7c3bb54"
+              ],
+              "source_start_ms": 196220,
+              "source_end_ms": 204740,
+              "timeline_start_ms": 0,
+              "timeline_end_ms": 8520,
+              "transcript_version": 2,
+              "source_sha256": "949cab74a9f6b51678fc8f5e1f7ac68771046809ed4deae9a0cbb2e1305f09ec",
+              "text": "欢迎全球所有国别的科学家 参与到中国空间站的 科学实验项目中来 欢迎国外的科学家"
+            }
+          ],
+          "note": "仅校验方案与现有元数据；不证明句意完整、内容准确或成片帧级时长合格"
+        },
+        "requires_confirmation": true
+      }
+    }
+  ]
+}
