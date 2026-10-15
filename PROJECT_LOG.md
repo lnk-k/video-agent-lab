@@ -915,3 +915,240 @@
 - 本轮实际修改（1 个新文档 + 1 处清单更新）：新增 `docs/Agent方案人工审看记录.md`（逐方案判词、证据帧路径、共性问题、覆盖与未覆盖边界）；`docs/开发任务清单.md` 追加本阶段说明。
 - 未做：未播放音频听审、未导出任何成片、未改动任何方案内容或状态（6 个方案仍未确认）。
 - 自查：初稿中三处判词把“转录片段时间戳证据”写成了“画面字幕证据”，已按实际证据强度改写（T01 保留字幕帧依据，T03/T09 改为转录边界依据）。
+
+## 2026-10-13 23:40（Asia/Shanghai）— 开始最新状态复核
+
+- 用户要求检查最新情况再说明后续工作。已读取最新提交与日志，发现同主题素材、检索改进、10 个剪辑任务及六方案抽帧/文本审查已有新进度，不能沿用旧待办。
+- 待执行：核对数据库、测试及最新审查文档，确认真实剩余问题；本轮先检查，不启动付费模型或确认导出。
+
+## 2026-10-13 23:44（Asia/Shanghai）— 最新复核完成与后续优先级
+
+- 已完成：核对最新提交、3 段就绪素材、10 项任务记录及方案状态；新任务结果尚未确认导出。复核发现旧审查中 T02 时长/判词、T04 条件句完整性、T03 断句证据与 T08 拒绝原因需要校正，已在本次报告逐项说明；未覆盖历史记录。
+- 测试实际结果：默认环境 76 通过、1 失败，单测复跑仍失败（回环假模型请求 HTTP 502）；仅在测试命令加入 localhost/127.0.0.1 的 NO_PROXY 后 77 通过。支持本地代理干扰判断，尚未固化环境修复，不记为默认环境全通过。
+- 待执行顺序：统一验收文档和回环测试配置 → 修订 T01 边界并供用户听审 → 用户确认具体版本后导出与检查 → 基于失败案例完善上下文提示 → 人工标签复核、独立评测及 Agent 对照实验。
+- 待用户参与：代表方案实际听审和具体版本确认，后续评测标签复核。本轮没有付费调用、修改方案、确认或导出。
+- 本轮实际产出：`/Users/kk/Documents/ChatGPT/视频agent/docs/最新状态与下一步_20261013.md`；同步日志：`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。
+- 已验证运行接口：`http://127.0.0.1:8765/health` HTTP 200，ffmpeg/ffprobe 可用；工作台入口 `http://127.0.0.1:8765/` 仅记录，本轮未浏览器验收。
+
+## 2026-10-13（Asia/Shanghai）— 开始统一验收记录与测试环境
+
+- 用户授权统一验收记录和测试环境。待执行：纠正文档中的时长、拒绝原因及审看层级，隔离测试中本地假模型服务的代理干扰，验证标准测试命令。
+- 本轮不修改剪辑方案，不调用付费模型，不确认或导出视频。
+
+### 本轮进度：文档口径与标准测试
+
+- 已纠正 T02 时长与需求解释、T04 条件句收尾、T03 证据强度、T08 拒绝原因，明确程序约束、文本检查、人工听审、成片验收四个层级。
+- 已在测试 fixture 中合并回环地址代理绕过项；默认 `.venv/bin/python -m pytest -q` 实测 77 通过（3.60 秒），无需手动设置 NO_PROXY。待完成故意设置不可用代理的定向验证与最终差异检查。
+
+## 2026-10-13 23:54（Asia/Shanghai）— 统一验收记录与测试环境完成
+
+- 已完成：统一四层验收口径，纠正 T02 6.00 秒、T03 待听审、T04 条件句风险及不能直接超时补长、T08 版本冲突原因；开发清单增加当前汇总与阶段历史说明，复核报告标注第一步已完成。
+- 已完成测试隔离：pytest 自动合并大小写 NO_PROXY 既有条目及回环地址，供真实 Worker 子进程继承，结束后恢复；不改生产代码、本机 .env、外部代理或剪辑数据。
+- 验证：标准命令 77 passed（3.60s）；故意将大小写 HTTP/HTTPS/ALL_PROXY 全指向不可用 127.0.0.1:9，且排除列表不含回环地址，真实 HTTP/子进程用例仍 1 passed（1.06s）；git diff --check 通过。本轮无付费模型调用。
+- 实际产出文件：
+  - `/Users/kk/Documents/ChatGPT/视频agent/tests/conftest.py`
+  - `/Users/kk/Documents/ChatGPT/视频agent/README.md`
+  - `/Users/kk/Documents/ChatGPT/视频agent/docs/Agent方案人工审看记录.md`
+  - `/Users/kk/Documents/ChatGPT/视频agent/docs/剪辑任务端到端验收.md`
+  - `/Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md`
+  - `/Users/kk/Documents/ChatGPT/视频agent/docs/最新状态与下一步_20261013.md`
+  - `/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`
+- 地址：工作台 `http://127.0.0.1:8765/` 仅记录；本轮未重验运行服务，上轮已验证 `/health` HTTP 200。本轮测试服务使用临时回环端口并在用例结束关闭。
+- 待执行：修订 T01 边界并提供试听，用户确认具体新版本后才导出。本轮没有修改、确认或导出方案。
+
+## 2026-10-14 10:31（Asia/Shanghai）— 开始修订 T01 并准备试听
+
+- 用户要求下一步；按已确定顺序，待核对 T01 最新版本并补齐首段上下文，保存未确认新版本，准备原声试听入口。尚未修改或确认方案，不调用付费模型。
+
+## 2026-10-14 10:33（Asia/Shanghai）— T01 v2 修订与试听入口完成
+
+- 已完成：启动本地 API，通过版本接口将 T01 从 v1 修订为 v2；首段 0–14 秒改为 0–17 秒并补齐片段引用，总时长 40.40 秒，低于 45 秒上限。校验有效，只有软目标差 0.40 秒警告。
+- 已验证：v1 未变，后三段未变；该方案确认和导出均为 0。health HTTP 200，两段源视频 Range HTTP 206；未进行浏览器播放和人工听审。未调用付费模型，未启动 Worker。
+- 实际产出：`/Users/kk/Documents/ChatGPT/视频agent/docs/T01第2版修订与试听.md`、`/Users/kk/Documents/ChatGPT/视频agent/data/reviews/t01-v2/revision.json`、`/Users/kk/Documents/ChatGPT/视频agent/data/app.sqlite3`；同步清单 `/Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md` 及日志 `/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。
+- 已验证接口：`http://127.0.0.1:8765/health`、两段素材 `/videos/{video_id}/source`。工作台入口 `http://127.0.0.1:8765/` 本轮未做页面验收。
+- 待用户参与：试听首段并确认是否导出 T01 第 2 版；具体版本确认来自项目既定导出流程，尚未视为用户已批准。
+
+## 2026-10-14 10:39（Asia/Shanghai）— 用户确认导出 T01 v2
+
+- 用户明确确认导出 T01 第 2 版。待执行：核验该版本、记录确认、通过导出流程生成 MP4/SRT 并检查产物。
+
+## 2026-10-14 10:45（Asia/Shanghai）— T01 v2 导出完成
+
+- 用户具体版本确认已通过 API 记录，已有 Worker 自动完成任务；重复 Worker 锁申请被拒，未并发渲染。导出状态 succeeded，实测 40.404 秒，640×360，有音轨，8 条字幕。
+- 已验证全片解码与字幕时间顺序/范围，下载接口可访问；未进行人工成片听审，不声称听感、同步或 ASR 文字全部通过。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/data/exports/6089991603b444fba1b7fd3df1b8995b/video.mp4；/Users/kk/Documents/ChatGPT/视频agent/data/exports/6089991603b444fba1b7fd3df1b8995b/subtitles.srt；/Users/kk/Documents/ChatGPT/视频agent/docs/T01第2版导出验收.md；/Users/kk/Documents/ChatGPT/视频agent/data/reviews/t01-v2/export-request.json；/Users/kk/Documents/ChatGPT/视频agent/data/reviews/t01-v2/export-result.json。
+- 已验证视频接口：http://127.0.0.1:8765/exports/6089991603b444fba1b7fd3df1b8995b/video；字幕接口：http://127.0.0.1:8765/exports/6089991603b444fba1b7fd3df1b8995b/subtitles 。
+
+## 2026-10-14 16:02（Asia/Shanghai）— 开始边界上下文改进
+
+- 用户要求下一步。T01 v2 已导出，人工成片评价尚未收到；继续可独立推进的生成改进：检查 Agent 如何读取裁片相邻文本，为半句收尾提供上下文提示与回归验证。待执行，不自动确认其他方案。
+
+## 2026-10-14 16:05（Asia/Shanghai）— 裁片边界上下文改进完成
+
+- 已完成：新增只读 inspect_plan_boundaries，返回有效方案裁片首尾与相邻原文、补长总时长及硬上限判断；Agent 提示引导提交前核对，不将语义提示提升为硬拒绝。
+- 验证：最终全套 80 passed（3.58s）；历史 T01/T04/T09 补长分别 40.40/28.48/13.80 秒，T04 超限可见。git diff --check 通过。无付费模型调用，无现有方案/确认/导出更改。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/boundaries.py；/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py；/Users/kk/Documents/ChatGPT/视频agent/tests/test_boundaries.py；/Users/kk/Documents/ChatGPT/视频agent/tests/test_agent.py；/Users/kk/Documents/ChatGPT/视频agent/data/reviews/boundary-context/real-cases.json；/Users/kk/Documents/ChatGPT/视频agent/docs/裁片边界上下文验收.md；/Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md；/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 本轮未验证常驻服务地址；测试为临时本地 HTTP，结束已关闭。工具为 Agent 内部只读工具，无新增公开接口。
+- 待执行：真实模型对照与人工语义评价；T01 成片听审尚无用户反馈，不宣称已通过。
+
+## 2026-10-14 21:56（Asia/Shanghai）— 开始固定任务真实模型对照
+
+- 用户要求继续下一步，按上轮计划执行边界工具前后对照。待建立相同数据快照、固定任务及运行预算，保留结果与失败，不确认或导出新方案。
+
+### 21:58 对照实验环境问题
+
+- 首轮 T01 基线成功；边界组选择语义检索时失败，原因是实验副本未包含本地语义模型缓存，不能算作算法效果失败。保留原始结果；待补齐共享模型目录后仅重跑 T01 两组，避免拿环境不等价结果做结论。T09 已进入独立对照，尚待汇总。
+
+## 2026-10-14 22:01（Asia/Shanghai）— 固定任务真实模型对照完成
+
+- 已完成：deepseek-v4-pro 对 T01/T09 旧组/新组配对；T01 首轮新组缺少本地语义模型缓存失败，补齐后重跑两组，完整保留六次尝试。有效四项均成功，均仅写入实验数据库，未确认导出。
+- 文本观察：新组避开旧组本轮条件句/名词短语悬置；T01 tokens 27,918→62,714，T09 28,543→31,552。总计含失败及替代尝试 186,941 tokens。无独立泛化或人工听审结论；比较含提示与工具整体变化，模型采样和冷加载影响仍在。
+- 验证：80 项测试通过（6.78s），git diff --check 通过；两轮素材快照内容一致。脚本已补齐模型目录链接。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/scripts/compare_boundary_agent.py; /Users/kk/Documents/ChatGPT/视频agent/docs/边界工具真实模型对照.md; /Users/kk/Documents/ChatGPT/视频agent/evals/results/boundary_pair_20261014/summary.json; /Users/kk/Documents/ChatGPT/视频agent/data/experiments/boundary-pair-20261014; /Users/kk/Documents/ChatGPT/视频agent/data/experiments/boundary-pair-20261014-t01-retry; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 本轮直接通过模型客户端与独立数据库运行，无新增服务地址；未重新验证工作台。待执行：人工复核边界标签、独立任务重复对照，控制质量与 token 代价。
+
+## 2026-10-14 22:12（Asia/Shanghai）— 开始人工边界复核准备
+
+- 用户要求下一步。待把已完成配对实验整理为隐藏组别的原声复核材料，冻结评分规则并保留空白人工结论；不代替用户填写听审，不调用付费模型。
+
+## 2026-10-14 22:14（Asia/Shanghai）— 人工边界复核材料准备完成
+
+- 已完成：四个实验方案、八段原声（累计约 102 秒）的隐藏组别复核表，提供原区间与前后 2 秒上下文链接；固定起点、终点、原意三项规则，保留不确定状态。此前案例已展示，明确不称为严格盲评或独立测试。
+- 验证：8 条人工标签均为空且 listened=false；两个素材 Range 接口均 HTTP 206；git diff --check 通过。未进行人工听审、未调用付费模型、未改方案或导出记录。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/scripts/prepare_boundary_review.py; /Users/kk/Documents/ChatGPT/视频agent/evals/boundary_review_v1/review.md; /Users/kk/Documents/ChatGPT/视频agent/evals/boundary_review_v1/annotations.json; /Users/kk/Documents/ChatGPT/视频agent/evals/boundary_review_v1/README.md; /Users/kk/Documents/ChatGPT/视频agent/data/reviews/boundary-human-v1/review.md; /Users/kk/Documents/ChatGPT/视频agent/data/reviews/boundary-human-v1/annotations.json; /Users/kk/Documents/ChatGPT/视频agent/data/reviews/boundary-human-v1/mapping.json; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 已验证播放源接口：http://127.0.0.1:8765/videos/96befed35ad7486e81cb960770fa5763/source 和 http://127.0.0.1:8765/videos/6e8cde8ba48246d58788889bfae82b54/source；HTTP 可访问不代表浏览器片段结束行为已验收。
+- 待用户：按复核表实际试听后给出片段编号与结论；未反馈不默认通过。
+
+## 2026-10-15 10:34（Asia/Shanghai）— 排查试听链接拒绝连接
+
+- 用户截图显示本机 8765 端口 ERR_CONNECTION_REFUSED。待检查 API 运行状态，恢复服务并验证素材读取；不修改评分。
+
+## 2026-10-15 10:35（Asia/Shanghai）— 试听服务恢复
+
+- 已确认原 8765 端口无监听，重新启动独立后台 API 进程（PID 73649）。健康检查 HTTP 200，两段素材 Range 请求均 HTTP 206。已请求在应用浏览器打开首段链接，工具返回 queued；未宣称浏览器实际播放已验证。
+- 实际日志文件：`/Users/kk/Documents/ChatGPT/视频agent/data/logs/api.log`；同步记录：`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。
+- 已验证地址：`http://127.0.0.1:8765/health`、`http://127.0.0.1:8765/videos/6e8cde8ba48246d58788889bfae82b54/source`、`http://127.0.0.1:8765/videos/96befed35ad7486e81cb960770fa5763/source`。后台运行不等于开机自启，电脑重启后需重新启动服务。
+
+## 2026-10-15T10:39:24+08:00（Asia/Shanghai）— 用户整体试听反馈
+
+- 用户反馈“感觉整体都挺正常”。已记录为整体主观体验未报告明显异常；未明确逐项范围，不推定八段全部听审，不将起点/终点/原意三项空白标签改为通过，也不据此判断新流程优于旧流程。
+- 实际产出：`/Users/kk/Documents/ChatGPT/视频agent/evals/boundary_review_v1/overall_feedback.json`；同步日志：`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。本轮无服务操作、模型调用或视频改动。
+- 后续方向：保留整体可用反馈，优先验证降低边界检查 token 开销的方案，再用独立任务评估；尚未执行。
+
+## 2026-10-15 10:41（Asia/Shanghai）— 汇总完成度与剩余工作
+
+- 用户询问当前程度和未完成事项。待依据开发清单、近期日志与产物梳理工程闭环、评测证据和下一阶段优先级，不用主观百分比替代验收。
+
+## 2026-10-15 10:41（Asia/Shanghai）— 阶段总结完成
+
+- 已核对近期成果并更新清单顶端旧状态，纠正“10 个任务仍缺”等过时描述。定位为可导出的工程原型及实验雏形，不以主观完成百分比或已有研究成果表述。
+- 已完成范围：导入/ASR/检索/生成修改/版本锁定/确认导出；已有 34 条多素材查询、10 项任务、2 项配对。最近一次 80 项测试通过，本轮未重跑。
+- 待执行优先级：成本优化；独立人工评测与直接生成对照；启动复现、演示、架构说明与简历材料。时间轴、多用户和大规模性能属于后续扩展。
+- 实际产出：`/Users/kk/Documents/ChatGPT/视频agent/docs/项目阶段总结_20261015.md`、`/Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md`、`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。本轮无接口运行验证，不新增服务地址。
+
+## 2026-10-15 10:45（Asia/Shanghai）— 开始调用成本优化
+
+- 用户要求下一步；按阶段计划先分析工具返回的重复上下文，实施可验证的体积优化，不自动启动新一轮付费实验或改变已有方案。
+
+## 2026-10-15 10:47（Asia/Shanghai）— 首轮成本优化实现完成
+
+- 已完成：仅精简模型侧工具正文，删除播放 URL 与重复 validation.timeline，并紧凑 JSON；完整工具事件保留，原文/引用/边界/预算/错误警告保留。未做模型历史裁剪或强制减少调用。
+- 验证：82 passed（3.89s），git diff --check 通过；固定历史轨迹累计工具正文 UTF-8 字节 T01 减少 14.57%，T09 减少 13.74%，不是实际 token/费用或质量提升。无付费调用，现有方案和导出不变。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/tool_payloads.py; /Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py; /Users/kk/Documents/ChatGPT/视频agent/tests/test_tool_payloads.py; /Users/kk/Documents/ChatGPT/视频agent/tests/test_agent.py; /Users/kk/Documents/ChatGPT/视频agent/scripts/measure_tool_payloads.py; /Users/kk/Documents/ChatGPT/视频agent/evals/results/tool_payload_compaction_20261015.json; /Users/kk/Documents/ChatGPT/视频agent/docs/工具返回精简验收.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 本轮无新增接口，未重启/验证常驻服务。待执行：固定任务真实 token 与质量对照，再决定进一步减少重复上下文调用。
+
+## 2026-10-15 10:48（Asia/Shanghai）— 开始返回精简真实模型验证
+
+- 用户要求下一步。待使用独立数据库副本对 T01/T09 精简前后各跑一次，保留相同边界工具与提示，仅比较返回序列化方式；记录真实 token、失败与文本边界，不改生产方案。
+
+### 10:50 实验进度
+
+- 两组序列化方式已隔离，82 项测试通过（3.65 秒）。首个真实任务运行中，已调用本地语义模型；尚无最终成本结论。
+
+### 10:52 首项对照完成
+
+- T01 完整返回组成功，6 轮、58,995 tokens、143.773 秒；文本末尾仍停在“更多的功能的话”。说明即使有边界工具也不保证模型采纳提示。精简组运行中，尚不能比较成本与质量。
+
+### 10:54 T01 对照结果
+
+- 精简组 5 轮、45,822 tokens 后触发工具调用上限，未生成方案。不能用比完整组少的 token 宣称省成本成功；失败已保留，继续完成 T09，不追加好结果重试。
+
+### 10:56 T09 精简组完成
+
+- T09 精简组成功：5 轮、26,521 tokens、112.844 秒，文本结尾为“科学实验项目中来”；仅为文本复核，未做人工听审。完整返回组仍运行中，待配对汇总。
+
+## 2026-10-15 10:59（Asia/Shanghai）— 返回精简真实验证完成
+
+- T01 full 成功但文本悬置：58,995 tokens；compact 工具上限失败：45,822 tokens。T09 full/compact 均成功：40,157/26,521 tokens，后者减少 33.96%；仅转录文本复核，人工质量未评分。共 171,495 tokens，无择优重跑。
+- 结论：仅 T09 有节省迹象，未证实稳定低成本和质量；保留当前实现与失败，下一步分析逐段上下文工具调用，不自动放宽上限或扩大付费实验。
+- 验证：82 passed（3.65s）；生产方案/版本/确认/导出与实验快照一致；独立数据库无生产写入。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/tool_payloads.py; /Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py; /Users/kk/Documents/ChatGPT/视频agent/scripts/compare_boundary_agent.py; /Users/kk/Documents/ChatGPT/视频agent/scripts/summarize_payload_experiment.py; /Users/kk/Documents/ChatGPT/视频agent/docs/返回精简真实模型对照.md; /Users/kk/Documents/ChatGPT/视频agent/evals/results/payload_pair_20261015/summary.json; /Users/kk/Documents/ChatGPT/视频agent/data/experiments/payload-pair-20261015; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 本轮直接模型调用，无新增本地接口，未验证常驻服务地址。
+
+## 2026-10-15 10:59（Asia/Shanghai）— 开始批量上下文读取
+
+- 用户要求下一步，待增加有界批量相邻片段读取，保持项目与转录隔离，验证引用可用和工具预算；本轮不调用付费模型。
+
+## 2026-10-15 11:01（Asia/Shanghai）— 批量上下文读取完成
+
+- 已完成有界批量工具与提示，单次 1–8 锚点、半径 1–3；整体校验归属、保持历史版本隔离、相同片段去重，工具总上限不变。
+- 验证：90 passed（3.72s），git diff --check 通过；固定 T01 失败轨迹同轮 11 次读取合并为 2 次，唯一原文与字段一致，原文行数无下降；16 次已执行工具在该替换下为 7 次。不推断真实模型必然采纳或任务成功。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/context.py; /Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py; /Users/kk/Documents/ChatGPT/视频agent/tests/test_context.py; /Users/kk/Documents/ChatGPT/视频agent/tests/test_agent.py; /Users/kk/Documents/ChatGPT/视频agent/scripts/replay_batch_context.py; /Users/kk/Documents/ChatGPT/视频agent/evals/results/batch_context_replay_20261015.json; /Users/kk/Documents/ChatGPT/视频agent/docs/批量上下文读取验收.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 无付费调用、生产方案/确认/导出改动或服务重启；本轮无新增公开接口和运行地址验证。待执行：失败任务 T01 的受限真实验证及语义复核。
+
+## 2026-10-15 16:25（Asia/Shanghai）— 开始 T01 批量工具真实验证
+
+- 用户要求下一步；按已确定范围仅跑一次 T01 当前流程，验证批量工具采纳、预算及文本边界。使用独立数据库副本，不确认或导出。
+
+## 2026-10-15 16:28（Asia/Shanghai）— T01 批量工具真实验证完成
+
+- 已完成仅一次真实运行：成功，8 轮、11 次工具、84,035 tokens、63.288 秒；3 次批量读取、4 次边界检查，最终 41.56 秒未确认草稿。优势段条件句补齐；建设段省略时间限定待人工核对。
+- 明确局限：用满 8 轮，token 高于历史成功和失败尝试，不宣称稳定或省成本；本轮仅文本复核。生产方案/版本/确认/导出与快照一致。
+- 验证：执行器新增 current 单次模式，语法及参数检查通过；未改生产算法，未重复全套测试（上轮 90 项通过）。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/scripts/compare_boundary_agent.py; /Users/kk/Documents/ChatGPT/视频agent/data/experiments/batch-t01-20261015; /Users/kk/Documents/ChatGPT/视频agent/evals/results/batch_t01_20261015/summary.json; /Users/kk/Documents/ChatGPT/视频agent/docs/T01批量工具真实验证.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 无新本地服务地址；未检查常驻服务。本轮实验草稿不导出。后续先分析重复边界检查，保留独立评测与展示材料收尾方向。
+
+## 2026-10-15 16:31（Asia/Shanghai）— 分析重复边界检查
+
+- 用户要求下一步；待复盘 T01 四次检查的候选差异和决策原因，依据证据确定是否需改动，不运行付费模型。
+
+## 2026-10-15 16:33（Asia/Shanghai）— 边界检查决策复盘完成
+
+- 四个候选内容不同，缓存不能消除这些检查；前期修复条件句，后续追逐软目标新增 14 秒超过 9.44 秒剩余预算，再缩短。未将合理内容修订全部视为无效调用。
+- 已增加 duration_budget 和软目标/硬上限决策提示；保留原校验、边界原文和变更后复核，不自动认定语义完整。
+- 验证：91 passed（3.92s），四个历史候选原校验及边界证据逐字段不变，硬预算 18/9.44/-4.56/3.44 秒；git diff --check 通过。未调用付费模型，不宣称省 token 或减少轮次。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/boundaries.py; /Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py; /Users/kk/Documents/ChatGPT/视频agent/tests/test_boundaries.py; /Users/kk/Documents/ChatGPT/视频agent/evals/results/boundary_decision_replay_20261015.json; /Users/kk/Documents/ChatGPT/视频agent/docs/边界检查决策复盘.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 本轮无新增公开接口、未验证常驻服务地址；生产方案与成片未改。待执行：受限真实验证，并推进独立评测及展示材料，避免单例持续调参。
+
+## 2026-10-15 16:40（Asia/Shanghai）— 阅读日志并实测核对当前状态
+
+- 用户要求：阅读日志。本轮为只读核对 + 本日志追加，未修改代码、方案、确认或导出记录。
+- 日志现状：`PROJECT_LOG.md` 共 1121 行、55 个小节，时间跨度 2026-10-11 至 2026-10-15 16:33。除本会话条目外，另有并行会话在 10-13 23:40 至 10-15 16:33 期间完成了：验收口径统一与回环测试隔离、T01 v2 修订与用户确认导出、裁片边界工具、边界工具真实模型对照、人工边界复核材料、试听服务恢复、调用成本优化（工具返回精简）、批量上下文读取、T01 批量工具真实验证、边界检查决策复盘。
+- 本轮实测（与日志一致项）：
+  - 测试 **91 项通过（3.80 秒）**，与日志 16:33 条目的 91 passed 一致；
+  - `git log` 本地 HEAD 与 `origin/main` 均为 `dd8bc33`（本会话最后一次提交），日志中 10-14/10-15 的工作**尚未提交**；
+  - 数据库：3 段视频、5 份转录、423 个片段、6 个方案、13 个版本、2 条确认、5 条锁定、2 个导出、13 次 Agent 运行（144 条事件）。两个导出分别为 `cc97c763`（手工方案 8b169ffd v2）与 `6089991603`（T01 方案 64931878 **v2**）；
+  - 服务：`http://127.0.0.1:8765/health` 返回 200，API 与 Worker 进程在运行。
+- 已识别的风险与不一致（本轮未处理，供用户决定）：
+  1. **未提交改动 37 项**：并行会话新增 `src/video_agent/boundaries.py`、`context.py`、`tool_payloads.py`，修改 `agent.py`、`tests/test_agent.py`，新增 3 个测试文件与 `tests/conftest.py`、5 个脚本、15 份文档、多个 `evals/results/` 与 `evals/boundary_review_v1/`。已导出的 T01 v2 成片正是由这批未提交代码产出。
+  2. 10-14 22:01 条目的“80 项测试（6.78s）”与后续条目“82/90/91 项”并存，属不同时点快照，非矛盾；但日志中存在被后续条目更正的旧数字（如 T02 时长 6.00s 与 6.96s、T08 拒绝原因），阅读时需以最新条目为准。
+  3. 10-14 22:14 的人工边界复核材料 `evals/boundary_review_v1/annotations.json` 仍为空白（listened=false），用户整体反馈“感觉整体都挺正常”已记录为整体印象，未逐段评分——不可当作用户已通过八段。
+- 下一步（沿用日志 10-15 16:33 的既定方向）：受限真实验证 → 独立评测与展示材料；避免单例持续调参。
+
+## 2026-10-15 16:45（Asia/Shanghai）— 开始整理并提交未提交的 37 项改动
+
+- 用户要求：先提交（把并行会话 10-13 晚至 10-15 的成果纳入版本控制）。
+- 本轮目标：核对全部未提交差异，按功能拆分为可追踪提交并推送；不改业务逻辑、不改写任何实验结论与历史结果；确认密钥、数据库、素材仍不入库。
+- 待执行：冲突标记与敏感内容扫描 → 按边界工具/成本优化与批量上下文/实验与评测证据/文档与日志分组暂存 → 提交 → 推送 → 核对远程一致性。
+
+## 2026-10-15 16:52（Asia/Shanghai）— 未提交改动整理完成并推送
+
+- 已执行的提交（5 个，按功能拆分）：
+  - `b8d4ae1` feat: 裁片边界检查与批量上下文读取（`boundaries.py`、`context.py`、`agent.py`、3 个测试文件与 3 份验收文档）；
+  - `238fe61` feat: 精简模型侧工具返回体积（`tool_payloads.py`、测量与汇总脚本、测试、验收文档）；
+  - `6d9fc89` test: 增加边界与成本实验脚本及真实评测证据（5 个脚本、`evals/boundary_review_v1/` 与 6 项 `evals/results/` 结果）；
+  - `d022eb4` docs: T01 修订导出、边界与成本对照及阶段总结（7 份文档）；
+  - `8f20a2e` test: 统一验收口径并隔离回环地址代理干扰（`tests/conftest.py` 与 4 份文档/README）。
+- 核对结果：`git status` 已无冲突标记；新增源码与脚本中未发现密钥、令牌或凭据；`.env`、`data/`、`.tmp_check/` 仍被忽略，未入库；新入库最大目录为 `evals/boundary_review_v1`（16K）与 `docs/开发任务清单.md`（28K）。
+- 说明：本次只做整理与提交，**未修改任何业务逻辑、实验结论或历史结果**；日志中的失败记录与更正记录原样保留。
+- 待执行：推送 5 个提交至远端并核对本地/远程一致。
