@@ -1,0 +1,54 @@
+{
+  "metric": "UTF-8 bytes of tool-result content only, not tokenizer/API cost",
+  "assumption": "Fixed historical tool calls and number of rounds; hypothetical replay, no new model run",
+  "runs": [
+    {
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/boundary-pair-20261014-t01-retry/T01-boundary/result.json",
+      "before_bytes": 31208,
+      "after_bytes": 25047,
+      "repeated_before_bytes": 108085,
+      "repeated_after_bytes": 92335,
+      "repeated_reduction_percent": 14.57,
+      "by_tool": {
+        "search_segments": {
+          "before_bytes": 12866,
+          "after_bytes": 11235
+        },
+        "get_segment_context": {
+          "before_bytes": 8282,
+          "after_bytes": 7844
+        },
+        "inspect_plan_boundaries": {
+          "before_bytes": 10060,
+          "after_bytes": 5968
+        }
+      }
+    },
+    {
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/boundary-pair-20261014/T09-boundary/result.json",
+      "before_bytes": 9893,
+      "after_bytes": 8250,
+      "repeated_before_bytes": 38304,
+      "repeated_after_bytes": 33042,
+      "repeated_reduction_percent": 13.74,
+      "by_tool": {
+        "search_segments": {
+          "before_bytes": 4648,
+          "after_bytes": 4083
+        },
+        "get_segment_context": {
+          "before_bytes": 3096,
+          "after_bytes": 2908
+        },
+        "inspect_plan_boundaries": {
+          "before_bytes": 2079,
+          "after_bytes": 1190
+        },
+        "propose_plan": {
+          "before_bytes": 70,
+          "after_bytes": 69
+        }
+      }
+    }
+  ]
+}

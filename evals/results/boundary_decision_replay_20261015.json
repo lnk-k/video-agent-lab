@@ -1,0 +1,58 @@
+[
+  {
+    "inspection": 1,
+    "candidate_sha256": "d591c56b8990e1d61d57a450b6c61c6d78e64b422cc79dd8e05c8b6dac34bb34",
+    "budget": {
+      "total_duration_ms": 27000,
+      "target_duration_ms": 40000,
+      "max_duration_ms": 45000,
+      "remaining_hard_budget_ms": 18000,
+      "target_is_soft": true,
+      "note": "软目标差值不是必须补足的缺口；仅在内容需要时补充，新增时长不得超过剩余硬预算。"
+    },
+    "validation_unchanged": true,
+    "boundary_evidence_unchanged": true
+  },
+  {
+    "inspection": 2,
+    "candidate_sha256": "d38b5bfa01a24f396d1489f802781580de5fb1ba63aaa03f515677f166cdb0b2",
+    "budget": {
+      "total_duration_ms": 35560,
+      "target_duration_ms": 40000,
+      "max_duration_ms": 45000,
+      "remaining_hard_budget_ms": 9440,
+      "target_is_soft": true,
+      "note": "软目标差值不是必须补足的缺口；仅在内容需要时补充，新增时长不得超过剩余硬预算。"
+    },
+    "validation_unchanged": true,
+    "boundary_evidence_unchanged": true
+  },
+  {
+    "inspection": 3,
+    "candidate_sha256": "2e460e0e3630948bdc8cc4cadf45ec5915a40683ada867740f6968af5057cde0",
+    "budget": {
+      "total_duration_ms": 49560,
+      "target_duration_ms": 40000,
+      "max_duration_ms": 45000,
+      "remaining_hard_budget_ms": -4560,
+      "target_is_soft": true,
+      "note": "软目标差值不是必须补足的缺口；仅在内容需要时补充，新增时长不得超过剩余硬预算。"
+    },
+    "validation_unchanged": true,
+    "boundary_evidence_unchanged": true
+  },
+  {
+    "inspection": 4,
+    "candidate_sha256": "04c92ac66a4dbc3cd35b1a99ac82c224c440d465d4ff801edb67e96793c69681",
+    "budget": {
+      "total_duration_ms": 41560,
+      "target_duration_ms": 40000,
+      "max_duration_ms": 45000,
+      "remaining_hard_budget_ms": 3440,
+      "target_is_soft": true,
+      "note": "软目标差值不是必须补足的缺口；仅在内容需要时补充，新增时长不得超过剩余硬预算。"
+    },
+    "validation_unchanged": true,
+    "boundary_evidence_unchanged": true
+  }
+]

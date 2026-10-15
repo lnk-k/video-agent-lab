@@ -1,0 +1,22 @@
+{
+  "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/payload-pair-20261015/T01-compact/result.json",
+  "rounds": [
+    {
+      "round": 2,
+      "single_calls": 6,
+      "batch_calls": 1,
+      "original_rows": 17,
+      "batch_rows": 17,
+      "same_unique_source_rows": true
+    },
+    {
+      "round": 3,
+      "single_calls": 5,
+      "batch_calls": 1,
+      "original_rows": 14,
+      "batch_rows": 14,
+      "same_unique_source_rows": true
+    }
+  ],
+  "note": "Only merges executed context calls within each recorded model round; fixed-trace equivalence, not proof of model adoption or task success."
+}

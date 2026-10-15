@@ -1,0 +1,81 @@
+{
+  "scope": "One paired run per development task; not independent or human-rated",
+  "runs": [
+    {
+      "task": "T01",
+      "variant": "current",
+      "status": "succeeded",
+      "error": null,
+      "seconds": 63.288,
+      "rounds": 8,
+      "tools": [
+        "search_segments",
+        "search_segments",
+        "search_segments",
+        "get_segments_context",
+        "get_segments_context",
+        "get_segments_context",
+        "inspect_plan_boundaries",
+        "inspect_plan_boundaries",
+        "inspect_plan_boundaries",
+        "inspect_plan_boundaries",
+        "propose_plan"
+      ],
+      "plan": {
+        "title": "中国空间站：为什么要建、如何建造、有什么优势",
+        "target_duration_ms": 40000,
+        "max_duration_ms": 45000,
+        "clips": [
+          {
+            "video_id": "96befed35ad7486e81cb960770fa5763",
+            "transcript_id": "1644730861ef4e54a49af5a5c4899c9f",
+            "segment_ids": [
+              "39594378f66f4c24b60f0f3d7cf5f175"
+            ],
+            "start_ms": 22440,
+            "end_ms": 29400
+          },
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "14d51a8e4c204b1ead7bf01716f44608"
+            ],
+            "start_ms": 0,
+            "end_ms": 6000
+          },
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "8912b11a865a422eb8aa2e70359fdc8d"
+            ],
+            "start_ms": 140020,
+            "end_ms": 143900
+          },
+          {
+            "video_id": "96befed35ad7486e81cb960770fa5763",
+            "transcript_id": "1644730861ef4e54a49af5a5c4899c9f",
+            "segment_ids": [
+              "c8568fe3035a4d53bb53eae1a7f4e20d",
+              "e9e5ea3911ca4951a4f662413dedda5f",
+              "4805b51f149f44eea3d679a5871b444f",
+              "a1c28ccea4ab403e85bbbbd56ec0d457"
+            ],
+            "start_ms": 109520,
+            "end_ms": 134240
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 79843,
+        "completion_tokens": 4192,
+        "total_tokens": 84035,
+        "prompt_cache_hit_tokens": 66304,
+        "prompt_cache_miss_tokens": 13539
+      },
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/batch-t01-20261015/T01-current/result.json",
+      "human_quality": null
+    }
+  ]
+}

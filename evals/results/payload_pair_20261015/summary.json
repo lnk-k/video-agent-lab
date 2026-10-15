@@ -1,0 +1,215 @@
+{
+  "scope": "One paired run per development task; not independent or human-rated",
+  "runs": [
+    {
+      "task": "T01",
+      "variant": "compact",
+      "status": "failed",
+      "error": "超过工具调用上限",
+      "seconds": 115.252,
+      "rounds": 5,
+      "tools": [
+        "search_segments",
+        "search_segments",
+        "search_segments",
+        "search_segments",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "inspect_plan_boundaries"
+      ],
+      "plan": null,
+      "usage": {
+        "prompt_tokens": 44125,
+        "completion_tokens": 1697,
+        "total_tokens": 45822,
+        "prompt_cache_hit_tokens": 33920,
+        "prompt_cache_miss_tokens": 10205
+      },
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/payload-pair-20261015/T01-compact/result.json",
+      "human_quality": null
+    },
+    {
+      "task": "T01",
+      "variant": "full",
+      "status": "succeeded",
+      "error": null,
+      "seconds": 143.773,
+      "rounds": 6,
+      "tools": [
+        "search_segments",
+        "search_segments",
+        "search_segments",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "inspect_plan_boundaries",
+        "inspect_plan_boundaries",
+        "propose_plan"
+      ],
+      "plan": {
+        "title": "中国空间站介绍",
+        "target_duration_ms": 40000,
+        "max_duration_ms": 45000,
+        "clips": [
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "14d51a8e4c204b1ead7bf01716f44608",
+              "047529d55d0e43a2af526859049790d1",
+              "15aa4ac26f0149e8a17b4b4d7fe93b67"
+            ],
+            "start_ms": 0,
+            "end_ms": 17000
+          },
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "0a11bf1f4ad148e1a3fee4afd2ac55ee",
+              "8912b11a865a422eb8aa2e70359fdc8d"
+            ],
+            "start_ms": 138180,
+            "end_ms": 143900
+          },
+          {
+            "video_id": "96befed35ad7486e81cb960770fa5763",
+            "transcript_id": "1644730861ef4e54a49af5a5c4899c9f",
+            "segment_ids": [
+              "c8568fe3035a4d53bb53eae1a7f4e20d",
+              "e9e5ea3911ca4951a4f662413dedda5f",
+              "4805b51f149f44eea3d679a5871b444f"
+            ],
+            "start_ms": 109520,
+            "end_ms": 128880
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 56407,
+        "completion_tokens": 2588,
+        "total_tokens": 58995,
+        "prompt_cache_hit_tokens": 44672,
+        "prompt_cache_miss_tokens": 11735
+      },
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/payload-pair-20261015/T01-full/result.json",
+      "human_quality": null
+    },
+    {
+      "task": "T09",
+      "variant": "compact",
+      "status": "succeeded",
+      "error": null,
+      "seconds": 112.844,
+      "rounds": 5,
+      "tools": [
+        "search_segments",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "inspect_plan_boundaries",
+        "propose_plan"
+      ],
+      "plan": {
+        "title": "周建平谈国际合作",
+        "target_duration_ms": 12000,
+        "max_duration_ms": 15000,
+        "clips": [
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "ea229ce7f7e048338aeb1cc4659309af",
+              "c4e6c5a256dd45d38b05733ca98ca6c0",
+              "e808c545b7c84702bf8ec9ad4023383f",
+              "037d99d45bde43b78ccb28ac32a244d9",
+              "924cd34ed4334200ab1e54332620b84c",
+              "f401cc198e66479d92f512eb7f1f6f17",
+              "332e67cdec9045e0b923460407d455be"
+            ],
+            "start_ms": 189780,
+            "end_ms": 202060
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 24961,
+        "completion_tokens": 1560,
+        "total_tokens": 26521,
+        "prompt_cache_hit_tokens": 19584,
+        "prompt_cache_miss_tokens": 5377
+      },
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/payload-pair-20261015/T09-compact/result.json",
+      "human_quality": null
+    },
+    {
+      "task": "T09",
+      "variant": "full",
+      "status": "succeeded",
+      "error": null,
+      "seconds": 160.11,
+      "rounds": 7,
+      "tools": [
+        "search_segments",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "get_segment_context",
+        "inspect_plan_boundaries",
+        "inspect_plan_boundaries",
+        "inspect_plan_boundaries",
+        "propose_plan"
+      ],
+      "plan": {
+        "title": "周建平谈中国空间站国际合作",
+        "target_duration_ms": 12000,
+        "max_duration_ms": 15000,
+        "clips": [
+          {
+            "video_id": "6e8cde8ba48246d58788889bfae82b54",
+            "transcript_id": "2a8010a0006343799f1b80c284b692b0",
+            "segment_ids": [
+              "924cd34ed4334200ab1e54332620b84c",
+              "f401cc198e66479d92f512eb7f1f6f17",
+              "332e67cdec9045e0b923460407d455be",
+              "50b74e3f503144b890d24e7eb7c3bb54",
+              "abce148d38bb409a84ec009914c550ee",
+              "35fdcb7d95414520adcfad544dbee89f"
+            ],
+            "start_ms": 196220,
+            "end_ms": 210020
+          }
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 38400,
+        "completion_tokens": 1757,
+        "total_tokens": 40157,
+        "prompt_cache_hit_tokens": 31872,
+        "prompt_cache_miss_tokens": 6528
+      },
+      "source": "/Users/kk/Documents/ChatGPT/视频agent/data/experiments/payload-pair-20261015/T09-full/result.json",
+      "human_quality": null
+    }
+  ]
+}
