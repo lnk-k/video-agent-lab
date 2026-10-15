@@ -143,3 +143,50 @@ def test_real_child_process_and_http_protocol(fixture,monkeypatch):
             'run':result},ensure_ascii=False,indent=2))
     finally:
         server.shutdown(); server.server_close(); thread.join()
+
+
+def test_boundary_inspection_can_supply_next_segment_without_saving(fixture):
+    client,settings,project,video,transcript,plan = prepared(fixture)
+    identifier = start(client,project)
+    extended = deepcopy(plan)
+    extended['clips'][0]['segment_ids'].append(transcript['segments'][2]['id'])
+    extended['clips'][0]['end_ms'] = 9500
+    replies = iter([tool('search_segments',{'query':'空间站'}),
+                    tool('inspect_plan_boundaries',plan),tool('propose_plan',extended)])
+    calls = 0
+    def provider(messages, model):
+        nonlocal calls
+        calls += 1
+        if calls == 3:
+            result = json.loads(messages[-1]['content'])
+            assert result['boundaries'][0]['after']['id'] == transcript['segments'][2]['id']
+            assert 'timeline' not in result['validation']
+            assert client.get(f'/projects/{project}/plans').json() == []
+        return next(replies), {}
+    run_agent(settings,identifier,provider)
+    result = client.get(f'/agent-runs/{identifier}').json()
+    assert result['status'] == 'succeeded'
+    assert result['result']['validation']['total_duration_ms'] == 9500
+    inspection = next(e for e in result['events'] if e.get('tool') == 'inspect_plan_boundaries')
+    assert inspection['result']['validation']['timeline']
+    with connect(settings) as db:
+        assert db.execute('SELECT COUNT(*) FROM plan_confirmations').fetchone()[0] == 0
+        assert db.execute('SELECT COUNT(*) FROM exports').fetchone()[0] == 0
+
+
+def test_batch_context_can_supply_new_citation(fixture):
+    client,settings,project,video,transcript,plan = prepared(fixture)
+    identifier = start(client,project)
+    extended = deepcopy(plan)
+    extended['clips'][0]['segment_ids'].append(transcript['segments'][2]['id'])
+    extended['clips'][0]['end_ms'] = 9500
+    replies = iter([tool('search_segments',{'query':'空间站'}),
+                    tool('get_segments_context',{'segment_ids':plan['clips'][0]['segment_ids'],'radius':2}),
+                    tool('propose_plan',extended)])
+    run_agent(settings,identifier,lambda messages,model:(next(replies),{}))
+    result = client.get(f'/agent-runs/{identifier}').json()
+    assert result['status'] == 'succeeded'
+    context = next(e['result'] for e in result['events'] if e.get('tool') == 'get_segments_context')
+    assert len({r['id'] for r in context}) == len(context)
+    assert transcript['segments'][2]['id'] in {r['id'] for r in context}
+    assert result['result']['requires_confirmation'] is True
