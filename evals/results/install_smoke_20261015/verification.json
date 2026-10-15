@@ -1,0 +1,12 @@
+{
+  "locked_packages_verified": 65,
+  "lock_sha256": "84a670dd7865c87122982e9269019acfaceb6a01024af02a1366d295d8b03e70",
+  "pip_check": "No broken requirements found.",
+  "tests": {
+    "passed": 96,
+    "seconds": 20.88
+  },
+  "smoke_script": "scripts/smoke_local.py",
+  "venv_isolation": "include-system-site-packages = false",
+  "no_paid_api": true
+}

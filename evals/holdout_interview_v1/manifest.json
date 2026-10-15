@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-10-15T18:00:03.940372+08:00",
+  "git_head": "9df54b6cdac6748c5eedb2f8b69c420fde203947",
+  "working_tree_code_sha256": {
+    "src/video_agent/worker.py": "83f833dc4698975b28ebf1b0f7e2d3f344b68d9c4a70a8df55bbccffe8e2b2ce",
+    "src/video_agent/exports.py": "8fe79fecee318c9cc3e3263bd36dabb4ae5a1a34f13da80e0b1061fd839dec8d",
+    "src/video_agent/transcript_edits.py": "16a26c13bc2ccc77190fa8d004d1228346c1d53fe5f9eb3f9ee146848aa6ecd7",
+    "src/video_agent/db.py": "12129351dafc50f1b84278d2bb608addb947a5e1a1537eabfa3a3d8cb3a5d801",
+    "src/video_agent/transcription.py": "e4fc5357467eb0e2bdf09e633eb8abebbdae426e24739a884d639ea071fa8857",
+    "src/video_agent/media.py": "d526e40c59f0625150ac10badf99d7df3dfb0a553f200133831f3dd884a50c4d",
+    "src/video_agent/semantic.py": "6bd403999f3116c18f977a86f8028c5971e7a8405747f84d6dd6d197df011628",
+    "src/video_agent/config.py": "cd121dcad26a8a77ec6bc5ab330f626d97af340c2f30f0845a0c44f114ee4cb6",
+    "src/video_agent/boundaries.py": "978c291a9b1353b5a46d43166eb6ddaf4c134bd126a75627be40cf7d040ae69f",
+    "src/video_agent/segments.py": "773432986f5cfc2cc2cf575b2ebfee973f4f52994690a85a310bdb969cfa9c24",
+    "src/video_agent/retrieval_eval.py": "4a5045ab7ffb69c69fa58a2507759ce16dd1e4498937cc31ce4d285d61c7cd55",
+    "src/video_agent/__init__.py": "8a62696ff5217b578467c53e903e12beb9c0598e61c9f72ca1d3fb6ff1cc678a",
+    "src/video_agent/api.py": "a0a573068b9595eec8f372687b9d91fbfa99da7488e95b4c021df049a4e0753e",
+    "src/video_agent/context.py": "8fadfb9fa2baae925e898dd318eaf957337411cf3da6af416d327eb17295b6b4",
+    "src/video_agent/agent.py": "833db4bace487ea671fc2536a475761e41eaeec1fd4676283c555f47715e57d2",
+    "src/video_agent/plans.py": "81929df24097c0e7bdf216d3574030a152711694b702a4aeab286dd05b3df545",
+    "src/video_agent/tool_payloads.py": "7a4e1be332595f1f58164fcbbbc51fad935c35216127961fa583780c353f9617",
+    "src/video_agent/search.py": "ec6f7b6d26ed91a445e0c03e57952060571845ec573fa2d288ea0df5f9007bfb",
+    "pyproject.toml": "4f555df3328a234ddc93503fa2c783ea37d44caea337dc73bf0efcedccf396ce",
+    "requirements.lock.txt": "84a670dd7865c87122982e9269019acfaceb6a01024af02a1366d295d8b03e70"
+  },
+  "status": "PROTOCOL_FROZEN_BEFORE_NEW_TRANSCRIPT",
+  "dataset_status": "SOURCE_HELD_OUT_NOT_YET_HUMAN_LABELLED",
+  "rules": [
+    "不以本集结果修改本轮冻结代码后重报原成绩",
+    "标签错误更正须留版本，不按模型输出改标签",
+    "人工未判定一律留空",
+    "运行失败、缺项及不确定都保留",
+    "本轮无付费生成和导出"
+  ],
+  "tasks_sha256": "8d1617f7f6d135e3c28a0ec02f53ba570058ca4bb6a18e1fc65d750b32b09807",
+  "source_file_sha256": "c471cb8086d19717419797fc9cc50a4d5d787f248acafecb2c9b1b031b9cfc82"
+}

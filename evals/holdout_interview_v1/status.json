@@ -1,0 +1,42 @@
+{
+  "updated_at": "2026-10-15T18:33:16.376625+08:00",
+  "status": "FIRST_RUN_COMPLETE_PENDING_HUMAN_CANDIDATE_QUALITY",
+  "ingest": {
+    "project_id": "73ca14c2120d4065937abd03cb32ba58",
+    "video_id": "5fda35f1030648d2ab13c183deaa93f0",
+    "transcript_id": "c8933cc0e25242ae999234a65e66c67a",
+    "transcript_version": 1,
+    "segment_count": 82,
+    "source_sha256": "90cc2358cad560e88fbec01193242f6ada96d54992f0ae6ace224aa66681fe90",
+    "tasks": [
+      {
+        "id": "9d0a026fa21349988d221a95f2025fec",
+        "kind": "prepare_media",
+        "status": "succeeded",
+        "error": null
+      },
+      {
+        "id": "787b39ba5dd64cadbd3791174518693d",
+        "kind": "transcribe",
+        "status": "succeeded",
+        "error": null
+      }
+    ],
+    "text_reviewed": false,
+    "human_labels_complete": false,
+    "generator_runs": 0,
+    "frozen_src": "/Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/frozen_code/src",
+    "data_dir": "/Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/evaluation_data"
+  },
+  "transcript_sha256": "45b5aae714611055d03de3c463a7e89e5ba2b1c380ab6069a765c14a43fb616b",
+  "source_amendment_sha256": "6a337d7f68144d1fbb0d724123f9a7e7e184f35142f2473f9f9de3177204b248",
+  "generator_runs": 6,
+  "human_labels_complete": true,
+  "decode_check": "passed",
+  "human_label_file": "human_labels_v2.json",
+  "human_label_sha256": "cf8c43c02f8ab5f71f90953930ef3726af61fef88edcb088b086a8b637dae16d",
+  "task_alignment_pending": [],
+  "human_reference_precision_note": "H01 区间为 ASR 辅助近似定位；全部区间均非精确剪辑边界",
+  "results_file": "evals/results/holdout_v1_20261015/summary.json",
+  "results_sha256": "397f5a36db3628f34821d4f894ffe04d88136acafc54195d161f72f871e2bb3f"
+}

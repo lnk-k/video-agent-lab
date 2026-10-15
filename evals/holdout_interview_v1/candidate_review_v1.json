@@ -1,0 +1,38 @@
+{
+  "status": "PENDING_HUMAN_CANDIDATE_REVIEW",
+  "label_file": "human_labels_v2.json",
+  "items": [
+    {
+      "task_id": "H01",
+      "answers_request": null,
+      "boundary_complete": null,
+      "meaning_preserved": null,
+      "notes": "",
+      "reviewer": null
+    },
+    {
+      "task_id": "H02",
+      "answers_request": null,
+      "boundary_complete": null,
+      "meaning_preserved": null,
+      "notes": "",
+      "reviewer": null
+    },
+    {
+      "task_id": "H03",
+      "answers_request": null,
+      "boundary_complete": null,
+      "meaning_preserved": null,
+      "notes": "",
+      "reviewer": null
+    },
+    {
+      "task_id": "H04",
+      "answers_request": null,
+      "boundary_complete": null,
+      "meaning_preserved": null,
+      "notes": "",
+      "reviewer": null
+    }
+  ]
+}

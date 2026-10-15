@@ -1,0 +1,60 @@
+{
+  "status": "PREDECLARED_TASKS_PENDING_HUMAN_ANSWERABILITY",
+  "basis": "只依据发布页概要预先拟题，未阅读新转录；不可预定所有任务有答案或无答案",
+  "tasks": [
+    {
+      "id": "H01",
+      "instruction": "依据访谈，说明创作者为什么需要生活经验，约 25 秒。",
+      "target_duration_ms": 25000,
+      "max_duration_ms": 35000,
+      "answerable": null,
+      "reference_segment_ids": [],
+      "human_reviewed": false
+    },
+    {
+      "id": "H02",
+      "instruction": "找冯小刚说明出演《忠犬八公》的原因，约 20 秒。",
+      "target_duration_ms": 20000,
+      "max_duration_ms": 30000,
+      "answerable": null,
+      "reference_segment_ids": [],
+      "human_reviewed": false
+    },
+    {
+      "id": "H03",
+      "instruction": "找他谈表演挑战的内容，约 20 秒。",
+      "target_duration_ms": 20000,
+      "max_duration_ms": 30000,
+      "answerable": null,
+      "reference_segment_ids": [],
+      "human_reviewed": false
+    },
+    {
+      "id": "H04",
+      "instruction": "整理他对人工智能的看法，约 25 秒。",
+      "target_duration_ms": 25000,
+      "max_duration_ms": 35000,
+      "answerable": null,
+      "reference_segment_ids": [],
+      "human_reviewed": false
+    },
+    {
+      "id": "H05",
+      "instruction": "说明中国空间站的建造过程，约 20 秒。",
+      "target_duration_ms": 20000,
+      "max_duration_ms": 30000,
+      "answerable": null,
+      "reference_segment_ids": [],
+      "human_reviewed": false
+    },
+    {
+      "id": "H06",
+      "instruction": "说明电影《忠犬八公》的准确票房数字，约 15 秒。",
+      "target_duration_ms": 15000,
+      "max_duration_ms": 20000,
+      "answerable": null,
+      "reference_segment_ids": [],
+      "human_reviewed": false
+    }
+  ]
+}

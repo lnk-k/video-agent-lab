@@ -1175,3 +1175,186 @@
 - 验证：全套 **94 项测试通过**（3.72 秒）。
 - 产出：`docs/直接生成与工具对照.md`、`evals/results/direct_vs_tools_20261015/`（manifest、四组 result.json、快照、当次源码副本）、`docs/开发任务清单.md`、`src/video_agent/agent.py`、`scripts/compare_boundary_agent.py`、`tests/test_agent.py`。
 - 待用户参与：按 `evals/boundary_review_v1/review.md` 实际听音填写 8 条人工标签；未反馈不默认通过。
+
+## 2026-10-15 17:56（Asia/Shanghai）— 开始同步最新进度
+
+- 用户要求“更新”。先按更新项目进度与待办处理，核对近期实际产物和版本状态，再同步当前汇总；不默认追加付费实验。
+
+## 2026-10-15 17:57（Asia/Shanghai）— 最新进度同步完成
+
+- 已读取最新提交 9df54b6、直接生成对照报告与四份原始结果，同步阶段总结和清单顶端现状，移除“直接生成对照未做”的当前待办。
+- 核实：T01 工具成功 17,396 tokens，直接失败 121,035；T09 工具/直接均成功 15,196/12,832 tokens。两者仍为开发案例，未升级为独立评测。八项人工标签仍为空；用户整体正常反馈单独保留。
+- 本轮重新运行全套：94 passed（4.04 秒）；git diff --check 通过，无付费模型调用。
+- 实际产出：`/Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md`、`/Users/kk/Documents/ChatGPT/视频agent/docs/项目阶段总结_20261015.md`、`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。未修改业务代码或实验结果，未检查本地接口。
+- 当前优先待办：引入未参与开发的保留素材/任务并冻结，完成人工标签及重复实验，完善启动复现和求职展示；不再重复运行 T01 来充当独立评测。
+
+## 2026-10-15 17:59（Asia/Shanghai）— 开始建立保留素材评测
+
+- 用户要求下一步，待寻找有明确许可的新中文口播素材，并冻结独立评测流程；不继续以 T01 调参，不把 AI 拟题标为人工独立测试。
+
+### 18:01 保留素材准备进度
+
+- 已冻结当前源码散列与六项预声明任务，未读取新转录。找到冯小刚访谈文件页及复核许可记录；Commons API 和原始文件下载均 HTTP 403（含直连重试），尚未取得视频、入库或转录。待保存来源与获取脚本，明确采集阻塞，不将准备完成写为评测完成。
+
+## 2026-10-15 18:02（Asia/Shanghai）— 保留素材协议冻结，采集待恢复
+
+- 已完成：冻结全部 Python 源码副本及散列（包含未提交工作区内容），预声明六项任务与指标，任务散列核验通过，答案/时间标签均留空。选材依据公开概要，未读取新转录；明确仅小样本新来源，不称为独立人工测试已完成。
+- 采集：文件页记载 CC BY 4.0 及 2025-07-05 许可复核，结构化许可仍 3.0，差异留存；预计 292.781 秒、14,454,468 字节、SHA-1 d226bc12b8484889501c611f48eb1a651b661556。API 与原文件均 HTTP 403，直接连接也失败，无本地正式视频。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/manifest.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/tasks.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/source.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/README.md; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/frozen_code; /Users/kk/Documents/ChatGPT/视频agent/scripts/fetch_holdout_source.py; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 验证：下载脚本语法与 git diff --check 通过；无付费调用、ASR、入库或导出，未重跑全套测试。当前待处理为取得并校验源媒体，再冻结 ASR 与人工参考标签。无新增本地接口。
+
+## 2026-10-15 18:03（Asia/Shanghai）— 继续恢复保留素材采集
+
+- 用户要求下一步。待排查已选素材下载 HTTP 403，核对源 URL 与可访问路径，取得文件后校验；保持冻结任务和代码，不新增付费生成。
+
+### 18:06 取得官方发布版，开始隔离 ASR
+
+- Commons 明确返回机器人访问策略拒绝，停止继续请求该下载路径。已从中国新闻网原发布页解析同名访谈 MP4，下载 44,623,879 字节，292.821 秒；SHA-256 90cc2358cad560e88fbec01193242f6ada96d54992f0ae6ace224aa66681fe90。有音轨，未冒称匹配 Commons WebM 哈希或逐帧一致。
+- 已在独立数据库以冻结 Python 代码入库，本地 ASR 进行中。首次 API 导入因快照缺少 UI 静态目录失败，补齐静态资源后恢复，冻结 Python 代码未更改；失败记录保留。未向调参会话输出新转录正文。
+
+## 2026-10-15 18:08（Asia/Shanghai）— 保留素材正式发布版采集与 ASR 完成
+
+- 已取得中国新闻网原发布页 MP4，44,623,879 字节，292.821 秒，SHA-256 90cc2358cad560e88fbec01193242f6ada96d54992f0ae6ace224aa66681fe90，完整解码通过。Commons 访问策略 403 原因已保存，未再对其反复请求；不同编码文件、未逐帧核对的边界已声明。
+- 冻结 Python 代码隔离入库/ASR 成功，项目 73ca14c2120d4065937abd03cb32ba58、视频 5fda35f1030648d2ab13c183deaa93f0、转录 c8933cc0e25242ae999234a65e66c67a v1 共 82 段。源码及六任务散列仍符合冻结清单；转录正文未向调参会话输出。
+- 已准备原声六任务人工复核表和原始 ASR 定位表，所有人工标签保留空白；无付费模型调用或导出。下载来源修订及静态目录补齐的过程失败已保留。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/feng-xiaogang-original.mp4; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/acquisition.json; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/evaluation_data/app.sqlite3; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/raw_transcript.json; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/ingest_result.json; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/raw_asr_for_review.md; /Users/kk/Documents/ChatGPT/视频agent/data/holdout_interview_v1/setup_notes.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/source_amendment_1.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/status.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/human_review.md; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/README.md; /Users/kk/Documents/ChatGPT/视频agent/scripts/prepare_holdout_asr.py; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 验证：实媒体解码、冻结文件校验、ASR 任务状态及脚本语法/git diff 检查；未重跑业务全套测试。隔离 TestClient 无常驻端口，无新增运行服务地址。待人工判断六项答案与参考时间，再进行冻结构型评测。
+
+## 2026-10-15 18:22（Asia/Shanghai）— 接收保留素材人工标注
+
+- 用户给出 H01–H04 参考区间与内容，H05/H06 无答案。待保留原话、转换毫秒并校验范围，单独保存人工标签版本，不覆盖冻结任务或代写候选质量评分。
+
+## 2026-10-15 18:23（Asia/Shanghai）— 人工参考 v1 已保存
+
+- 用户标注原样保留：H01 244–254 秒；H02 30–41 秒；H03 72–82 秒；H04 274–288 秒；H05/H06 无答案。所有区间在 292.821 秒素材内，映射 ASR 交集 ID 仅作定位，不冒称精确剪辑边界。
+- H01 生活经验原题与做自己/不能被绑架参考侧重不同，标为题意对应待核对；未改冻结任务、未擅自给候选质量打分。旧八段边界标签与本轮新集标签保持分开。
+- 已验证原始任务 SHA-256 不变，git diff --check 通过。本轮未做模型调用或服务操作。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/human_labels_v1.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/status.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/human_review.md; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/README.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。无新增接口地址；下一步核对 H01 对应并按冻结规则运行保留评测。
+
+## 2026-10-15 18:24（Asia/Shanghai）— 核对 H01 生活经验含义
+
+- 用户补充“应该是可以更好落地嘛好像”，带不确定语气。待对照原始转录定位生活经验相关表达，作为人工标签辅助核验；不将推测直接记为确定原话或改写任务。
+
+## 2026-10-15T18:25:21+08:00（Asia/Shanghai）— H01 辅助核验结果
+
+- 原始 ASR 显示 54.28–64.20 秒“改编落地/中国故事”，224.29–240.69 秒“享受生活/创作人员长期拍摄导致生活面太窄”。仅依据 ASR 辅助区分话题，不声称已听音。
+- 用户补充按暂定理解留存，未把“可以更好落地”当确定参考答案；human_labels_v1 原始反馈不变，建议再听约 3:44–4:01。
+- 实际产出：`/Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/label_clarifications.json`、`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。无模型调用、新接口或生产变更。
+
+## 2026-10-15 18:26（Asia/Shanghai）— 用户确认 H01 含义更正
+
+- 用户确认 H01 应为“不能一直在剧组拍摄，会让生活面变窄”。待新增人工标签 v2，保留 v1 历史，解除题意对应待核对；候选定位为约 3:44–4:01，仍区别于用户精确听审边界。
+
+## 2026-10-15T18:26:53+08:00（Asia/Shanghai）— H01 人工标签 v2 已保存
+
+- H01 含义已按用户明确确认更正：不能一直在剧组拍摄，否则生活面变窄。保存 v2，v1 原样保留；其余五项标签不变，原冻结任务散列不变。
+- H01 近似参考区间 224–241 秒来源于 ASR 辅助定位，明确不当作用户精确裁剪点。六项可回答性已收到人工反馈，生成方案质量尚未评定。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/human_labels_v2.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/status.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/README.md; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/human_review.md；同步日志 /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。无模型调用或服务操作。
+
+## 2026-10-15 18:28（Asia/Shanghai）— 开始冻结版本保留评测
+
+- 用户要求下一步；待用冻结代码和独立素材库运行 H01–H06，每项一次，人工标签不进入模型提示，保存全部成功/缺项/失败，不确认导出。
+
+### 18:31 保留评测进度
+
+- H01–H03 均已生成通过程序校验的实验草稿；人工语义质量尚未评分。H04–H06 仍运行中。请求仅含原任务、软目标和硬上限，人工答案/时间未传入模型。
+
+## 2026-10-15 18:33（Asia/Shanghai）— 六项冻结保留评测完成
+
+- H01–H04 成功生成程序约束有效草稿；H05/H06 needs_material 与人工无答案一致。六项各一次、无择优重跑，共 160,381 tokens、136.647 秒；未传入人工答案/时间，未确认导出。
+- H02 39.84–60.84 秒与用户 30–41 秒参考交叠较少；H03 92.15–114.07 秒与用户 72–82 秒参考不交叠，均保留待人工判定其他证据是否同样有效，未按输出改标签。不能宣称整体准确率或人工质量全通过。
+- 验证：冻结源码与任务散列符合协议，六个隔离库无确认/导出；脚本语法、区间合并基本检查及 git diff 检查。业务未修改，未重跑全套。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/scripts/run_holdout.py; /Users/kk/Documents/ChatGPT/视频agent/scripts/score_holdout.py; /Users/kk/Documents/ChatGPT/视频agent/data/experiments/holdout_v1_20261015; /Users/kk/Documents/ChatGPT/视频agent/evals/results/holdout_v1_20261015/summary.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/candidate_review_v1.json; /Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/status.json; /Users/kk/Documents/ChatGPT/视频agent/docs/保留素材首轮评测.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 无新增常驻接口；报告提供官方原视频时间链接，未声称已验证浏览器播放效果。待用户重点复核 H02/H03 候选的需求覆盖和边界。
+
+## 2026-10-15 18:35（Asia/Shanghai）— 推进本地启动交付
+
+- 用户要求下一步。保留评测候选人工质量仍待反馈，不代填评分；先检查可复现启动与诊断入口，解决此前服务停止导致试听拒绝连接的问题，推进交付收尾。
+
+### 18:36 启动交付验证进度
+
+- 已增加单命令前台启动与 doctor，两个真实进程用例通过：端口占用时不启动/误停服务；临时空库启动 API/Worker，诊断后发终止信号，确认两者停止。
+- 本机现有 8765 API 健康、Worker 锁占用，doctor 已验证；未重复启动或停止已有服务。待完善操作说明及运行全套回归。
+
+## 2026-10-15 18:38（Asia/Shanghai）— 统一启动与诊断交付完成
+
+- 已完成统一前台启动 API/Worker、子进程退出联动、仅清理自身进程组、端口/Worker 冲突提示与只读 doctor。README 更新启动方法及当前工程/评测事实。不是开机自启或新机器安装验收。
+- 验证：96 passed（5.14s），两个新增真实进程用例覆盖占用拒绝、临时空库启动/诊断/终止后释放；git diff --check 通过。
+- 主实例 doctor 已验证 /health ok、Worker 持锁、FFmpeg 可用，未关闭/重启已有进程，未调用付费模型。H02/H03 人工质量仍待反馈。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/scripts/dev.py; /Users/kk/Documents/ChatGPT/视频agent/tests/test_dev_launcher.py; /Users/kk/Documents/ChatGPT/视频agent/README.md; /Users/kk/Documents/ChatGPT/视频agent/docs/统一启动与诊断验收.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 已验证接口：http://127.0.0.1:8765/health；工作台入口 http://127.0.0.1:8765/ 仅记录，未做页面交互验收。临时测试服务均已关闭。
+
+## 2026-10-15 18:39（Asia/Shanghai）— 开始架构与演示材料交付
+
+- 用户要求下一步。待依据实际源码与验收记录编写架构/数据流、2–3 分钟演示步骤和可如实使用的简历草稿；不补造科研结论或个人经历。
+
+## 2026-10-15 18:41（Asia/Shanghai）— 架构与求职演示材料完成
+
+- 已按实际模块编写架构/数据流、状态与权限边界、实验取舍和局限；制作 2–3 分钟现有记录演示脚本及简历/面试草稿，不虚构实时生成、科研发表或个人独立贡献。
+- 已核对主库 T01 v1/v2、v2 确认、导出 succeeded，MP4/SRT 文件存在；文档引用实际 UI 标签与当前模块。git diff --check 通过。文档修改无需重跑业务测试，最近全套 96 通过记录保留。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/docs/交付/架构与技术讲解.md; /Users/kk/Documents/ChatGPT/视频agent/docs/交付/三分钟演示脚本.md; /Users/kk/Documents/ChatGPT/视频agent/docs/交付/简历项目与面试草稿.md; /Users/kk/Documents/ChatGPT/视频agent/README.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 演示中引用的已存产物：/Users/kk/Documents/ChatGPT/视频agent/data/exports/6089991603b444fba1b7fd3df1b8995b/video.mp4 与同目录 subtitles.srt。工作台 http://127.0.0.1:8765/ 本轮仅记录，未做运行页面验收。
+- 尚待：实际录屏与本人讲解、H02/H03 候选人工质量反馈、全新依赖环境启动验证。无付费调用、发布或新导出。
+
+## 2026-10-15T18:44:33+08:00（Asia/Shanghai）— 澄清 H02/H03 参考区间的用途
+
+- 用户说明 H02/H03 时间与概述只是大概定位，询问是否实际有问题。明确时间参考不是唯一正确答案，不能以不重叠认定候选错误；既有用户标签保留，不要求其承担精确语言学标注。
+- H02 候选谈故事忠诚/陪伴与改编，H03 谈非专业表演的塑造及情感困难，均有与任务相关的文本依据；尚无确定选错证据。用户本轮未逐项评价生成候选，不擅自记作全部通过。
+
+- 实际更新：`/Users/kk/Documents/ChatGPT/视频agent/evals/holdout_interview_v1/label_clarifications.json`、`/Users/kk/Documents/ChatGPT/视频agent/docs/保留素材首轮评测.md`、`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。无模型调用、剪辑修改或接口操作。
+
+## 2026-10-15 18:46（Asia/Shanghai）— 继续交付复现验收
+
+- 用户要求继续。H02/H03 粗略参考定位问题已澄清；接下来检查全新虚拟环境安装和空数据库启动，补齐求职交付的可复现证据。待执行，非已有测试环境复用，不调用付费模型。
+
+### 18:48 干净虚拟环境验收结果
+
+- 全新 venv 按锁文件安装成功，pip check 无依赖冲突，全套 96 passed（20.88 秒）。独立空库真实启动 API/Worker，页面/接口 HTTP 200，合成素材上传与音频预处理成功，源视频 Range HTTP 206，临时服务已停止。
+- 范围为本机新 venv 与空库，使用本机 pip 缓存及已有 FFmpeg；未在另一台机器验收，也未重新下载 ASR 权重或调用付费 API。待整理可复用冒烟脚本和证据报告。
+
+## 2026-10-15 18:49（Asia/Shanghai）— 新虚拟环境交付验收完成
+
+- 新 venv 依赖安装成功，65 项锁定包版本一致，pip check 无冲突，全套 96 passed（20.88s）。实际空库启动、健康/页面/文档 HTTP 200，合成素材上传与音频预处理成功，源文件 Range 206；临时服务已关闭。
+- 提取可复用 smoke_local.py 并在新解释器再次冒烟成功；git diff --check 通过。范围为同机新 venv/空库，复用 pip 缓存及 FFmpeg，不冒称异机/跨平台；无付费调用和模型权重下载。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/scripts/smoke_local.py; /Users/kk/Documents/ChatGPT/视频agent/evals/results/install_smoke_20261015/environment.json; /Users/kk/Documents/ChatGPT/视频agent/evals/results/install_smoke_20261015/verification.json; /Users/kk/Documents/ChatGPT/视频agent/docs/交付/新虚拟环境复现验收.md; /Users/kk/Documents/ChatGPT/视频agent/README.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md; /Users/kk/Documents/ChatGPT/视频agent/.tmp_check/repro-20261015; /Users/kk/Documents/ChatGPT/视频agent/.tmp_check/repro-evidence-20261015; /Users/kk/Documents/ChatGPT/视频agent/.tmp_check/reusable-smoke-20261015。
+- 测试地址均为临时回环端口，已关闭，无新增长期服务地址；主工作台 http://127.0.0.1:8765/ 本轮未页面复验。待执行实际录屏与本人讲解，候选人工质量不代填。
+
+## 2026-10-15 18:50（Asia/Shanghai）— 开始实际演示取材
+
+- 用户要求下一步；按交付计划检查工作台真实浏览器操作与可用录制方式，准备演示视频。待验证页面与录制能力，未把脚本当作已录制成品。
+
+### 18:53 演示录制能力就绪
+
+- 已使用随应用提供的 Playwright 运行时安装录制浏览器，真实工作台可访问；预览截图已检查。准备录制独立浏览器页面并加演示解说字幕，明确展示历史任务，不声称实时生成。录制仅捕获工作台页面，不录整个桌面；原生浏览器录制无音频，成品将注明无旁白。
+
+### 18:56 演示正式录制中
+
+- 快速预演完成全部页面步骤，已检查版本差异、成片与架构卡片截图。正式约 2 分 20 秒录制进行中，包含真实工作台操作与明确标注的评测/架构摘要。浏览器拦截除只读检索外的写请求，避免创建任务、改版本或重新确认。
+- 字幕为录制注释而非新增产品功能，视频无音轨；已有任务与成片均明确标注。待完成 MP4 转码和全片解码检查。
+
+### 18:59 录制脚本片尾定时器修复
+
+- 首次正式录制完成全部画面，但切换到摘要页时旧工作台轮询仍运行，对已移除元素报错；无写请求，业务操作段未受影响。原录屏和错误清单保留。已改为先导航空白页再加载摘要，重录最终版本，避免把有错误的录制当验收通过。
+
+### 19:00 最终版重录进度
+
+- 已录完真实检索、历史 Agent 详情、v1/v2 差异、锁定及确认面板。录制脚本语法检查通过；正在完成成片播放及摘要卡片，随后转码并验证。
+
+## 2026-10-15 19:03（Asia/Shanghai）— 2 分 37 秒演示视频完成
+
+- 已完整重录工作台真实只读操作及明确标注的评测/架构说明卡片。成品 157.24 秒，1600×1000 H.264 MP4，4,966,786 字节，无音轨，内嵌中文解说注释；不声称实时生成。
+- 验证：最终录制 errors/blocked 为空，MP4 全片解码通过，版本差异和架构抽帧已检查；主库方案/版本/确认/导出/Agent 记录数未变。首次录制失败文件保留，修复后正式重录通过。无付费调用或新确认导出。
+- 实际产出：/Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/demo.mp4; /Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/browser-recording.webm; /Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/poster-frame.png; /Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/chapters.json; /Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/narration-reference.srt; /Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/video_metadata.json; /Users/kk/Documents/ChatGPT/视频agent/data/demo-final2-20261015/db_count_check.json; /Users/kk/Documents/ChatGPT/视频agent/scripts/record_demo.cjs; /Users/kk/Documents/ChatGPT/视频agent/docs/交付/演示视频交付.md; /Users/kk/Documents/ChatGPT/视频agent/README.md; /Users/kk/Documents/ChatGPT/视频agent/docs/开发任务清单.md; /Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md。
+- 录制访问 http://127.0.0.1:8765/ 已验证页面操作和已有成片播放；无新增长期接口。Playwright 视频墙钟与帧时长存在差异，独立 SRT 只作讲解参考，观看以视频内嵌注释为准。
+- 后续：本人观看并练习配音/讲解，简历职责和实习安排由本人核实；不重复增加模型实验来代替交付。
+
+## 2026-10-15 19:06（Asia/Shanghai）— 明确演示完成后的收尾顺序
+
+- 用户询问接下来做什么。当前工程闭环、96 项测试记录、保留任务首轮和 157.24 秒演示已具备，转入求职交付收尾。
+- 建议待执行顺序：1）核对并整合正式简历项目条目、个人职责和实习安排；2）整理当前代码/文档改动与提交状态，完善可分享的启动及演示入口；3）本人观看演示并练习 1 分钟介绍及关键设计问答。
+- 可选后续为更大独立评测、成本优化和 UI 扩展，不作为当前展示的无限前置条件。保留小样本与人工质量局限，不包装成论文或科研突破。
+- 本轮仅规划，不修改 Word 简历、不提交/推送代码、不发布演示；无新增产物或运行接口，日志路径为 `/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。
+
+## 2026-10-15 19:13（Asia/Shanghai）— GitHub 交付与岗位定向简历调整
+
+- 用户要求先将项目放到本人 GitHub 仓库，再按所给 Resume.tex 格式及哔哩哔哩岗位调整原简历。待核对远端和未提交改动、排除敏感与大文件，完成提交推送；随后读取模板与岗位原文并制作可编译简历副本。用户已授权本项目 GitHub 上传，不推定需要公开仓库或更改原模板。

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "label_version": 1,
+  "recorded_at": "2026-10-15T18:22:49+08:00",
+  "status": "HUMAN_LABELS_RECORDED_H01_ALIGNMENT_PENDING",
+  "video_id": "5fda35f1030648d2ab13c183deaa93f0",
+  "transcript_id": "c8933cc0e25242ae999234a65e66c67a",
+  "source_sha256": "90cc2358cad560e88fbec01193242f6ada96d54992f0ae6ace224aa66681fe90",
+  "tasks_sha256": "8d1617f7f6d135e3c28a0ec02f53ba570058ca4bb6a18e1fc65d750b32b09807",
+  "label_scope": "任务可回答性与参考区间，不是生成结果质量评分",
+  "items": [
+    {
+      "task_id": "H01",
+      "answerable": true,
+      "human_reviewed": true,
+      "reviewer": "用户",
+      "reference_source_ranges_ms": [
+        {
+          "start_ms": 244000,
+          "end_ms": 254000
+        }
+      ],
+      "user_summary_verbatim": "需要做自己，不能被绑架",
+      "overlapping_asr_segment_ids": [
+        "d8630b803b804b71a776b6d8435c14c3",
+        "50de749e1d8e44b6933a0116ef656416",
+        "699adc9175004cdf8f739a11bcc6d126"
+      ],
+      "reference_range_note": "人工给出的秒级原声区间，ASR 引用仅按交集映射；不视为精确剪辑边界",
+      "task_alignment": "needs_clarification",
+      "alignment_note": "用户参考侧重做自己/不被绑架，原任务侧重生活经验；未改题、未否定用户回答，正式评分前需核对",
+      "candidate_quality_score": null
+    },
+    {
+      "task_id": "H02",
+      "answerable": true,
+      "human_reviewed": true,
+      "reviewer": "用户",
+      "reference_source_ranges_ms": [
+        {
+          "start_ms": 30000,
+          "end_ms": 41000
+        }
+      ],
+      "user_summary_verbatim": "收了条流浪狗，呆了16年，今年大年初三这条狗过世。",
+      "overlapping_asr_segment_ids": [
+        "215dbd78500a4774b2fb61fbf023f5c0",
+        "4883f1abd74345c997ec4f04cc849fc6",
+        "72563876d1a24fab8096a32ecb2c888b",
+        "e376abfe75514cca958a4dbb5fefa01a"
+      ],
+      "reference_range_note": "人工给出的秒级原声区间，ASR 引用仅按交集映射；不视为精确剪辑边界",
+      "task_alignment": "not_independently_verified",
+      "alignment_note": "",
+      "candidate_quality_score": null
+    },
+    {
+      "task_id": "H03",
+      "answerable": true,
+      "human_reviewed": true,
+      "reviewer": "用户",
+      "reference_source_ranges_ms": [
+        {
+          "start_ms": 72000,
+          "end_ms": 82000
+        }
+      ],
+      "user_summary_verbatim": "角色不需要太多情绪",
+      "overlapping_asr_segment_ids": [
+        "d1c2144b60754430abd5e2d21f9478f6",
+        "da03960b88c04b7e9c4405a207c23bf8",
+        "21b90e4718284249942cbf113f2e2db3",
+        "c04df8d92ada4d39b6d3bb0fcdfddcf7",
+        "be4cb84b35744c049a2b76eeb50155fd"
+      ],
+      "reference_range_note": "人工给出的秒级原声区间，ASR 引用仅按交集映射；不视为精确剪辑边界",
+      "task_alignment": "not_independently_verified",
+      "alignment_note": "",
+      "candidate_quality_score": null
+    },
+    {
+      "task_id": "H04",
+      "answerable": true,
+      "human_reviewed": true,
+      "reviewer": "用户",
+      "reference_source_ranges_ms": [
+        {
+          "start_ms": 274000,
+          "end_ms": 288000
+        }
+      ],
+      "user_summary_verbatim": "很多工作都由chatgpt来做，并且做得很好，但并不能完全代替人类",
+      "overlapping_asr_segment_ids": [
+        "b96a917046734737b518bf632616bd69",
+        "bc82d171e6d74fd58ba33596373feca8",
+        "d918fc0f3f1346d1b3db446185aec00f",
+        "afc0ff698d8c4e82b3c3b8e41a5fb719",
+        "db40637e72ea4e5ea0d707aa69deb8c3",
+        "30f034cf889843c39193e40f568c4c2b",
+        "359f74e5fa4e40bcbd58f9863edf4ee5"
+      ],
+      "reference_range_note": "人工给出的秒级原声区间，ASR 引用仅按交集映射；不视为精确剪辑边界",
+      "task_alignment": "not_independently_verified",
+      "alignment_note": "",
+      "candidate_quality_score": null
+    },
+    {
+      "task_id": "H05",
+      "answerable": false,
+      "human_reviewed": true,
+      "reviewer": "用户",
+      "reference_source_ranges_ms": [],
+      "user_summary_verbatim": "其余均无",
+      "overlapping_asr_segment_ids": [],
+      "negative_scope": "本段视频；用户本轮听审判断，非对其他素材或现实知识的断言",
+      "candidate_quality_score": null
+    },
+    {
+      "task_id": "H06",
+      "answerable": false,
+      "human_reviewed": true,
+      "reviewer": "用户",
+      "reference_source_ranges_ms": [],
+      "user_summary_verbatim": "其余均无",
+      "overlapping_asr_segment_ids": [],
+      "negative_scope": "本段视频；用户本轮听审判断，非对其他素材或现实知识的断言",
+      "candidate_quality_score": null
+    }
+  ]
+}

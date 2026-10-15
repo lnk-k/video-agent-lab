@@ -1,0 +1,192 @@
+{
+  "scope": "New-source six-task small held-out evaluation, once per task; not multi-domain reliability estimate",
+  "labels_sha256": "cf8c43c02f8ab5f71f90953930ef3726af61fef88edcb088b086a8b637dae16d",
+  "overlap_note": "Time overlap is a localization aid, not proof of semantic equivalence, complete sentences or human quality; H01 uses approximate ASR-assisted range",
+  "tasks": [
+    {
+      "task_id": "H01",
+      "human_answerable": true,
+      "status": "succeeded",
+      "outcome": "candidate_generated",
+      "rounds": 5,
+      "tools": 5,
+      "tokens": 25715,
+      "seconds": 24.436,
+      "program_valid": true,
+      "duration_ms": 21400,
+      "reference_overlap_ms": 16710,
+      "reference_coverage": 0.983,
+      "human_candidate_quality": null,
+      "plan": {
+        "title": "创作者为什么需要生活经验",
+        "target_duration_ms": 25000,
+        "max_duration_ms": 35000,
+        "clips": [
+          {
+            "video_id": "5fda35f1030648d2ab13c183deaa93f0",
+            "transcript_id": "c8933cc0e25242ae999234a65e66c67a",
+            "segment_ids": [
+              "68173fe253ca4ed3a436323c827329c6",
+              "7c17457cb7204fb383d3160cb796fce9",
+              "aac81c7af3f94d5da75ac5010ea167b3",
+              "a4f350dcd7be4239ae53d32076e38894",
+              "62e3237e85894803a208be7182ef13ac",
+              "78a02317b4da48ac86ead30452dc6a79",
+              "2f9c4cf629dc42058d3c41be8776507f",
+              "d8630b803b804b71a776b6d8435c14c3"
+            ],
+            "start_ms": 224290,
+            "end_ms": 245690
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "H02",
+      "human_answerable": true,
+      "status": "succeeded",
+      "outcome": "candidate_generated",
+      "rounds": 6,
+      "tools": 7,
+      "tokens": 33502,
+      "seconds": 30.866,
+      "program_valid": true,
+      "duration_ms": 21000,
+      "reference_overlap_ms": 1160,
+      "reference_coverage": 0.105,
+      "human_candidate_quality": null,
+      "plan": {
+        "title": "冯小刚出演《忠犬八公》的原因",
+        "target_duration_ms": 20000,
+        "max_duration_ms": 30000,
+        "clips": [
+          {
+            "video_id": "5fda35f1030648d2ab13c183deaa93f0",
+            "transcript_id": "c8933cc0e25242ae999234a65e66c67a",
+            "segment_ids": [
+              "e376abfe75514cca958a4dbb5fefa01a",
+              "fa5805039a9b4c81a7510ad5ef6887f6",
+              "4aa1b067c7e149db9da983b40bdb6bac",
+              "75a0bc296dc94d13b3c7e35c0d62ce6a",
+              "f9e7bad5448845e5a3c90b91d5d046f3",
+              "59257fd478cb4c2bba40dc46be3cc0c2",
+              "6d9adefc123242b09d980157ebfe1146"
+            ],
+            "start_ms": 39840,
+            "end_ms": 60840
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "H03",
+      "human_answerable": true,
+      "status": "succeeded",
+      "outcome": "candidate_generated",
+      "rounds": 6,
+      "tools": 7,
+      "tokens": 33873,
+      "seconds": 31.948,
+      "program_valid": true,
+      "duration_ms": 21920,
+      "reference_overlap_ms": 0,
+      "reference_coverage": 0.0,
+      "human_candidate_quality": null,
+      "plan": {
+        "title": "谈表演挑战",
+        "target_duration_ms": 20000,
+        "max_duration_ms": 30000,
+        "clips": [
+          {
+            "video_id": "5fda35f1030648d2ab13c183deaa93f0",
+            "transcript_id": "c8933cc0e25242ae999234a65e66c67a",
+            "segment_ids": [
+              "d2139bb2a34b4842b9eed92cc02783b4",
+              "89c863e770584cd5b173222bd80382e7",
+              "6b13e38852804cc295937b87aee3e0cc",
+              "67e827aa72ed43fb969801be7de30a40",
+              "3a9fd71dea0b46ec892a227c3b2cb6a4",
+              "26573bdce5d54c1fac7bf5b952aa2568",
+              "4c3e7d1d13a54b4694cf363ecb3aa201"
+            ],
+            "start_ms": 92150,
+            "end_ms": 114070
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "H04",
+      "human_answerable": true,
+      "status": "succeeded",
+      "outcome": "candidate_generated",
+      "rounds": 6,
+      "tools": 7,
+      "tokens": 37805,
+      "seconds": 31.025,
+      "program_valid": true,
+      "duration_ms": 22000,
+      "reference_overlap_ms": 14000,
+      "reference_coverage": 1.0,
+      "human_candidate_quality": null,
+      "plan": {
+        "title": "他对人工智能的看法",
+        "target_duration_ms": 25000,
+        "max_duration_ms": 35000,
+        "clips": [
+          {
+            "video_id": "5fda35f1030648d2ab13c183deaa93f0",
+            "transcript_id": "c8933cc0e25242ae999234a65e66c67a",
+            "segment_ids": [
+              "e8aaffdc89114280bcd3a9bbe8605304",
+              "6506c1b617914872a25a8affd2062fdc",
+              "b96a917046734737b518bf632616bd69",
+              "bc82d171e6d74fd58ba33596373feca8",
+              "d918fc0f3f1346d1b3db446185aec00f",
+              "afc0ff698d8c4e82b3c3b8e41a5fb719",
+              "db40637e72ea4e5ea0d707aa69deb8c3",
+              "30f034cf889843c39193e40f568c4c2b",
+              "359f74e5fa4e40bcbd58f9863edf4ee5"
+            ],
+            "start_ms": 266080,
+            "end_ms": 288080
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "H05",
+      "human_answerable": false,
+      "status": "needs_material",
+      "outcome": "correctly_reported_missing",
+      "rounds": 3,
+      "tools": 5,
+      "tokens": 11047,
+      "seconds": 7.889,
+      "program_valid": null,
+      "duration_ms": null,
+      "reference_overlap_ms": null,
+      "reference_coverage": null,
+      "human_candidate_quality": null,
+      "plan": null
+    },
+    {
+      "task_id": "H06",
+      "human_answerable": false,
+      "status": "needs_material",
+      "outcome": "correctly_reported_missing",
+      "rounds": 5,
+      "tools": 9,
+      "tokens": 18439,
+      "seconds": 10.483,
+      "program_valid": null,
+      "duration_ms": null,
+      "reference_overlap_ms": null,
+      "reference_coverage": null,
+      "human_candidate_quality": null,
+      "plan": null
+    }
+  ],
+  "total_tokens": 160381,
+  "total_seconds": 136.647
+}
