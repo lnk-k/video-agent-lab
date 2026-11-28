@@ -1358,3 +1358,169 @@
 ## 2026-10-15 19:13（Asia/Shanghai）— GitHub 交付与岗位定向简历调整
 
 - 用户要求先将项目放到本人 GitHub 仓库，再按所给 Resume.tex 格式及哔哩哔哩岗位调整原简历。待核对远端和未提交改动、排除敏感与大文件，完成提交推送；随后读取模板与岗位原文并制作可编译简历副本。用户已授权本项目 GitHub 上传，不推定需要公开仓库或更改原模板。
+
+## 2026-10-15 20:54（Asia/Shanghai）— 项目已推送 GitHub，开始简历制作
+
+- 已将 33 个项目文件提交为 f6ad13d 并成功推送 origin/main（9df54b6→f6ad13d），仓库 lnk-k/video-agent-lab 为私有，未更改可见性。提交前 96 passed（5.16s），敏感格式/大文件检查及 diff 检查通过；.env、媒体、数据目录和个人简历不在本次提交中。
+- 推送后额外 ls-remote 遇到网络 SSL 错误，push 已明确返回成功；待以 GitHub API 复核。岗位网页直连返回 412，浏览器打开超时，准备依据原有官方页面记录与可读取来源核对要求。
+- 已读取用户 Resume.tex，发现未填写项目日期和红色编辑批注；保持原文件，制作定向副本，缺失日期不编造。
+
+### 20:54 GitHub 核验通过与简历排版准备
+
+- GitHub API 已确认远端 main 为 f6ad13dc56a8bdc632274b62c0c0480d36e0489e，与本地一致。开始按 XeLaTeX 模板制作私密副本，使用 latex-compile 技能和内置编译器/可用 XeLaTeX 验证。
+- 岗位官方页面当前返回 412，已找到同岗位编号转载，与此前读取的官方记录一致；采用已有确认的 Agent/Tool/Workflow、完整功能交付、AI 辅助开发与每周四天以上等要求，来源限制作说明。
+- 原简历 SDN/C++ 时间为空，拟请求用户补充，等待期间先以无日期项排版，不编造。
+
+### 20:58 定向简历初稿与编译进度
+
+- 已在仓库外制作 Resume.tex 副本，保留原稿；新增 Agent 项目置顶，医学影像保留原有数值，压缩 SDN/C++，求职意向改为视频创作方向 Agent 研发、上海，原有 12 月到岗/每周五天信息保持。未知项目日期暂不填写。
+- 内置编译器因系统字体访问限制未通过，已切到技能提供的本地 Tectonic 编译并准备检查 PDF 页数/版面。个人联系方式与简历文件不上传 GitHub。
+
+### 20:59 项目日期补全与字体兼容处理
+
+- 用户确认 SDN 2026.09–10、C++ 2026.09，已写入定向简历副本，未推测其他日期。为绕过编译沙箱的系统字体限制，改用 TeX 自带无衬线字体文件，保留黑白分节、A4 与原版边距/项目条目样式。
+
+### 21:01 简历已编译为单页，开始视觉检查
+
+- 已补用户提供的 SDN/C++ 日期；内置编译器和本地 Tectonic 均编译成功，PDF 为单页 A4。使用 PDF 技能进行只读渲染/文字检查；当前 Poppler 缺中文 CMap，改用已安装 PDFium 渲染，避免将渲染器缺件误判为简历缺字。
+
+## 2026-10-15 21:27（Asia/Shanghai）— 继续简历最终验收
+
+- 用户要求继续；待完成当前已打开 Resume.tex 的最终编译与版面检查，并补充交付说明。沿用当前文件及编辑器，不创建替代文档。GitHub 推送已完成，仓库仍为私有。
+
+## 2026-10-15 21:28（Asia/Shanghai）— GitHub 与定向简历交付完成
+
+- 已完成：当前打开的 Resume.tex 内置编译成功；已有 PDF 经 PDFium 最终渲染检查，单页 A4，中文、日期、邮箱及项目链接正常，无重叠或裁切。保留原模板文件，个人简历未进入项目仓库。
+- GitHub： https://github.com/lnk-k/video-agent-lab ，main 已推送并核验提交 f6ad13dc56a8bdc632274b62c0c0480d36e0489e；仍为私有，招聘方需访问权限。待用户另行决定公开展示方式。
+- 产出源文件：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/Resume.tex`。
+- 产出 PDF：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/build/Resume.pdf`。
+- 产出调整说明：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/调整说明.md`。
+- 验收预览：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/build/preview-pdfium.png`；文字提取：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/build/extracted.txt`。
+- 本轮未启动或验证本地视频服务，无新增本地接口地址。
+
+## 2026-10-15 21:34（Asia/Shanghai）— 恢复教育背景分条格式
+
+- 用户指出原模板主要课程与英语成绩为独立条目；此前为压缩篇幅合并，现按用户要求待恢复为两条，并检查当前简历编译。
+
+### 21:34 教育背景条目已拆分
+
+- 已完成：主要课程和英语成绩恢复为两个独立条目，当前编辑器内置编译成功。产出：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/Resume.tex`，PDF 预览由编辑器更新；此前 build/Resume.pdf 为旧版本，本轮未重新导出。不涉及本地接口。
+
+## 2026-10-15 21:37（Asia/Shanghai）— 按原模板恢复简历排版
+
+- 用户明确要求恢复所贴原模板格式；此前更换字体与间距影响观感。待恢复原宏、段距、标题和字体，保留岗位定向内容；在当前 Resume.tex 原位修改并内置编译验证。
+
+### 21:39 原格式已恢复，预览受字体访问限制
+
+- 已完成：恢复原模板 Arial/Noto Sans CJK SC、列表间距宏、标题格式、联系方式结构与下划线，去除新增正文强调，教育背景与技能保持分条。文件：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/Resume.tex`；字体目录：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/fonts`；说明：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/调整说明.md`。
+- 编译结果：内置编译器不能读取系统 Arial 或附加 fonts 文件，尝试系统名及文件加载均失败；未擅自换回替代字体。待在支持原字体的 XeLaTeX 环境验证最终页数与版面。已有 build/Resume.pdf 是旧版，本轮不作为新交付。未运行本地接口。
+
+## 2026-10-15 21:46（Asia/Shanghai）— 仅精简简历内容
+
+- 用户确认原模板格式正确，要求删减内容以解决技能部分跨页。待仅压缩正文，保留字体、字号、边距、列表与标题格式，优先保留 Agent 和科研关键成果。
+
+### 21:47 正文精简完成
+
+- 已完成：仅修改正文，Agent 保留 3 条并压缩，医学影像 3→2 条、SDN 2→1 条、C++ 缩短为 1 条；保留关键科研指标、96/53 项测试与 6 项保留评测，删除精确成片时长及较细实现叙述，技能表述精简。字号、边距、字体与间距未变。
+- 产出：`/Users/kk/Documents/ChatGPT/求职材料/哔哩哔哩_Agent实习_20261015/Resume.tex`。内置编译仍因原字体 Arial 访问受限失败，不能声称单页已验证；待用户在其可用的 Overleaf 环境编译确认。旧 build/Resume.pdf 未更新，不作为此次交付。无本地接口变更。
+
+## 2026-10-15 21:49（Asia/Shanghai）— 直接提供可粘贴删减文本
+
+- 用户要求直接说明如何修改；提供四个项目的 resumeItem 内容替换块，保持其余模板不变。仅文字指导，无新增文件或接口；单页仍需在用户 Overleaf 编译确认。
+
+## 2026-10-15 22:05（Asia/Shanghai）— 简历项目角色建议
+
+- 用户询问项目角色；建议视频 Agent 个人项目写“个人开发者（负责方案设计、开发与评测）”，其他项目按实际职责填写，不推定负责人或团队管理经历。仅文字建议，无文件修改或接口产出。
+
+## 2026-10-15 23:37（Asia/Shanghai）— 项目原理与协作方法讲解
+
+- 用户要求了解已落地项目的原理，以及如何与 Agent 协作完成项目。已读取近期日志和文件目录；待核对 README、架构与核心代码后，结合实际实现说明产品流程与开发协作方式。
+- 本轮暂未修改业务代码或验证服务；日志文件：`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`。
+
+### 23:38 原理核对与协作说明完成
+
+- 已完成：读取 README、阶段总结、交付架构说明，并核对 agent.py 工具循环与 plans.py 校验代码；整理素材转录→检索→工具调用规划→校验/版本→人工确认→FFmpeg 导出原理，以及用户与开发 Agent 的需求、实现、验收分工和具体指令示例。
+- 说明边界：本轮仅讲解，未重新运行测试或模型调用；96 项测试及既有成片属于历史验收记录。语义质量仍需人工审看，当前为本机单用户工程原型。
+- 实际更新文件：`/Users/kk/Documents/ChatGPT/视频agent/PROJECT_LOG.md`；无新增业务文件。`http://127.0.0.1:8765/` 仅为文档记录的工作台启动地址，本轮未验证在线。待执行：用户按讲解亲自走通需求、草稿修改、确认导出与质量评审。
+
+## 2026-10-18T21:22:05.271438+08:00 求职作品截图
+- 已完成：找到本地项目，doctor 验证 http://127.0.0.1:8765/ API 健康、Worker 活跃。
+- 待执行：重新运行自动化测试，实际操作页面并截图；历史方案与导出不称为本次新生成。
+
+## 2026-10-18T21:23:36.072489+08:00 截图验证
+- 已完成：本次 pytest 96 passed；实际页面关键词检索成功，浏览历史方案和成片；C++ 53 项测试通过且启用 ASan/UBSan。
+- 已验证地址：http://127.0.0.1:8765/
+- 已产出：
+- /Users/kk/Documents/Codex/2026-10-18/https-www-shixiseng-com-intern-inn/outputs/Agent-素材检索.png
+- /Users/kk/Documents/Codex/2026-10-18/https-www-shixiseng-com-intern-inn/outputs/Agent-工作台.png
+- /Users/kk/Documents/Codex/2026-10-18/https-www-shixiseng-com-intern-inn/outputs/Agent-版本对比.png
+- /Users/kk/Documents/Codex/2026-10-18/https-www-shixiseng-com-intern-inn/outputs/Cpp-自动化测试.png
+
+## 2026-10-18T21:24:04.940373+08:00 截图交付
+- 已完成：补充实际 pytest 终端截图并打包，图片均小于 5 MB。
+- 产出：/Users/kk/Documents/Codex/2026-10-18/https-www-shixiseng-com-intern-inn/outputs/Agent-自动化测试.png
+- 打包：/Users/kk/Documents/Codex/2026-10-18/https-www-shixiseng-com-intern-inn/outputs/作品展示截图.zip
+
+## 2026-11-27 20:41（Asia/Shanghai）— 项目深度审查与进阶改造建议
+
+- 用户需求：读取项目目录，评估当前视频 Agent 项目现状，提出能够使其超越“简历占位项目”、具备真实使用价值与技术深度的改造方向。
+- 已完成：全面梳理项目结构，阅读 `README.md`、`PROJECT_LOG.md`、`docs/项目阶段总结_20261015.md` 及核心实现（`agent.py`、`plans.py`、`exports.py`、`search.py`、`semantic.py`、`transcription.py`、`worker.py`、`boundaries.py`、`api.py`、`ui/app.js`）。
+- 审查结论：当前已具备扎实的工程闭环（96 项测试、受限工具循环、不可变版本与锁、确定性校验、冻结与保留评测），但距离真实可用产品和高壁垒 Agent 系统仍有明显短板（ASR 句级硬边界、360p 玩具级导出且无 NLE 工程导出、纯文本割裂检索且缺乏多模态/说话人能力、非流式单轮交互与前端体验简陋、单 Worker 串行阻塞）。
+- 本次回复：按产品实用性、检索与多模态深度、Agent 架构与成本工程、系统架构四个维度给出可落地的分阶段改造建议。
+- 待确认：用户希望优先面向“真实创作者可用”还是“面试技术深度/多模态亮点”推进；本轮仅做只读审查，未修改业务代码、未运行测试或调用模型。
+
+## 2026-11-27 21:11（Asia/Shanghai）— 聚焦冲实习的务实改造策略
+
+- 用户反馈：核心目标是争取实习机会，当前对大厂及中小厂投递均缺乏信心。
+- 分析重点：跳出“大而全的产品功能堆砌”，从招聘方筛选简历与面试深挖视角重新审视项目短板——包括仓库私有导致展示缺失、缺少企业高频考察的 Hybrid RAG/Rerank 指标、Agent 成本（Token 裁剪）与流式交互/异步并发证据不足，以及投递方向过度绑定“视频剪辑”细分场景。
+- 本次回复：给出 1–2 周可落地的“冲实习最小高价值 3 件套”改造计划（Hybrid RAG + 评测指标、SSE 流式 + Context Pruning 降本实验、异步并发 + Docker + 公开门面重构），并建议拓宽投递范围至通用 AI Agent / LLM 应用 / RAG / Python 后端（AI方向）实习岗。
+- 状态：仅提供策略与改造方案，未修改代码或仓库设置；待用户决定从哪一项开始动手。
+
+## 2026-11-28 16:03（Asia/Shanghai）— 第 1 项完成：Hybrid RAG（BM25 + 向量 RRF + Cross-Encoder 重排）与冻结评测对照
+
+- 用户需求：按冲实习路线先实施第 1 项（Hybrid RAG 混合检索与本地重排，并在原项目日志中记录每一步）。
+- 已完成代码与接口：
+  - 新增 BM25 稀疏检索 + RRF 双路融合模块：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/hybrid.py`（支持语义模型不可用时优雅降级为 BM25，输出 `bm25_rank`/`semantic_rank`/`retrieval_sources` 溯源字段）。
+  - 新增本地离线 Cross-Encoder 重排模块：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/rerank.py`（固定 `BAAI/bge-reranker-base` revision `2cfc18c9415c912f9d8155881c133215df768a70`，离线加载 + Sigmoid 相关性分，缺模型返回 503，支持 `python -m video_agent.rerank --download` 显式下载）。
+  - 接入 API、Agent 与前端：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/api.py`（`/projects/{project_id}/search` 新增 `bm25`/`hybrid`/`hybrid_rerank`）、`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py`（`search_segments` 默认切为 `hybrid` 并支持 `hybrid_rerank`）、`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/ui/index.html`、`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/ui/app.js`、`/Users/kk/Documents/ChatGPT/视频agent/scripts/evaluate_retrieval.py`。
+  - 新增单元测试：`/Users/kk/Documents/ChatGPT/视频agent/tests/test_hybrid.py`（6 项用例覆盖 BM25 IDF 区分度、简繁与长查询门控、RRF 融合、语义缺失优雅降级、Cross-Encoder 精排及 API 503/200 路由）。
+- 验证记录：
+  - 全套 102 项 pytest 通过（100 项在标准沙箱通过，另 2 项需监听 `127.0.0.1` 回环端口的集成测试已单独验证通过）；`node --check src/video_agent/ui/app.js` 通过。
+  - 已下载本地 `BAAI/bge-reranker-base` 至 `/Users/kk/Documents/ChatGPT/视频agent/data/models/models--BAAI--bge-reranker-base/snapshots/2cfc18c9415c912f9d8155881c133215df768a70`。
+- 冻结评测 5 路对照实测（未调用 DeepSeek，未修改既有冻结数据集与标签）：
+  - `multisource_v1`（41 候选，28 有答案 / 6 无答案）：`keyword` Hit@1=0.750 / Recall@3=0.839 / MRR@3=0.833（5.70ms）；`bm25` 0.643 / 0.780 / 0.732（6.12ms）；`semantic` 0.536 / 0.744 / 0.685（4.88ms）；`hybrid` 0.643 / 0.762 / 0.762（11.53ms）；`hybrid_rerank` **Hit@1=0.786 / Recall@3=0.881 / MRR@3=0.845**（185.52ms；其中按源视频隔离的 `test` 划分 Hit@1 从 0.750/0.600 提升至 **0.850**，MRR@3 达 **0.867**）。
+  - `space_station_dev_v1`（7 候选，20 有答案 / 10 无答案）：`keyword` 0.750 / 0.900 / 0.825；`bm25` 0.800 / 0.950 / 0.875；`semantic` 0.900 / 0.900 / 0.925；`hybrid` 0.800 / 0.950 / 0.867；`hybrid_rerank` **Hit@1=1.000 / Hit@3=1.000 / Recall@3=1.000 / MRR@3=1.000**（107.22ms）。
+  - 产出报告：`/Users/kk/Documents/ChatGPT/视频agent/evals/results/multisource_v1_hybrid_rerank_20261128/report.md`、`/Users/kk/Documents/ChatGPT/视频agent/evals/results/space_station_dev_v1_hybrid_rerank_20261128/report.md`（及对应 `results.json`）。
+- 边界与待执行：评测仍基于既有 AI 草稿标签的冻结开发集，不宣称为未见大规模独立测试结论；无答案查询当前未设拒答阈值（后续可结合 `rerank_score` 分布做校准）。本轮未启动常驻本地服务，无新增在线端口。待用户确认是否继续第 2 项（Agent Context Pruning 降本 + SSE 流式推送）。
+
+## 2026-11-28 16:12（Asia/Shanghai）— 第 2 项完成：Agent 上下文裁剪、工具幂等缓存与 SSE 流式推送
+
+- 用户需求：继续下一步，实施冲实习路线第 2 项（Context Pruning 降本 + 只读工具幂等缓存 + SSE 实时流式推送），并持续在原日志记录每一步。
+- 已完成代码与接口：
+  - 新增上下文工程模块：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/context_pruning.py`，实现只读工具归一化幂等缓存键（`tool_cache_key` / `cached_tool_stub`）以及无损引用的滑动窗口上下文裁剪（`prune_messages`：保留最近 1 轮完整工具返回，对更早轮次执行跨轮次 `id` 去重、按 `(video_id, transcript_id)` 分组折叠并截断冗余正文，完整保留所有 `segment_ids`、时间戳与校验错误，且不改动原始审计消息）。
+  - 集成至 Agent 循环并新增流式接口：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py`，在 `run_agent` 中接入工具缓存（事件日志记录 `cache_hit: true`）与发送前上下文裁剪；新增 `GET /agent-runs/{run_id}/stream` SSE 接口（支持 `after_ordinal` / `Last-Event-ID` 断点续传、按 `status` / `model_output` / `tool` / `done` 分类推送及心跳保活）。
+  - 前端接入实时流：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/ui/app.js`，`showRun` 对运行中的 Agent 任务自动建立 `EventSource` 实时渲染每轮推理、工具调用（含缓存命中标签）与终态方案入口，切换项目自动关闭旧流。
+  - 新增单元测试：`/Users/kk/Documents/ChatGPT/视频agent/tests/test_context_pruning_and_sse.py`（4 项用例覆盖滑动窗口裁剪、跨轮次不修改原消息、缓存键归一化、重复只读工具缓存命中与 SSE 流式/断点续传）。
+  - 新增历史轨迹离线重放脚本：`/Users/kk/Documents/ChatGPT/视频agent/scripts/measure_context_pruning.py`。
+- 验证与量化结果：
+  - 104 项非回环端口 pytest 全部通过（外加前序已通过的 2 项回环端口测试共 106 项），`node --check src/video_agent/ui/app.js` 与 `git diff --check` 通过。
+  - 基于 `/Users/kk/Documents/ChatGPT/视频agent/data/app.sqlite3` 中全部 12 条多轮（rounds ≥ 2、tool_calls ≥ 2）真实历史运行轨迹进行零费用离线重放：
+    - v1 朴素裁剪降幅 `-9.54%`（`/Users/kk/Documents/ChatGPT/视频agent/evals/results/context_pruning_replay_20261128/report.md`）；
+    - 定位长轨迹 `f7893bbe04` 热点后升级为 v2（跨轮次去重 + 按视频分组折叠），12 条轨迹累计发送上下文由 `417,376` 字符降至 `286,976` 字符，**总体压降 `-31.24%`（`-130,400` 字符）**；
+    - 其中 7 轮 14 次工具长任务 `f7893bbe04` 压降 **`-46.81%`**（104,864 → 55,773 字符），5 轮跨素材任务 `4b860aca40` 压降 **`-36.31%`**（67,664 → 43,094 字符）。
+  - 产出报告：`/Users/kk/Documents/ChatGPT/视频agent/evals/results/context_pruning_replay_v2_20261128/report.md` 与同目录 `results.json`。
+- 边界与待执行：离线重放衡量的是发送给模型的累计提示词体积降幅（未新发起付费 DeepSeek 在线调用），不代替在线生成语义质量评测；本轮未启动常驻本地服务。待用户确认是否继续第 3 项（异步并发 Worker + 任务取消 + Docker 一键部署 + 简历级 README 门面重构）。
+
+## 2026-11-28 16:15（Asia/Shanghai）— 第 3 项完成：双池并发 Worker、任务取消、Docker 编排与 README 门面重构
+
+- 用户需求：继续完成冲实习路线第 3 项（解除单 Worker 串行阻塞、任务取消接口、Docker 一键部署及简历级 README 重构），并持续更新原日志。
+- 已完成代码与文档：
+  - 双池并发调度：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/worker.py` 新增 `run_concurrent_cycle`，使用 `ThreadPoolExecutor` 将 CPU 密集的媒体/导出队列（`max_workers=1`）与 I/O 密集的 Agent 队列（默认 `--agent-concurrency 2`）拆池并发，消除长视频转录/导出对 Agent 规划的阻塞；保持 `--once` 兼容与 POSIX 文件锁独占恢复机制。
+  - 三类排队任务取消接口：`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/api.py`（`POST /tasks/{task_id}/cancel`）、`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/agent.py`（`POST /agent-runs/{run_id}/cancel`）、`/Users/kk/Documents/ChatGPT/视频agent/src/video_agent/exports.py`（`POST /exports/{export_id}/cancel`），非 `queued` 状态返回 `409`，不存在返回 `404`。
+  - 并发与取消专项测试：`/Users/kk/Documents/ChatGPT/视频agent/tests/test_worker_concurrency_and_cancel.py`（使用 `threading.Barrier(2)` 验证双池真正并发，覆盖三类取消接口 `200`/`409`/`404`）。
+  - Docker 容器化交付：新增 `/Users/kk/Documents/ChatGPT/视频agent/Dockerfile`、`/Users/kk/Documents/ChatGPT/视频agent/docker-compose.yml`、`/Users/kk/Documents/ChatGPT/视频agent/.dockerignore`（API 与 Worker 双服务编排、挂载 `./data` 卷、`/health` 健康检查、排除 `.env` 与大文件）。
+  - 简历级门面重构：更新 `/Users/kk/Documents/ChatGPT/视频agent/README.md`，首屏突出 Hybrid RAG + Cross-Encoder 量化评测表、Context Pruning `-31.24%` / `-46.81%` 重放降本表、Mermaid 系统架构图及一键启动入口，同时保留客观边界声明。
+- 验证记录：
+  - 106 项非回环端口 pytest 全部通过（耗时 5.95s），加上此前已验证的 2 项回环端口集成测试总计 108 项；`node --check src/video_agent/ui/app.js` 与 `git diff --check` 通过。
+  - 边界说明：本轮未在宿主机执行 `docker compose build` 实测（未假设本机 Docker Desktop 运行状态）；本轮未启动常驻服务，未执行 `git commit`/`git push` 或修改 GitHub 仓库可见性。
+- 待确认/后续：如用户确认无误，可协助整理 Git 提交推送到 GitHub，并在用户同意后给出适配新指标的简历项目条目更新。

@@ -71,6 +71,18 @@ def export_router(settings):
             db.execute("UPDATE exports SET status='queued',error=NULL,result_json=NULL WHERE id=?", (export_id,))
         return status(export_id)
 
+    @router.post('/exports/{export_id}/cancel')
+    def cancel(export_id: str):
+        with connect(settings) as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT status FROM exports WHERE id=?', (export_id,)).fetchone()
+            if row is None:
+                raise HTTPException(404, '导出任务不存在')
+            if row['status'] != 'queued':
+                raise HTTPException(409, '仅支持取消排队中的导出任务')
+            db.execute("UPDATE exports SET status='failed',error='用户已取消' WHERE id=?", (export_id,))
+        return status(export_id)
+
     def download(export_id, filename, media_type):
         if status(export_id)['status'] != 'succeeded':
             raise HTTPException(409, '导出尚未成功')

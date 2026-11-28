@@ -17,6 +17,8 @@ from .transcription import asr_config, config_key
 from .search import search
 from .segments import build_chunks, quality_report
 from .semantic import semantic_search, SemanticUnavailable
+from .hybrid import bm25_search, hybrid_search
+from .rerank import RerankUnavailable
 from .plans import plan_router
 from .exports import export_router
 from .agent import agent_router
@@ -31,7 +33,7 @@ class SearchInput(BaseModel):
     query: str = Field(min_length=1, max_length=500, pattern=r"\S")
     limit: int = Field(default=5, ge=1, le=20)
     unit: Literal["segment", "chunk"] = "segment"
-    method: Literal["keyword", "semantic"] = "keyword"
+    method: Literal["keyword", "bm25", "semantic", "hybrid", "hybrid_rerank"] = "keyword"
 
 
 class TranscribeInput(BaseModel):
@@ -206,6 +208,20 @@ def create_app(settings=None):
                 raise HTTPException(503, str(exc)) from exc
             return {**result, "method": "semantic", "unit": body.unit, "score_type": "cosine_similarity",
                     "message": "相似度仅用于候选排序，不是正确率；无答案问题也可能返回片段，请核对原视频"}
+        if body.method == "bm25":
+            results = bm25_search(settings, project_id, body.query, body.limit, body.unit)
+            return {"method": "bm25", "unit": body.unit, "score_type": "bm25_idf", "results": results,
+                    "message": "BM25 按词频与逆文档频率排序，不代表语义相关性" if results else "没有找到 BM25 匹配；不等于素材中一定没有答案"}
+        if body.method in ("hybrid", "hybrid_rerank"):
+            use_rerank = body.method == "hybrid_rerank"
+            try:
+                result = hybrid_search(settings, project_id, body.query, body.limit, body.unit, use_rerank=use_rerank)
+            except RerankUnavailable as exc:
+                raise HTTPException(503, str(exc)) from exc
+            score_type = "cross_encoder_sigmoid" if use_rerank else "rrf_fusion"
+            msg = ("混合检索（BM25+语义 RRF" + (" + Cross-Encoder 重排" if use_rerank else "") + "）；"
+                   + ("语义模型不可用，已降级为 BM25。" if result.get("degraded") else "候选排序仅供参考，请核对原视频。"))
+            return {**result, "method": body.method, "unit": body.unit, "score_type": score_type, "message": msg}
         results = search(settings, project_id, body.query, body.limit, body.unit)
         return {"method": "keyword", "unit": body.unit, "score_type": "query_term_coverage", "results": results,
                 "message": "关键词匹配不代表语义相关性" if results else "没有找到关键词匹配；不等于素材中一定没有答案"}
@@ -236,6 +252,21 @@ def create_app(settings=None):
                 raise HTTPException(409, "只有失败任务可以重试")
             db.execute("UPDATE tasks SET status='queued', stage='queued', progress=0, error=NULL, updated_at=CURRENT_TIMESTAMP WHERE id=?", (task_id,))
             db.execute("UPDATE videos SET status='queued' WHERE id=?", (row["video_id"],))
+        return get_row("tasks", task_id)
+
+    @app.post("/tasks/{task_id}/cancel")
+    def cancel_task(task_id: str):
+        with connect(settings) as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT * FROM tasks WHERE id=?", (task_id,)).fetchone()
+            if row is None:
+                raise HTTPException(404, "任务不存在")
+            if row["status"] != "queued":
+                raise HTTPException(409, "仅支持取消排队中的任务")
+            db.execute("UPDATE tasks SET status='failed', error='用户已取消', updated_at=CURRENT_TIMESTAMP WHERE id=?", (task_id,))
+            video = db.execute("SELECT audio_path, active_transcript_id FROM videos WHERE id=?", (row["video_id"],)).fetchone()
+            fallback_status = "ready" if video["active_transcript_id"] else ("awaiting_transcription" if video["audio_path"] else "failed")
+            db.execute("UPDATE videos SET status=? WHERE id=?", (fallback_status, row["video_id"]))
         return get_row("tasks", task_id)
 
     return app

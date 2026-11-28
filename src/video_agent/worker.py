@@ -1,9 +1,10 @@
-"""独立单 Worker；文件锁用于防止两个进程误恢复彼此的任务。"""
+"""独立单 Worker（I/O 与 CPU 双池并发）；文件锁用于防止两个进程误恢复彼此的任务。"""
 import argparse
 import fcntl
 import json
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -74,25 +75,77 @@ def tick(settings):
     return True
 
 
+def run_concurrent_cycle(settings, media_pool, agent_pool, media_future, agent_futures, max_agent_concurrency=2):
+    """Non-blocking dispatch cycle: media/export (CPU) and agent (I/O) run concurrently."""
+    worked = False
+    if media_future is not None and media_future.done():
+        try:
+            media_future.result()
+        except Exception:
+            logger.exception("媒体/导出池执行异常")
+        media_future = None
+    if media_future is None:
+        with connect(settings) as db:
+            has_media = db.execute("SELECT 1 FROM tasks WHERE status='queued' LIMIT 1").fetchone() is not None
+            has_export = db.execute("SELECT 1 FROM exports WHERE status='queued' LIMIT 1").fetchone() is not None
+        if has_media:
+            media_future = media_pool.submit(tick, settings)
+            worked = True
+        elif has_export:
+            media_future = media_pool.submit(tick_export, settings)
+            worked = True
+
+    alive_agents = []
+    for fut in agent_futures:
+        if fut.done():
+            try:
+                fut.result()
+            except Exception:
+                logger.exception("Agent 池执行异常")
+        else:
+            alive_agents.append(fut)
+    agent_futures = alive_agents
+
+    slots = max(0, max_agent_concurrency - len(agent_futures))
+    if slots > 0:
+        with connect(settings) as db:
+            queued_agents = db.execute(
+                "SELECT COUNT(*) FROM agent_runs WHERE status='queued'"
+            ).fetchone()[0]
+        for _ in range(min(slots, queued_agents)):
+            agent_futures.append(agent_pool.submit(tick_agent, settings))
+            worked = True
+    return worked, media_future, agent_futures
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--once", action="store_true", help="处理队列中的一个任务后退出")
+    parser.add_argument("--agent-concurrency", type=int, default=2, help="Agent I/O 并发数（默认 2）")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO)
     settings = Settings.from_env()
     initialize(settings)
     with worker_lock(settings):
         recover(settings)
-        while True:
+        if args.once:
             worked = tick(settings)
             if not worked:
                 worked = tick_export(settings)
             if not worked:
-                worked = tick_agent(settings)
-            if args.once:
-                break
-            if not worked:
-                time.sleep(1)
+                tick_agent(settings)
+            return
+        agent_workers = max(1, args.agent_concurrency)
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix="media") as media_pool, \
+             ThreadPoolExecutor(max_workers=agent_workers, thread_name_prefix="agent") as agent_pool:
+            media_future = None
+            agent_futures = []
+            while True:
+                worked, media_future, agent_futures = run_concurrent_cycle(
+                    settings, media_pool, agent_pool, media_future, agent_futures, agent_workers
+                )
+                if not worked:
+                    time.sleep(0.5)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,144 @@
+{
+  "created_at": "2026-11-28T08:10:52.131661+00:00",
+  "source_db": "data/app.sqlite3",
+  "replayed_runs": 12,
+  "total_baseline_cumulative_chars": 417376,
+  "total_optimized_cumulative_chars": 377547,
+  "total_saved_chars": 39829,
+  "overall_reduction_pct": 9.54,
+  "total_cache_hits": 0,
+  "runs": [
+    {
+      "run_id": "326201181095479ca9cb3aff779d1f3b",
+      "status": "needs_material",
+      "rounds": 4,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 15286,
+      "optimized_cumulative_chars": 13750,
+      "saved_chars": 1536,
+      "reduction_pct": 10.05
+    },
+    {
+      "run_id": "81b9755c792b4c3682417c57b95ff52b",
+      "status": "succeeded",
+      "rounds": 3,
+      "tool_calls": 9,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 20960,
+      "optimized_cumulative_chars": 18901,
+      "saved_chars": 2059,
+      "reduction_pct": 9.82
+    },
+    {
+      "run_id": "cfa1f5cf355b4567bee1b52fe57068c6",
+      "status": "succeeded",
+      "rounds": 6,
+      "tool_calls": 10,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 52288,
+      "optimized_cumulative_chars": 51602,
+      "saved_chars": 686,
+      "reduction_pct": 1.31
+    },
+    {
+      "run_id": "4b860aca405b4707af7b0edbccb05e47",
+      "status": "succeeded",
+      "rounds": 5,
+      "tool_calls": 12,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 67664,
+      "optimized_cumulative_chars": 60157,
+      "saved_chars": 7507,
+      "reduction_pct": 11.09
+    },
+    {
+      "run_id": "2d6621dea1d64dfc8862a39861832daf",
+      "status": "succeeded",
+      "rounds": 4,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 14929,
+      "optimized_cumulative_chars": 13023,
+      "saved_chars": 1906,
+      "reduction_pct": 12.77
+    },
+    {
+      "run_id": "f7893bbe04944e7895e84d3c502c7ba1",
+      "status": "succeeded",
+      "rounds": 7,
+      "tool_calls": 14,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 104864,
+      "optimized_cumulative_chars": 90481,
+      "saved_chars": 14383,
+      "reduction_pct": 13.72
+    },
+    {
+      "run_id": "d5e6d70996244428a5162ef4dae1370f",
+      "status": "succeeded",
+      "rounds": 3,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 21067,
+      "optimized_cumulative_chars": 19365,
+      "saved_chars": 1702,
+      "reduction_pct": 8.08
+    },
+    {
+      "run_id": "a58ad5eea2b240a2aa645c25be70c67f",
+      "status": "needs_material",
+      "rounds": 3,
+      "tool_calls": 5,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 19516,
+      "optimized_cumulative_chars": 17845,
+      "saved_chars": 1671,
+      "reduction_pct": 8.56
+    },
+    {
+      "run_id": "3d7be4efa8754ab8ad5e1dbdf470a0ec",
+      "status": "succeeded",
+      "rounds": 4,
+      "tool_calls": 11,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 34884,
+      "optimized_cumulative_chars": 31320,
+      "saved_chars": 3564,
+      "reduction_pct": 10.22
+    },
+    {
+      "run_id": "cb7abec8aff94698ac1826b0018e53a9",
+      "status": "needs_material",
+      "rounds": 3,
+      "tool_calls": 6,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 18696,
+      "optimized_cumulative_chars": 17554,
+      "saved_chars": 1142,
+      "reduction_pct": 6.11
+    },
+    {
+      "run_id": "53f2a801e479495c9f798397a47fc15a",
+      "status": "succeeded",
+      "rounds": 3,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 13164,
+      "optimized_cumulative_chars": 13068,
+      "saved_chars": 96,
+      "reduction_pct": 0.73
+    },
+    {
+      "run_id": "62f2574673404d5b9126e594306d716a",
+      "status": "needs_material",
+      "rounds": 5,
+      "tool_calls": 7,
+      "cache_hits": 0,
+      "baseline_cumulative_chars": 34058,
+      "optimized_cumulative_chars": 30481,
+      "saved_chars": 3577,
+      "reduction_pct": 10.5
+    }
+  ]
+}

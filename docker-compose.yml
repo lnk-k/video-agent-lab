@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8765:8765"
+    environment:
+      - VIDEO_AGENT_DATA_DIR=/app/data
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+    command: ["python", "-m", "uvicorn", "video_agent.api:app", "--host", "0.0.0.0", "--port", "8765"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build: .
+    environment:
+      - VIDEO_AGENT_DATA_DIR=/app/data
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+    command: ["python", "-m", "video_agent.worker", "--agent-concurrency", "2"]
+    depends_on:
+      api:
+        condition: service_healthy

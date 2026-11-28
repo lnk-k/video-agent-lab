@@ -16,8 +16,11 @@ from video_agent.search import candidates, search, search_rows
 ROOT = Path(__file__).resolve().parents[1]
 
 
+ALLOWED_METHODS = ('keyword', 'bm25', 'semantic', 'hybrid', 'hybrid_rerank')
+
+
 def run(dataset_path, output, methods, corpus_mode='live'):
-    if corpus_mode not in ('live', 'frozen') or not methods or not set(methods) <= {'keyword', 'semantic'}:
+    if corpus_mode not in ('live', 'frozen') or not methods or not set(methods) <= set(ALLOWED_METHODS):
         raise ValueError('Invalid corpus mode or methods')
     if output.exists():
         raise ValueError('Output already exists; use a new directory to retain history')
@@ -32,14 +35,28 @@ def run(dataset_path, output, methods, corpus_mode='live'):
     for method in methods:
         if method == 'semantic':
             from video_agent.semantic import semantic_search, semantic_search_rows
+        elif method in ('bm25', 'hybrid', 'hybrid_rerank'):
+            from video_agent.hybrid import bm25_search, bm25_search_rows, hybrid_search, hybrid_search_rows
         def retrieve(query):
             if corpus_mode == 'frozen':
                 if method == 'keyword':
                     return {'results': search_rows(corpus, query, 3)}
-                return semantic_search_rows(settings, 'frozen:'+fingerprint(corpus), corpus, query, 3, 'chunk')
+                if method == 'bm25':
+                    return {'results': bm25_search_rows(corpus, query, 3)}
+                if method == 'semantic':
+                    return semantic_search_rows(settings, 'frozen:'+fingerprint(corpus), corpus, query, 3, 'chunk')
+                return hybrid_search_rows(
+                    settings, 'frozen:'+fingerprint(corpus), corpus, query, 3, 'chunk',
+                    use_rerank=(method == 'hybrid_rerank'))
             if method == 'keyword':
                 return {'results': search(settings, dataset['project_id'], query, 3, 'chunk')}
-            return semantic_search(settings, dataset['project_id'], query, 3, 'chunk')
+            if method == 'bm25':
+                return {'results': bm25_search(settings, dataset['project_id'], query, 3, 'chunk')}
+            if method == 'semantic':
+                return semantic_search(settings, dataset['project_id'], query, 3, 'chunk')
+            return hybrid_search(
+                settings, dataset['project_id'], query, 3, 'chunk',
+                use_rerank=(method == 'hybrid_rerank'))
         started = time.perf_counter()
         retrieve(dataset['queries'][0]['query'])
         warmups[method] = time.perf_counter() - started
@@ -66,6 +83,7 @@ def run(dataset_path, output, methods, corpus_mode='live'):
     if corpus_mode == 'live' and fingerprint(candidates(settings, dataset['project_id'], 'chunk')) != fingerprint(corpus):
         raise ValueError('Corpus changed during evaluation; result discarded')
     sources = ['src/video_agent/search.py', 'src/video_agent/semantic.py',
+               'src/video_agent/hybrid.py', 'src/video_agent/rerank.py',
                'src/video_agent/segments.py', 'src/video_agent/retrieval_eval.py',
                'scripts/evaluate_retrieval.py']
     report = {'schema': 1, 'dataset': dataset, 'dataset_sha256': fingerprint(dataset),
@@ -138,7 +156,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--corpus-mode', choices=['live', 'frozen'], default='live',
                         help='live checks active database; frozen ranks corpus.json without a database')
-    parser.add_argument('--methods', nargs='+', choices=['keyword', 'semantic'],
+    parser.add_argument('--methods', nargs='+', choices=list(ALLOWED_METHODS),
                         default=['keyword', 'semantic'])
     args = parser.parse_args()
     report = run(args.dataset, args.output, list(dict.fromkeys(args.methods)), args.corpus_mode)

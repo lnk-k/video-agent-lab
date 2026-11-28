@@ -1,4 +1,5 @@
 """Bounded tool loop; only validated draft creation is writable by the model."""
+import asyncio
 import json
 import os
 import subprocess
@@ -11,7 +12,8 @@ from uuid import uuid4
 
 import httpx
 from dotenv import dotenv_values
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from .config import Settings
@@ -20,6 +22,7 @@ from .plans import EditPlan, validate_plan, edit_base, check_locked, copy_locks
 from .search import search
 from .boundaries import inspect_boundaries
 from .context import read_context
+from .context_pruning import cached_tool_stub, prune_messages, tool_cache_key
 from .tool_payloads import serialize_tool_result
 
 MAX_ROUNDS, MAX_TOOLS, MAX_PROPOSALS, RUN_TIMEOUT = 8, 16, 3, 180
@@ -47,7 +50,7 @@ class AgentRequest(Strict):
 
 class SearchArgs(Strict):
     query: str = Field(min_length=1,max_length=500)
-    method: Literal['keyword','semantic'] = 'keyword'
+    method: Literal['keyword','bm25','semantic','hybrid','hybrid_rerank'] = 'hybrid'
 
 
 class ContextArgs(Strict):
@@ -224,7 +227,8 @@ def _extract_json(text):
     return json.loads(clean[start:end+1])
 
 
-def run_agent(settings, run_id, call=completion, system=None, tools=None, direct=False):
+def run_agent(settings, run_id, call=completion, system=None, tools=None, direct=False,
+              enable_pruning=True, enable_tool_cache=True):
     tools = TOOLS if tools is None else tools
     system = SYSTEM if system is None else system
     allow_tools = bool(tools) and not direct
@@ -234,6 +238,7 @@ def run_agent(settings, run_id, call=completion, system=None, tools=None, direct
     project = run['project_id']
     seen, searched = set(), False
     calls, proposals = 0, 0
+    tool_cache = {}
     saved_result = None
     started = time.monotonic()
     messages = [{'role':'system','content':system},{'role':'user','content':request.model_dump_json()}]
@@ -258,11 +263,12 @@ def run_agent(settings, run_id, call=completion, system=None, tools=None, direct
     for round_index in range(MAX_ROUNDS):
         if time.monotonic()-started > RUN_TIMEOUT:
             raise RuntimeError('Agent 超过运行时限')
+        request_messages = prune_messages(messages) if (enable_pruning and not direct) else messages
         try:
-            message,usage = call(messages,run['model'],tools=tools)
+            message,usage = call(request_messages,run['model'],tools=tools)
         except TypeError:
             # Injected test doubles may only accept (messages, model).
-            message,usage = call(messages,run['model'])
+            message,usage = call(request_messages,run['model'])
         message = {k:message[k] for k in ('role','content','tool_calls','reasoning_content') if k in message}
         message['role'] = 'assistant'
         event(settings,run_id,{'round':round_index+1,'model_output':message,'usage':usage,
@@ -317,19 +323,35 @@ def run_agent(settings, run_id, call=completion, system=None, tools=None, direct
             name = tool['function']['name']
             args = None
             terminal = None
+            cache_hit = False
             try:
                 if name not in TOOL_MODELS:
                     raise ValueError('不允许调用此工具')
                 args = TOOL_MODELS[name].model_validate_json(tool['function']['arguments'])
-                if name == 'search_segments':
+                ckey = tool_cache_key(name, args.model_dump()) if enable_tool_cache else None
+                if ckey is not None and ckey in tool_cache:
+                    cache_hit = True
+                    result = cached_tool_stub(name, tool_cache[ckey])
+                    if name == 'search_segments':
+                        searched = True
+                elif name == 'search_segments':
                     if args.method == 'semantic':
                         from .semantic import semantic_search
                         result = semantic_search(settings,project,args.query,5,'chunk')['results']
+                    elif args.method == 'bm25':
+                        from .hybrid import bm25_search
+                        result = bm25_search(settings,project,args.query,5,'chunk')
+                    elif args.method in ('hybrid', 'hybrid_rerank'):
+                        from .hybrid import hybrid_search
+                        result = hybrid_search(settings,project,args.query,5,'chunk',
+                                               use_rerank=(args.method=='hybrid_rerank'))['results']
                     else:
                         result = search(settings,project,args.query,5,'chunk')
                     for row in result:
                         seen.update(row['segment_ids'])
                     searched = True
+                    if ckey is not None:
+                        tool_cache[ckey] = result
                 elif name == 'inspect_plan_boundaries':
                     if any(s not in seen for clip in args.clips for s in clip.segment_ids):
                         raise ValueError('边界检查必须使用已检索或已读取的片段')
@@ -345,12 +367,16 @@ def run_agent(settings, run_id, call=completion, system=None, tools=None, direct
                     with connect(settings) as db:
                         result = read_context(db, project, identifiers, radius)
                     seen.update(r['id'] for r in result)
+                    if ckey is not None:
+                        tool_cache[ckey] = result
                 elif name == 'get_video_metadata':
                     with connect(settings) as db:
                         row = db.execute('SELECT id,original_name,metadata_json FROM videos WHERE id=? AND project_id=?',(args.video_id,project)).fetchone()
                     if row is None:
                         raise ValueError('视频不存在或不属于当前项目')
                     result = {'video_id':row['id'],'name':row['original_name'],'metadata':json.loads(row['metadata_json'] or '{}')}
+                    if ckey is not None:
+                        tool_cache[ckey] = result
                 elif name == 'report_missing':
                     if not searched:
                         raise ValueError('必须先检索素材，再报告缺项')
@@ -392,7 +418,10 @@ def run_agent(settings, run_id, call=completion, system=None, tools=None, direct
                             terminal = 'succeeded'
             except (ValueError,ValidationError) as exc:
                 result = {'error':str(exc)[:2000]}
-            event(settings,run_id,{'tool':name,'arguments':args.model_dump() if args else None,'result':result})
+            event_record = {'tool':name,'arguments':args.model_dump() if args else None,'result':result}
+            if cache_hit:
+                event_record['cache_hit'] = True
+            event(settings,run_id,event_record)
             if terminal:
                 if terminal != 'succeeded':
                     with connect(settings) as db:
@@ -433,6 +462,91 @@ def agent_router(settings):
             item['result'] = json.loads(item.pop('result_json') or 'null')
             item['events'] = [json.loads(r[0]) for r in db.execute('SELECT event_json FROM agent_events WHERE run_id=? ORDER BY ordinal',(run_id,))]
             return item
+
+    @router.post('/agent-runs/{run_id}/cancel')
+    def cancel(run_id: str):
+        with connect(settings) as db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT status FROM agent_runs WHERE id=?', (run_id,)).fetchone()
+            if row is None:
+                raise HTTPException(404, 'Agent 运行不存在')
+            if row['status'] != 'queued':
+                raise HTTPException(409, '仅支持取消排队中的 Agent 运行')
+            db.execute("UPDATE agent_runs SET status='failed',error='用户已取消' WHERE id=?", (run_id,))
+        return status(run_id)
+    @router.get('/agent-runs/{run_id}/stream')
+    async def stream(run_id: str, request: Request, after_ordinal: int = 0, poll_interval: float = 0.25):
+        with connect(settings) as db:
+            if not db.execute('SELECT 1 FROM agent_runs WHERE id=?', (run_id,)).fetchone():
+                raise HTTPException(404, 'Agent 运行不存在')
+        header_id = request.headers.get('last-event-id')
+        cursor = max(0, after_ordinal)
+        if header_id and header_id.isdigit():
+            cursor = max(cursor, int(header_id))
+        interval = max(0.05, min(poll_interval, 2.0))
+
+        def _sse(event_name, payload, event_id=None):
+            lines = []
+            if event_id is not None:
+                lines.append(f'id: {event_id}')
+            lines.append(f'event: {event_name}')
+            lines.append('data: ' + json.dumps(payload, ensure_ascii=False))
+            return '\n'.join(lines) + '\n\n'
+
+        def _event_type(ev):
+            if 'tool' in ev:
+                return 'tool'
+            if 'model_output' in ev:
+                return 'model_output'
+            if 'protocol_error' in ev:
+                return 'protocol_error'
+            return 'event'
+
+        async def generator():
+            nonlocal cursor
+            last_status = None
+            deadline = time.monotonic() + RUN_TIMEOUT + 30
+            idle_ticks = 0
+            while time.monotonic() < deadline:
+                if await request.is_disconnected():
+                    break
+                with connect(settings) as db:
+                    row = db.execute('SELECT status,error,result_json FROM agent_runs WHERE id=?', (run_id,)).fetchone()
+                    events = db.execute(
+                        'SELECT ordinal,event_json FROM agent_events WHERE run_id=? AND ordinal>? ORDER BY ordinal',
+                        (run_id, cursor),
+                    ).fetchall()
+                if row is None:
+                    break
+                if row['status'] != last_status:
+                    last_status = row['status']
+                    yield _sse('status', {'run_id': run_id, 'status': last_status})
+                    idle_ticks = 0
+                for ev_row in events:
+                    cursor = ev_row['ordinal']
+                    ev_data = json.loads(ev_row['event_json'])
+                    yield _sse(_event_type(ev_data), {'ordinal': cursor, **ev_data}, event_id=cursor)
+                    idle_ticks = 0
+                if row['status'] in ('succeeded', 'needs_material', 'failed'):
+                    yield _sse('done', {
+                        'run_id': run_id,
+                        'status': row['status'],
+                        'error': row['error'],
+                        'result': json.loads(row['result_json'] or 'null'),
+                    })
+                    break
+                idle_ticks += 1
+                if idle_ticks >= max(1, int(10 / interval)):
+                    yield ': keep-alive\n\n'
+                    idle_ticks = 0
+                await asyncio.sleep(interval)
+
+        return StreamingResponse(
+            generator(),
+            media_type='text/event-stream',
+            headers={'Cache-Control': 'no-cache', 'X-Accel-Buffering': 'no'},
+        )
+
     return router
 
 
